@@ -3,7 +3,7 @@
 //! Coordinate in metri: x verso destra, y verso l'alto, z verso il pubblico.
 //! Il piano del palco è a y = 0, il fondale a z = -profondità/2, la platea a y = -RISER.
 
-use crate::model::fixture::{Fixture, FixtureState, Role};
+use crate::model::fixture::{Fixture, FixtureState, Mount, Role};
 use crate::model::Project;
 use glam::Vec3;
 
@@ -113,7 +113,7 @@ pub fn build(project: &Project, dmx: &[u8], time_s: f64, eye: Vec3, selected: Op
     let mut rows: Vec<(i32, i32)> = project
         .fixtures
         .iter()
-        .filter(|f| f.pos[1] > 1.2 && !is_fog(f))
+        .filter(|f| f.effective_mount() == Mount::Truss && !is_fog(f))
         .map(|f| ((f.pos[1] * 10.0).round() as i32, (f.pos[2] * 10.0).round() as i32))
         .collect();
     rows.sort();
@@ -130,6 +130,30 @@ pub fn build(project: &Project, dmx: &[u8], time_s: f64, eye: Vec3, selected: Op
         }
         for x in [-half, half] {
             aabb(&mut lit, Vec3::new(x - 0.15, 0.0, z - 0.15), Vec3::new(x + 0.15, y + 0.15, z + 0.15), truss);
+        }
+    }
+
+    // Aste: treppiede con palo fino alla luce
+    for f in project.fixtures.iter().filter(|f| f.effective_mount() == Mount::Stand && !is_fog(f)) {
+        let p = Vec3::from(f.pos);
+        let top = (p.y - 0.15).max(0.3);
+        aabb(&mut lit, Vec3::new(p.x - 0.025, 0.0, p.z - 0.025), Vec3::new(p.x + 0.025, top, p.z + 0.025), truss);
+        aabb(&mut lit, Vec3::new(p.x - 0.12, top - 0.03, p.z - 0.05), Vec3::new(p.x + 0.12, top, p.z + 0.05), truss);
+        for k in 0..3 {
+            let a = k as f32 * std::f32::consts::TAU / 3.0;
+            let foot = Vec3::new(p.x + a.cos() * 0.45, 0.0, p.z + a.sin() * 0.45);
+            let knee = Vec3::new(p.x, 0.55f32.min(top), p.z);
+            let mid = (foot + knee) * 0.5;
+            let d = knee - foot;
+            let (r, u) = basis(d.normalize());
+            boxed(&mut lit, mid, [r * 0.015, u * 0.015, d * 0.5], truss);
+        }
+    }
+    // Pavimento: piccola base sotto la luce
+    for f in project.fixtures.iter().filter(|f| f.effective_mount() == Mount::Floor && !is_fog(f)) {
+        let p = Vec3::from(f.pos);
+        if p.y > 0.05 {
+            aabb(&mut lit, Vec3::new(p.x - 0.15, 0.0, p.z - 0.15), Vec3::new(p.x + 0.15, (p.y - 0.12).max(0.02), p.z + 0.15), [0.05, 0.05, 0.055]);
         }
     }
 

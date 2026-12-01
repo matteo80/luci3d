@@ -5,21 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guida di Luci3D</title>
 <style>
-  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#d9dce1; --accent:#1a6fd1; --box:#f4f6f9; --warn:#fff6e0; }
+  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#d9dce1; --accent:#1a6fd1; --box:#f4f6f9; --warn:#fff6e0; --red:#e02828; }
   * { box-sizing: border-box; }
   body { font: 16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; color: var(--fg); margin: 0; }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
   h1 { font-size: 30px; margin: 0 0 4px; }
-  h2 { font-size: 22px; margin: 40px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); }
   h3 { font-size: 17px; margin: 22px 0 6px; }
-  p, li { max-width: 72ch; }
+  p, li { max-width: 76ch; }
   .sub { color: var(--muted); margin: 0 0 20px; }
   nav { background: var(--box); border-radius: 10px; padding: 14px 20px; }
   nav ol { margin: 6px 0; columns: 2; }
   a { color: var(--accent); }
   .k { font: 13px/1 ui-monospace, Menlo, Consolas, monospace; background: #fff; border: 1px solid var(--line);
        border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
-  .b { font-weight: 600; }
   .box { background: var(--box); border-radius: 10px; padding: 12px 18px; margin: 14px 0; }
   .warn { background: var(--warn); border-radius: 10px; padding: 12px 18px; margin: 14px 0; }
   table { border-collapse: collapse; margin: 10px 0; width: 100%; }
@@ -28,13 +27,35 @@
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
   .flow span { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
   .flow i { color: var(--muted); font-style: normal; }
-  @media print { nav { display: none; } h2 { break-after: avoid; } main { padding: 0; } }
+  figure { margin: 18px 0 22px; }
+  figure img, video { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  figure img.small { max-width: 560px; }
+  figcaption { margin-top: 8px; }
+  ol.legend { list-style: none; padding: 0; margin: 6px 0 0; }
+  ol.legend li { margin: 4px 0; padding-left: 34px; position: relative; }
+  ol.legend li b.n { position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
+       background: var(--red); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .videos div { background: var(--box); border-radius: 10px; padding: 12px; }
+  .videos b { display: block; margin-bottom: 6px; }
+  @media (max-width: 760px) { .videos { grid-template-columns: 1fr; } nav ol { columns: 1; } }
+  @media print { nav, .videos { display: none; } h2 { break-after: avoid; } figure { break-inside: avoid; } main { padding: 0; } }
 </style>
 </head>
 <body>
 <main>
 <h1>Guida di Luci3D</h1>
 <p class="sub">Programmare a casa luci e fumo, a tempo con le basi, per la centralina DMX 192 e il B.Beat.</p>
+
+<div class="videos">
+  <div><b>▶ Video 1 – Da zero (per chi inizia)</b>
+    <video controls preload="metadata" src="video/2-da-zero.mp4"></video>
+    <small>Progetto nuovo, luci sull'americana e sulle aste, spostarle, regolarle, come si assegnano, prima scena, salvataggio.</small></div>
+  <div><b>▶ Video 2 – Giro del programma</b>
+    <video controls preload="metadata" src="video/1-panoramica.mp4"></video>
+    <small>Le parti dello schermo, play, vista 3D, richiami sulla timeline, libreria, esportazione MIDI.</small></div>
+</div>
+<p class="sub">Se i video non partono qui, aprili dalla cartella <b>guida/video</b>.</p>
 
 <nav>
 <b>Indice</b>
@@ -70,154 +91,204 @@
   <li><b>In Luci3D</b> si decide <i>quando</i> richiamarle, sulle battute del brano, vedendo il risultato sul palco 3D.
       Alla fine si esporta un file MIDI che il B.Beat suona insieme alla base.</li>
 </ol>
-<p>Luci3D tiene una <b>copia</b> delle scene della centralina solo per mostrarle sul palco: quello che conta dal vivo
-è ciò che è memorizzato nella centralina. Le due copie devono quindi corrispondere.</p>
+<p>Luci3D tiene una <b>copia</b> delle scene della centralina solo per mostrarle sul palco: dal vivo conta
+ciò che è memorizzato nella centralina. Le due copie devono quindi corrispondere.</p>
 
 <h2 id="avvio">2. Primo avvio</h2>
-<h3>Sul Mac</h3>
 <ol>
   <li>Trascina <b>Luci3D.app</b> in Applicazioni (facoltativo).</li>
   <li>La <b>prima volta</b>: tasto destro (o <span class="k">ctrl</span>+clic) sull'app → <b>Apri</b> → <b>Apri</b>.
       L'app non è firmata da Apple e col doppio clic macOS la blocca.
       Se non compare "Apri": Preferenze di Sistema → Sicurezza e Privacy → Generali → <b>Apri comunque</b>.</li>
-  <li>Dalla volta dopo basta il doppio clic.</li>
+  <li>Dalla volta dopo basta il doppio clic. All'avvio il progetto è vuoto.</li>
 </ol>
-<div class="box">Per provare subito: <b>File → Apri…</b> → cartella <b>esempi</b> → <b>demo.luci3d</b>, poi premi
+<div class="box">Per provare subito un esempio: <b>File → Apri…</b> → cartella <b>esempi</b> → <b>demo.luci3d</b>, poi premi
 <span class="k">Spazio</span>. Si sente un click a 120 BPM e sul palco le scene cambiano a tempo.</div>
 
 <h2 id="schermo">3. Lo schermo</h2>
-<table>
-  <tr><th>Zona</th><th>A cosa serve</th></tr>
-  <tr><td><b>In alto</b></td><td>Menu File e Aiuto, titolo del brano. Trasporto: <b>Play</b>, inizio, posizione,
-      <b>BPM</b>, <b>Tap</b>, <b>Auto</b>, <b>×2 ÷2</b>, battute (4/4), <b>Battuta 1 a … s</b> con il tasto <b>Qui</b>, volume.</td></tr>
-  <tr><td><b>A sinistra</b></td><td><b>Richiami</b>: banco, scene S1–S8, chase, blackout. Sotto: la cattura da Arduino
-      e l'<b>editor della scena</b> con i fader, come sulla centralina.</td></tr>
-  <tr><td><b>Al centro</b></td><td>Il <b>palco</b>: vista 3D, vista frontale o pianta.</td></tr>
-  <tr><td><b>A destra</b></td><td>Le <b>luci</b> del palco, la libreria dei modelli, il profilo della centralina e i cambi di tempo.</td></tr>
-  <tr><td><b>In basso</b></td><td>La <b>timeline</b>: righello delle battute, forma d'onda della base, corsia dei richiami.</td></tr>
-</table>
+<figure>
+  <img src="img/schermo.jpg" alt="Le parti dello schermo">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b><b>Menu e trasporto</b>: File, Aiuto, titolo; Play, inizio, posizione, BPM, Tap, Auto, ×2 ÷2, battute, Battuta 1, volume.</li>
+    <li><b class="n">2</b><b>Richiami</b>: banco, scene S1–S8, chase, blackout da mettere sulla timeline.</li>
+    <li><b class="n">3</b><b>Editor della scena</b>: i fader della scena scelta, come sulla centralina.</li>
+    <li><b class="n">4</b><b>Palco</b>: vista 3D, vista frontale o pianta.</li>
+    <li><b class="n">5</b><b>Luci</b>: le luci del palco, la libreria dei modelli, il profilo della centralina.</li>
+    <li><b class="n">6</b><b>Timeline</b>: righello delle battute, forma d'onda della base, corsia dei richiami.</li>
+  </ol></figcaption>
+</figure>
 
 <h2 id="luci">4. Passo 1 – Le luci</h2>
 <p>Si fa una volta sola: poi le luci restano anche nei progetti nuovi (<b>File → Nuovo progetto</b> le mantiene).</p>
-<ol>
-  <li>Pannello di destra → <b>Cerca modello nella libreria…</b></li>
-  <li>Scrivi marca o tipo, per esempio <i>lixada moving</i>, <i>par rgbw</i>, <i>fog</i>. Clicca il modello.</li>
-  <li>Scegli la <b>modalità canali</b>: deve essere <b>la stessa impostata sul display della luce</b>
-      (per esempio "9 Channels"). Controlla la tabella dei canali e premi <b>Aggiungi la luce</b>.</li>
-  <li>Apri la luce nell'elenco e imposta l'<b>Indirizzo DMX</b> uguale a quello sul display della luce.</li>
-  <li>Spostala sul palco: trascinala nella <b>Vista frontale</b> (altezza) o nella <b>Pianta</b> (posizione),
-      oppure scrivi i valori in <b>Pos (m)</b>. Con <b>Puntamento</b> scegli dove guarda a riposo.</li>
-</ol>
-<div class="box"><b>Indirizzi e tasti Scanner.</b> La centralina ha 12 tasti Scanner da 16 canali.
-Conviene una luce per Scanner: indirizzi <b>1, 17, 33, 49, 65, 81, 97, 113, 129, 145, 161, 177</b>.
-Luci3D lo fa da solo e accanto a ogni luce mostra "Scanner N / fader M".
-Per le teste mobili è più comoda la modalità a <b>9 canali</b>.</div>
+
+<h3>Aggiungere le luci</h3>
+<figure>
+  <img src="img/luci-aggiungi.jpg" alt="Aggiungere le luci">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Scegli un <b>tipo generico</b> (PAR RGB, PAR RGBW, dimmer, strobo, macchina del fumo…)…</li>
+    <li><b class="n">2</b>…e premi <b>Aggiungi</b>. Le luci vengono messe in fila da sinistra a destra.</li>
+    <li><b class="n">3</b>Per un modello preciso (es. le teste mobili) usa <b>Cerca modello nella libreria…</b> (vedi sotto).</li>
+    <li><b class="n">4</b>L'elenco delle luci: per ognuna l'<b>indirizzo DMX</b> e il <b>tasto Scanner</b> della centralina che la comanda.</li>
+  </ol></figcaption>
+</figure>
+<figure>
+  <img src="img/libreria.jpg" alt="Cercare un modello nella libreria">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Scrivi marca o tipo, per esempio <i>lixada moving</i>, <i>par rgbw</i>, <i>fog</i>.</li>
+    <li><b class="n">2</b>Clicca il modello giusto.</li>
+    <li><b class="n">3</b><b>Controlla aggiornamenti</b> scarica i modelli nuovi da internet (facoltativo).</li>
+  </ol></figcaption>
+</figure>
+<figure>
+  <img src="img/modalita.jpg" alt="Scegliere la modalità canali">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Scegli la <b>modalità canali</b>: deve essere <b>la stessa impostata sul display della luce</b> (per le teste mobili conviene 9 canali).</li>
+    <li><b class="n">2</b>Qui vedi cosa fa ogni canale (canale 1 = Pan, 3 = Dimmer…).</li>
+    <li><b class="n">3</b>Premi <b>Aggiungi la luce</b>.</li>
+  </ol></figcaption>
+</figure>
+<div class="box"><b>Come si assegnano.</b> La centralina ha 12 tasti Scanner da 16 canali: lo <b>Scanner 1</b> comanda la luce
+con indirizzo <b>1</b>, lo <b>Scanner 2</b> quella con <b>17</b>, poi 33, 49, 65, 81, 97, 113, 129, 145, 161, 177.
+Luci3D assegna da solo un tasto Scanner a ogni luce: tu devi solo impostare <b>lo stesso indirizzo sul display della luce
+vera</b> (spesso compare come A001, d017…).</div>
+
+<h3>Spostare le luci</h3>
+<figure>
+  <img src="img/posizione.jpg" alt="Spostare le luci nella vista frontale">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b><b>Vista frontale</b> (come dal pubblico): trascinando cambi posizione orizzontale e <b>altezza</b>.</li>
+    <li><b class="n">2</b><b>Pianta</b> (dall'alto): trascinando sposti la luce <b>avanti o indietro</b>; in basso c'è il pubblico.</li>
+    <li><b class="n">3</b>Qui le due teste mobili, trascinate ai lati a 2 m d'altezza…</li>
+    <li><b class="n">4</b>…una per lato.</li>
+    <li><b class="n">5</b>Le <b>misure del palco</b> in metri: L larghezza, H altezza, P profondità.</li>
+  </ol></figcaption>
+</figure>
+
+<h3>Regolare una luce</h3>
+<figure>
+  <img src="img/scheda-luce.jpg" alt="La scheda di una luce">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Clicca il nome della luce nell'elenco per aprirne la scheda (e di nuovo per chiuderla).</li>
+    <li><b class="n">2</b><b>Indirizzo DMX</b>: uguale a quello sul display della luce vera.</li>
+    <li><b class="n">3</b><b>Posizione</b> in metri (x destra/sinistra, y altezza, z avanti/indietro): in alternativa al trascinamento.</li>
+    <li><b class="n">4</b><b>Supporto</b>: Americana, Asta (treppiede) o Pavimento. "Automatico" mette sull'americana le luci sopra 1,2 m.</li>
+    <li><b class="n">5</b><b>Puntamento</b>: trascina i valori. "oriz" la gira a destra/sinistra, "da verticale" la inclina
+        (0° verso il basso, 90° orizzontale, 180° verso l'alto: per le luci a terra puntate in su).</li>
+  </ol></figcaption>
+</figure>
 <div class="warn"><b>Le luci economiche</b> spesso non hanno il loro nome nella libreria: cerca un modello identico
-("mini moving head rgbw", "7 LED"…). Per capire se è quello giusto: richiama sulla centralina lo Scanner della luce,
-alza un fader alla volta e confronta con la tabella dei canali. Se non esiste un modello adatto,
-usa <b>Aggiungi</b> con un modello generico e imposta tu i canali.</div>
+("mini moving head rgbw", "7 LED"…). Per capire se è quello giusto: sulla centralina alza un fader alla volta sullo Scanner
+della luce e confronta con la tabella dei canali.</div>
 
 <h2 id="scene">5. Passo 2 – Le scene</h2>
-<p>Ogni scena della centralina (banco 1–30, scena 1–8) va ricopiata in Luci3D. Tre modi:</p>
-<h3>A mano</h3>
-<ol>
-  <li>A sinistra scegli il <b>Banco</b> e la scena (<b>S1…S8</b>), poi <b>Crea scena</b>.</li>
-  <li>Dai un <b>Nome</b> (es. "Ritornello rosso + fumo").</li>
-  <li>Scegli il <b>Tasto Scanner</b> e copia i valori dei fader (0–255). Sotto ogni fader c'è il nome del canale.</li>
-  <li>Spunta <b>Mostra questa scena sul palco</b> per vederla mentre la componi.</li>
-</ol>
-<h3>Al contrario: programmi qui e la riporti sulla centralina</h3>
-<p><b>File → Scheda di programmazione (HTML)…</b> crea una pagina da stampare con, per ogni scena, i fader da alzare
-su ciascun tasto Scanner. Poi la si programma sulla centralina (PROGRAM tenuto 3 secondi, ecc.).</p>
-<h3>Con Arduino</h3>
-<p>Arduino legge l'uscita della centralina e copia la scena in automatico: vedi <a href="#cattura">Cattura con Arduino</a>.</p>
-<p>Utili: <b>Copia</b> / <b>Incolla</b> per partire da una scena simile, <b>Azzera</b>, <b>Elimina</b>.
-I nomi delle scene compaiono passandoci sopra col mouse.</p>
+<p>Ogni scena della centralina (banco 1–30, scena 1–8) va ricopiata in Luci3D.</p>
+<figure>
+  <img src="img/scena.jpg" alt="Comporre una scena">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Scegli <b>banco</b> e <b>scena</b> (qui Banco 1, S1). Se è nuova premi <b>Crea scena</b>.</li>
+    <li><b class="n">2</b>Spunta <b>Mostra questa scena sul palco</b> per vederla mentre la componi (a riproduzione ferma).</li>
+    <li><b class="n">3</b>Dai un <b>nome</b> alla scena.</li>
+    <li><b class="n">4</b>Scegli il <b>tasto Scanner</b>, cioè la luce (1 = prima luce, 2 = seconda…).</li>
+    <li><b class="n">5</b>Alza i <b>fader</b> (0–255) come sulla centralina. Sotto ogni fader c'è il nome del canale (Dim, R, G, B, Pan, Tilt…).</li>
+  </ol></figcaption>
+</figure>
+<p>Utili: <b>Copia</b> / <b>Incolla</b> per partire da una scena simile, <b>Azzera</b>, <b>Elimina</b>.</p>
+<p><b>Al contrario</b>: puoi comporre le scene qui e poi programmarle sulla centralina con
+<b>File → Scheda di programmazione (HTML)</b>, una pagina da stampare con i fader da alzare per ogni scena.
+Oppure le copi in automatico con <a href="#cattura">Arduino</a>.</p>
 
 <h2 id="brano">6. Passo 3 – Il brano e i BPM</h2>
-<ol>
-  <li><b>File → Carica audio di riferimento…</b> (WAV, MP3, FLAC, AIFF, M4A). Compare la forma d'onda.</li>
-  <li>Imposta i <b>BPM</b>: scrivili nel campo, oppure premi <b>Tap</b> (o il tasto <span class="k">T</span>)
-      a tempo, oppure <b>Auto</b> per il rilevamento automatico. Se il risultato è il doppio o la metà, usa <b>×2</b> / <b>÷2</b>.</li>
-  <li>Allinea la <b>battuta 1</b>: fai play, metti in pausa esattamente sul primo battere del brano e premi <b>Qui</b>.
-      Le righe della griglia devono cadere sui colpi della forma d'onda.</li>
-  <li>Se il brano cambia tempo: metti la testina sul punto e premi <b>Cambio tempo qui</b>,
-      poi correggi il nuovo BPM nel pannello di destra → <b>Cambi di tempo</b>.</li>
-  <li>Facoltativo: scrivi un nome (es. "Ritornello") nel campo in basso e premi <b>+ Sezione</b> per etichettare le parti.</li>
-</ol>
+<p><b>File → Carica audio di riferimento…</b> (WAV, MP3, FLAC, AIFF, M4A). Compare la forma d'onda.</p>
+<figure>
+  <img src="img/tempo.jpg" alt="BPM e battuta 1">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b><b>BPM</b>: scrivili o trascina il valore.</li>
+    <li><b class="n">2</b><b>Tap</b>: premilo a tempo (o il tasto <span class="k">T</span>).</li>
+    <li><b class="n">3</b><b>Auto</b>: rilevamento automatico (parte da solo quando carichi l'audio in un progetto nuovo).</li>
+    <li><b class="n">4</b><b>×2 / ÷2</b> se il valore trovato è il doppio o la metà.</li>
+    <li><b class="n">5</b><b>Battuta 1</b>: secondi in cui inizia il brano. Fai play, metti in pausa sul primo battere e premi <b>Qui</b>.</li>
+    <li><b class="n">6</b>In basso il programma dice cosa ha trovato.</li>
+  </ol></figcaption>
+</figure>
+<p>Controllo: le righe verticali della griglia devono cadere sui colpi della forma d'onda.
+Se il brano cambia tempo: testina sul punto → <b>Cambio tempo qui</b>, poi correggi il BPM in pannello di destra → <b>Cambi di tempo</b>.
+Con <b>+ Sezione</b> (in basso) puoi etichettare le parti del brano (Strofa, Ritornello…).</p>
 
 <h2 id="richiami">7. Passo 4 – I richiami</h2>
 <p>Ogni richiamo è una nota MIDI che, a quel punto del brano, fa partire una scena, un chase o il blackout.</p>
-<h3>Con il mouse</h3>
-<ol>
-  <li>A sinistra scegli cosa richiamare: una scena (<b>S1…S8</b> del banco), un <b>Chase</b> o <b>Blackout</b>.</li>
-  <li>Clicca sulla <b>corsia dei richiami</b> (in basso) nel punto voluto: il richiamo si aggancia alla griglia.</li>
-  <li><b>Trascina</b> per spostarlo, <b>tasto destro</b> per eliminarlo. Cliccandolo lo selezioni:
-      in alto alla timeline compaiono <b>Sostituisci col corrente</b> ed <b>Elimina</b>.</li>
-</ol>
-<h3>Al volo, ascoltando</h3>
-<p>Mentre il brano suona premi <span class="k">1</span>…<span class="k">8</span> (scene del banco scelto),
-<span class="k">B</span> (blackout) o <span class="k">Invio</span> (il richiamo selezionato): il richiamo viene inserito
-alla testina, agganciato alla griglia.</p>
+<figure>
+  <img src="img/richiamo.jpg" alt="Aggiungere un richiamo">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Scegli a sinistra cosa richiamare: una scena (S1…S8 del banco), un Chase o Blackout.</li>
+    <li><b class="n">2</b>Clicca sulla <b>corsia dei richiami</b> nel punto voluto: il richiamo si aggancia alla griglia.
+        <b>Trascina</b> per spostarlo, <b>tasto destro</b> per eliminarlo.</li>
+  </ol></figcaption>
+</figure>
+<figure>
+  <img src="img/al-volo.jpg" alt="Richiami al volo">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Fai <b>Play</b> e, ascoltando, premi <span class="k">1</span>…<span class="k">8</span> (scene del banco scelto),
+        <span class="k">B</span> (blackout) o <span class="k">Invio</span>…</li>
+    <li><b class="n">2</b>…i richiami vengono inseriti alla testina, agganciati alla griglia.</li>
+  </ol></figcaption>
+</figure>
 <p><b>Aggancio</b>: battuta, 1/4, 1/8, 1/16 o terzine. <b>Zoom</b>: cursore oppure <span class="k">Ctrl</span>+rotella
-(<span class="k">⌘</span>+rotella sul Mac). La rotella da sola scorre la timeline.</p>
-<p>I <b>chase</b> sulla centralina girano alla velocità del fader Speed: per vederli in anteprima scegli il chase a sinistra,
-<b>Definisci passi</b> e aggiungi le scene che lo compongono.</p>
+(<span class="k">⌘</span>+rotella sul Mac). La rotella da sola scorre la timeline.
+I <b>chase</b> sulla centralina girano alla velocità del fader Speed: per vederli in anteprima scegli il chase a sinistra e premi <b>Definisci passi</b>.</p>
 
 <h2 id="export">8. Passo 5 – Il MIDI per il B.Beat</h2>
+<figure>
+  <img class="small" src="img/menu-file.jpg" alt="Il menu File">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b><b>Salva</b> il progetto (file .luci3d).</li>
+    <li><b class="n">2</b><b>Carica audio di riferimento</b>: la base del brano.</li>
+    <li><b class="n">3</b><b>Esporta MIDI (tipo 0)</b>: il file da caricare sul B.Beat (se non lo accetta, prova il tipo 1).</li>
+    <li><b class="n">4</b><b>MIDI di prova</b>: per verificare la mappa MIDI della centralina (vedi <a href="#mappa">sotto</a>).</li>
+    <li><b class="n">5</b><b>Scheda di programmazione</b>: pagina da stampare con i fader di ogni scena.</li>
+  </ol></figcaption>
+</figure>
 <ol>
-  <li><b>File → Salva</b> il progetto (file <b>.luci3d</b>).</li>
-  <li><b>File → Esporta MIDI (tipo 0, una traccia)…</b>: è il formato più compatibile.
-      Se il B.Beat non lo accetta, prova il <b>tipo 1</b>.</li>
-  <li>Nel progetto del brano sul B.Beat carica questo file MIDI insieme alla base.</li>
+  <li>Nel progetto del brano sul B.Beat carica il file MIDI insieme alla base.</li>
   <li>Collega la <b>MIDI OUT</b> del B.Beat alla <b>MIDI IN</b> della centralina e attiva il MIDI sulla centralina
       (tasto <b>MIDI/ADD</b>, stesso canale impostato in Luci3D).</li>
 </ol>
-<p>Il MIDI parte insieme all'audio: l'inizio del file corrisponde all'inizio della base.
-Se qualche richiamo non è raggiungibile via MIDI, all'esportazione la barra in basso lo segnala.</p>
+<p>Il MIDI parte insieme all'audio. Se qualche richiamo non è raggiungibile via MIDI, all'esportazione la barra in basso lo segnala.</p>
 
 <h2 id="vista">9. La vista 3D</h2>
-<ul>
-  <li><b>Trascina</b> per ruotare, <b>tasto destro</b> (o centrale) per spostare, <b>rotella</b> per lo zoom.</li>
-  <li>Camere pronte: <b>Pubblico</b>, <b>Dall'alto</b>, <b>Lato</b>, <b>Regia</b>.</li>
-  <li><b>Foschia</b>: rende visibili i fasci anche senza fumo (dal vivo senza fumo i fasci si vedono poco).</li>
-  <li>Le dimensioni del palco si cambiano in <b>Palco (m)</b>: L larghezza, H altezza, P profondità.
-      Le americane compaiono da sole dove ci sono luci appese.</li>
-  <li><b>Vista frontale</b> e <b>Pianta</b> sono viste 2D più leggere, dove le luci si spostano trascinandole.</li>
-</ul>
+<figure>
+  <img src="img/vista3d.jpg" alt="La vista 3D">
+  <figcaption><ol class="legend">
+    <li><b class="n">1</b>Scheda <b>3D</b> (accanto: Vista frontale e Pianta, più leggere).</li>
+    <li><b class="n">2</b>Camere pronte: <b>Pubblico</b>, <b>Dall'alto</b>, <b>Lato</b>, <b>Regia</b>.</li>
+    <li><b class="n">3</b><b>Foschia</b>: rende visibili i fasci anche senza fumo.</li>
+    <li><b class="n">4</b>Trascina per ruotare, tasto destro per spostare, rotella per lo zoom. Clic su una luce per selezionarla.</li>
+  </ol></figcaption>
+</figure>
 
 <h2 id="mappa">10. Mappa MIDI della centralina</h2>
 <p>Ogni scena corrisponde a una nota, un semitono dopo l'altra: nota = base + (banco−1)×8 + (scena−1).
-Chase 1–6 = note 120–125, blackout = nota 126. Luci3D mostra la nota anche nel formato degli appunti
-(es. "1 DO", "2 SIb").</p>
+Chase 1–6 = note 120–125, blackout = nota 126. Luci3D mostra la nota anche nel formato degli appunti (es. "1 DO", "2 SIb").</p>
 <div class="warn"><b>Da verificare una volta.</b> <b>File → MIDI di prova</b> crea un file che richiama B1·S1 alla battuta 1,
-B1·S2 alla battuta 2 e così via, fino al banco 4, poi il blackout (120 BPM). Caricalo sul B.Beat e guarda la centralina.
-Se le scene sono spostate, correggi <b>Nota banco 1 · scena 1</b> in pannello di destra →
-<b>Profilo centralina e mappa MIDI</b> (per esempio 36). Lì si impostano anche canale MIDI, durata e velocity delle note
-ed eventuali eccezioni.</div>
+B1·S2 alla battuta 2 e così via fino al banco 4, poi il blackout (120 BPM). Caricalo sul B.Beat e guarda la centralina.
+Se le scene sono spostate, correggi <b>Nota banco 1 · scena 1</b> in pannello di destra → <b>Profilo centralina e mappa MIDI</b>
+(per esempio 36). Lì si impostano anche canale MIDI, durata e velocity delle note ed eventuali eccezioni.</div>
 
 <h2 id="cattura">11. Cattura delle scene con Arduino</h2>
-<p>Serve un <b>Arduino Uno</b> con la <b>shield DMX</b> (keyestudio). Lo sketch è nella cartella
-<b>firmware/luci3d_cattura_dmx</b>.</p>
+<p>Serve un <b>Arduino Uno</b> con la <b>shield DMX</b> (keyestudio). Lo sketch è nella cartella <b>firmware/luci3d_cattura_dmx</b>.</p>
 <ol>
   <li>Carica lo sketch con l'IDE di Arduino <b>con il ponticello EN tolto</b>.</li>
   <li>Rimetti i ponticelli per l'uso: <b>EN</b>, <b>Slave</b>, <b>TX-io</b>, <b>RX-uart</b> (verifica sulla scheda).</li>
   <li>Cavo DMX dall'<b>uscita DMX della centralina</b> all'<b>ingresso XLR della shield</b>; Arduino al computer via USB.</li>
-  <li>In Luci3D, a sinistra → <b>Cattura dalla centralina</b>: scegli la porta e premi <b>Collega</b>.
-      Il palco mostra in tempo reale quello che esce dalla centralina.</li>
+  <li>A sinistra → <b>Cattura dalla centralina</b>: scegli la porta e premi <b>Collega</b>. Il palco mostra in tempo reale la centralina.</li>
   <li>Sulla centralina richiama una scena, in Luci3D scegli la stessa scena e premi <b>Cattura</b> (tasto <span class="k">C</span>).
-      Con "passa alla scena successiva" attivo, si va avanti da soli: richiami la scena dopo, premi C, e così via.</li>
+      Con "passa alla scena successiva" attivo si va avanti da soli.</li>
 </ol>
 <p>Arduino originale: nessun driver. Cloni con chip CH340: sul Mac serve il driver WCH.</p>
 
 <h2 id="libreria">12. Libreria delle luci</h2>
 <p>Sono inclusi circa 2.400 modelli da <b>QLC+</b> e <b>Open Fixture Library</b>, utilizzabili senza internet.
-Nella finestra della libreria si vede la data di ogni fonte.</p>
-<ul>
-  <li><b>Controlla aggiornamenti</b> confronta con internet; se ci sono novità compare <b>Aggiorna</b>,
-      che scarica solo i file nuovi o cambiati.</li>
-  <li>Un modello scaricato altrove (file <b>.qxf</b>) si apre con <b>Da file…</b>.</li>
-</ul>
+Nella finestra della libreria si vede la data di ogni fonte; <b>Controlla aggiornamenti</b> confronta con internet e,
+se ci sono novità, <b>Aggiorna</b> scarica solo i file nuovi o cambiati. Un file .qxf scaricato altrove si apre con <b>Da file…</b>.</p>
 
 <h2 id="tasti">13. Scorciatoie</h2>
 <table>
@@ -243,6 +314,7 @@ Nella finestra della libreria si vede la data di ogni fonte.</p>
   <tr><td>La centralina richiama scene diverse</td><td>Verifica la mappa con il <b>MIDI di prova</b> e correggi la nota base.</td></tr>
   <tr><td>La centralina non reagisce</td><td>MIDI attivo sulla centralina? Stesso canale MIDI? Cavo da MIDI OUT a MIDI IN?</td></tr>
   <tr><td>Sul palco la luce fa cose diverse da quella vera</td><td>Modalità canali o indirizzo sbagliati: ricontrolla il display della luce e il modello scelto.</td></tr>
+  <tr><td>Il palco non mostra i richiami</td><td>Togli la spunta <b>Mostra questa scena sul palco</b> (mostra la scena in modifica invece della timeline).</td></tr>
   <tr><td>La vista 3D è nera o lenta</td><td>Usa <b>Vista frontale</b> o <b>Pianta</b>.</td></tr>
   <tr><td>Arduino: "nessun segnale DMX"</td><td>Controlla cavo DMX e ponticelli (EN inserito, RX-uart).</td></tr>
 </table>

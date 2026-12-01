@@ -96,6 +96,42 @@ pub struct Fixture {
     pub pan_max: f32,
     #[serde(default = "default_tilt")]
     pub tilt_max: f32,
+    /// Come è montata: americana, asta o pavimento (Auto = dall'altezza)
+    #[serde(default)]
+    pub mount: Mount,
+}
+
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub enum Mount {
+    /// Americana sopra 1,2 m, altrimenti a terra
+    #[default]
+    Auto,
+    Truss,
+    Stand,
+    Floor,
+}
+
+impl Mount {
+    pub const ALL: [Mount; 4] = [Mount::Auto, Mount::Truss, Mount::Stand, Mount::Floor];
+    pub fn label(&self) -> &'static str {
+        match self {
+            Mount::Auto => "Automatico",
+            Mount::Truss => "Americana",
+            Mount::Stand => "Asta (treppiede)",
+            Mount::Floor => "Pavimento",
+        }
+    }
+}
+
+impl Fixture {
+    /// Supporto effettivo (Auto risolto in base all'altezza)
+    pub fn effective_mount(&self) -> Mount {
+        match self.mount {
+            Mount::Auto if self.pos[1] > 1.2 => Mount::Truss,
+            Mount::Auto => Mount::Floor,
+            m => m,
+        }
+    }
 }
 
 fn default_pan() -> f32 {
@@ -118,6 +154,7 @@ impl Default for Fixture {
             caps: Vec::new(),
             pan_max: default_pan(),
             tilt_max: default_tilt(),
+            mount: Mount::Auto,
         }
     }
 }

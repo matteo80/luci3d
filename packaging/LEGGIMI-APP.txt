@@ -8,7 +8,8 @@ AVVIO
    Se non compare "Apri": Preferenze di Sistema > Sicurezza e Privacy > Generali > "Apri comunque".
    Dalla seconda volta basta il doppio clic.
 
-GUIDA COMPLETA: Guida-Luci3D.html (anche dal programma: menu Aiuto > Guida)
+GUIDA CON FOTO E VIDEO: cartella guida > Guida-Luci3D.html (anche dal programma: menu Aiuto > Guida)
+PER CHI INIZIA: guarda il video guida/video/2-da-zero.mp4
 
 PROVA CONSIGLIATA
 - File > Apri… > cartella esempi > demo.luci3d

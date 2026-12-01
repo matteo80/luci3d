@@ -197,6 +197,20 @@ impl LuciApp {
 
     // ---------- file ----------
 
+    /// Finestra file che parte dalla cartella del progetto (o dell'audio)
+    fn dialog(&self) -> rfd::FileDialog {
+        let dir = self
+            .path
+            .as_ref()
+            .and_then(|p| p.parent().map(Path::to_path_buf))
+            .or_else(|| self.project.audio_path(None).and_then(|a| a.parent().map(Path::to_path_buf)))
+            .filter(|d| d.is_dir());
+        match dir {
+            Some(d) => rfd::FileDialog::new().set_directory(d),
+            None => rfd::FileDialog::new(),
+        }
+    }
+
     fn load_audio(&mut self, path: &Path) {
         if let Some(p) = &self.player {
             p.set_playing(false);
@@ -277,7 +291,7 @@ impl LuciApp {
     }
 
     fn choose_audio(&mut self) {
-        if let Some(p) = rfd::FileDialog::new()
+        if let Some(p) = self.dialog()
             .add_filter("Audio", &["wav", "mp3", "flac", "aif", "aiff", "m4a", "aac"])
             .pick_file()
         {
@@ -317,7 +331,7 @@ impl LuciApp {
     fn save(&mut self, save_as: bool) {
         let path = match (&self.path, save_as) {
             (Some(p), false) => p.clone(),
-            _ => match rfd::FileDialog::new()
+            _ => match self.dialog()
                 .add_filter("Progetto Luci3D", &[PROJECT_EXT])
                 .set_file_name(format!("{}.{PROJECT_EXT}", self.project.title))
                 .save_file()
@@ -345,7 +359,7 @@ impl LuciApp {
     }
 
     fn export_midi(&mut self, ty: midi::SmfType) {
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = self.dialog()
             .add_filter("File MIDI", &["mid"])
             .set_file_name(format!("{} luci.mid", self.project.title))
             .save_file()
@@ -369,7 +383,7 @@ impl LuciApp {
     }
 
     fn export_test_midi(&mut self) {
-        let Some(path) = rfd::FileDialog::new().add_filter("File MIDI", &["mid"]).set_file_name("prova mappa MIDI.mid").save_file() else {
+        let Some(path) = self.dialog().add_filter("File MIDI", &["mid"]).set_file_name("prova mappa MIDI.mid").save_file() else {
             return;
         };
         let p = midi::test_project(&self.project, 4);
@@ -381,7 +395,7 @@ impl LuciApp {
     }
 
     fn export_sheet(&mut self) {
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = self.dialog()
             .add_filter("Pagina HTML", &["html"])
             .set_file_name(format!("{} scheda luci.html", self.project.title))
             .save_file()
@@ -417,7 +431,7 @@ impl LuciApp {
                     }
                     if ui.button("Apri…").clicked() {
                         ui.close_menu();
-                        if let Some(p) = rfd::FileDialog::new().add_filter("Progetto Luci3D", &[PROJECT_EXT]).pick_file() {
+                        if let Some(p) = self.dialog().add_filter("Progetto Luci3D", &[PROJECT_EXT]).pick_file() {
                             self.open_project(&p);
                         }
                     }
@@ -834,10 +848,30 @@ impl LuciApp {
         let per = self.project.console.channels_per_scanner as u16;
         let next = self.project.fixtures.iter().map(|f| f.last_channel()).max().unwrap_or(0);
         f.address = next.div_ceil(per) * per + 1;
-        let n = self.project.fixtures.len();
         let [w, h, _] = self.project.stage;
         let is_fog = f.roles.contains(&fixture::Role::Fog);
-        f.pos = if is_fog { [w * 0.4, 0.2, -1.0] } else { [-w / 2.0 + 0.6 + (n as f32 % (w - 1.0).max(1.0)), h * 0.9, 0.0] };
+        let y = if is_fog { 0.2 } else { h * 0.9 };
+        // Il punto della fila più lontano dalle luci già presenti alla stessa altezza
+        let others: Vec<f32> = self.project.fixtures.iter().filter(|o| (o.pos[1] - y).abs() < 0.6).map(|o| o.pos[0]).collect();
+        let mut best = (0.0f32, f32::MIN);
+        let mut x = -w / 2.0 + 0.5;
+        while x <= w / 2.0 - 0.5 {
+            let d = others.iter().map(|o| (o - x).abs()).fold(f32::MAX, f32::min);
+            if d > best.1 + 0.01 {
+                best = (x, d);
+            }
+            x += 0.25;
+        }
+        // Di norma in fila da sinistra a destra, a 1,2 m dall'ultima; a fila piena, il punto più libero
+        let next = others.iter().copied().fold(f32::MIN, f32::max) + 1.2;
+        let x = if others.is_empty() {
+            -w / 2.0 + 0.8
+        } else if next <= w / 2.0 - 0.4 {
+            next
+        } else {
+            best.0
+        };
+        f.pos = if is_fog { [w / 2.0 - 0.8, 0.2, -1.0] } else { [x, y, 0.0] };
         self.project.fixtures.push(f);
         self.stage.selected = Some(self.project.fixtures.len() - 1);
         self.dirty = true;
@@ -1054,7 +1088,7 @@ impl LuciApp {
         let Some((def, mut mode)) = self.pending_qxf.take() else { return };
         let mut open = true;
         let mut add = false;
-        egui::Window::new("Importa da QLC+").collapsible(false).resizable(false).open(&mut open).show(ctx, |ui| {
+        egui::Window::new("Importa da QLC+").collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).open(&mut open).show(ctx, |ui| {
             ui.label(RichText::new(def.title()).strong());
             if !def.kind.is_empty() {
                 ui.small(&def.kind);
@@ -1078,7 +1112,8 @@ impl LuciApp {
         });
         if add {
             let n = self.project.fixtures.len() + 1;
-            let short: String = def.model.split_whitespace().take(2).collect::<Vec<_>>().join(" ");
+            let short = def.manufacturer.split_whitespace().next().filter(|m| !m.is_empty() && *m != "Generic").map(String::from)
+                .unwrap_or_else(|| def.model.split_whitespace().take(2).collect::<Vec<_>>().join(" "));
             let f = def.to_fixture(mode, format!("{short} {n}"), 1);
             self.status = format!("Aggiunta {} ({})", f.name, f.model);
             self.add_fixture(f);
@@ -1170,6 +1205,31 @@ impl LuciApp {
                                 ui.label("Pos (m)");
                                 for (k, n) in ["x", "y", "z"].iter().enumerate() {
                                     ch |= ui.add(egui::DragValue::new(&mut f.pos[k]).speed(0.05).prefix(format!("{n} ")).max_decimals(2)).changed();
+                                }
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Supporto");
+                                let before = f.mount;
+                                egui::ComboBox::from_id_salt(("mount", i)).width(130.0).selected_text(f.mount.label()).show_ui(ui, |ui| {
+                                    for m in fixture::Mount::ALL {
+                                        ui.selectable_value(&mut f.mount, m, m.label());
+                                    }
+                                });
+                                if f.mount != before {
+                                    // Posizione e puntamento tipici del supporto scelto
+                                    match f.mount {
+                                        fixture::Mount::Floor => {
+                                            f.pos[1] = 0.15;
+                                            f.aim[1] = 150.0;
+                                        }
+                                        fixture::Mount::Stand => {
+                                            f.pos[1] = f.pos[1].clamp(1.0, 2.5).max(1.8);
+                                            f.aim[1] = 70.0;
+                                        }
+                                        fixture::Mount::Truss if f.pos[1] < 2.0 => f.pos[1] = self.project.stage[1] * 0.9,
+                                        _ => {}
+                                    }
+                                    ch = true;
                                 }
                             });
                             ui.horizontal(|ui| {
