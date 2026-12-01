@@ -303,6 +303,11 @@ pub fn update_ofl(target: &SourceVersion, progress: &dyn Fn(String)) -> Result<u
         std::fs::create_dir_all(tmp.join("estratti")).map_err(|e| e.to_string())?;
         let mut c = Command::new("tar");
         c.args(["-xf", "ofl.zip", "-C", "estratti"]);
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            c.creation_flags(0x0800_0000); // nessuna finestra di console
+        }
         c
     };
     let st = ex.current_dir(&tmp).output().map_err(|e| format!("Estrazione non riuscita: {e}"))?;

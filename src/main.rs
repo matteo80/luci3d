@@ -1,3 +1,6 @@
+// Su Windows niente finestra di console dietro l'app (solo nella build release).
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 //! luci3d — programmazione offline di luci e fumo per centralina DMX 192 via file MIDI.
 
 mod app;

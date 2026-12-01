@@ -3,7 +3,7 @@ Data: 01/12/2026
 
 Continuo un lavoro iniziato in un'altra chat. Ecco il punto della situazione:
 
-Cartella: D:\Progetti AI\dmx (git, branch main, ultimo commit 97dbfca, repo privato github.com/matteo80/luci3d, release v0.1.0)
+Cartella: D:\Progetti AI\dmx (git, branch main, ultimo commit 97dbfca, repo pubblico github.com/matteo80/luci3d, release v0.1.1)
 Dove eravamo: Luci3D (Rust, egui/wgpu) serve a programmare offline luci e fumo a tempo con la base ed esportare un MIDI per il B.Beat (M-Live), che dal vivo richiama le scene della centralina "DMX Wireless 192W" (layout DMX Operator 192: 12 Scanner × 16 ch, 30 banchi × 8 scene, 6 chase). La v0.1.0 è pubblicata con l'app Mac e lo zip Windows; si aspetta la prova dell'amico sul suo Mac.
 Decisioni prese:
 - Software nostro, non QLC+: QLC+ non esporta MIDI e vuole un'interfaccia USB-DMX.
