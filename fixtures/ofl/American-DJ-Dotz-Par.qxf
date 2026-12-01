@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/american-dj/dotz-par</Name>
+  <Version>1.3.2</Version>
+  <Author>TAKU, Felix Edelmann, JonahKr</Author>
+ </Creator>
+ <Manufacturer>American DJ</Manufacturer>
+ <Model>Dotz Par</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Master Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Color Macros">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="7" Preset="ColorMacro" Res1="#fcded8">Bastard Amber</Capability>
+  <Capability Min="8" Max="15" Preset="ColorMacro" Res1="#ffbe55">Medium Amber</Capability>
+  <Capability Min="16" Max="23" Preset="ColorMacro" Res1="#fcd7b3">Pale Amber Gold</Capability>
+  <Capability Min="24" Max="31" Preset="ColorMacro" Res1="#fea562">Gallo Gold</Capability>
+  <Capability Min="32" Max="39" Preset="ColorMacro" Res1="#faa873">Golden Amber</Capability>
+  <Capability Min="40" Max="47" Preset="ColorMacro" Res1="#f50000">Light Red</Capability>
+  <Capability Min="48" Max="55" Preset="ColorMacro" Res1="#c8003c">Medium Red</Capability>
+  <Capability Min="56" Max="63" Preset="ColorMacro" Res1="#ffa0b9">Medium Pink</Capability>
+  <Capability Min="64" Max="71" Preset="ColorMacro" Res1="#e05061">Broadway Pink</Capability>
+  <Capability Min="72" Max="79" Preset="ColorMacro" Res1="#ff64c8">Follies Pink</Capability>
+  <Capability Min="80" Max="87" Preset="ColorMacro" Res1="#e6aafa">Light Lavender</Capability>
+  <Capability Min="88" Max="95" Preset="ColorMacro" Res1="#c8b4e6">Special Lavender</Capability>
+  <Capability Min="96" Max="103" Preset="ColorMacro" Res1="#b46ef0">Lavender</Capability>
+  <Capability Min="104" Max="111" Preset="ColorMacro" Res1="#002656">Indigo</Capability>
+  <Capability Min="112" Max="119" Preset="ColorMacro" Res1="#008ed0">Hemsley Blue</Capability>
+  <Capability Min="120" Max="127" Preset="ColorMacro" Res1="#3494d1">Tipton Blue</Capability>
+  <Capability Min="128" Max="135" Preset="ColorMacro" Res1="#1086c9">Light Steel Blue</Capability>
+  <Capability Min="136" Max="143" Preset="ColorMacro" Res1="#0091d4">Light Sky Blue</Capability>
+  <Capability Min="144" Max="151" Preset="ColorMacro" Res1="#46b4f0">Sky Blue</Capability>
+  <Capability Min="152" Max="159" Preset="ColorMacro" Res1="#0081b8">Brilliant Blue</Capability>
+  <Capability Min="160" Max="167" Preset="ColorMacro" Res1="#005373">Light Green Blue</Capability>
+  <Capability Min="168" Max="175" Preset="ColorMacro" Res1="#00d2e6">Bright Blue</Capability>
+  <Capability Min="176" Max="183" Preset="ColorMacro" Res1="#1064a7">Primary Blue</Capability>
+  <Capability Min="184" Max="191" Preset="ColorMacro" Res1="#5000aa">Congo Blue</Capability>
+  <Capability Min="192" Max="199" Preset="ColorMacro" Res1="#d1dbb6">Pale Yellow Green</Capability>
+  <Capability Min="200" Max="207" Preset="ColorMacro" Res1="#5adc5a">Moss Green</Capability>
+  <Capability Min="208" Max="215" Preset="ColorMacro" Res1="#4bc300">Primary Green</Capability>
+  <Capability Min="216" Max="223" Preset="ColorMacro" Res1="#806bde">Double CTB</Capability>
+  <Capability Min="224" Max="231" Preset="ColorMacro" Res1="#ff0000">Full Red</Capability>
+  <Capability Min="232" Max="239" Preset="ColorMacro" Res1="#00ff00">Full Green</Capability>
+  <Capability Min="240" Max="247" Preset="ColorMacro" Res1="#0000ff">Full Blue</Capability>
+  <Capability Min="248" Max="255" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+ </Channel>
+ <Channel Name="Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="20">Color fade/change</Capability>
+  <Capability Min="21" Max="40">Color jump (7 colors)</Capability>
+  <Capability Min="41" Max="60" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (7 colors)</Capability>
+  <Capability Min="61" Max="80">Color jump (3 colors)</Capability>
+  <Capability Min="81" Max="100" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (3 colors)</Capability>
+  <Capability Min="101" Max="120" Preset="Alias">
+   Color fade sound-controlled
+   <Alias Mode="9-channel" Channel="Program Speed" With="Sound Sensitivity"/>
+  </Capability>
+  <Capability Min="121" Max="140" Preset="Alias">
+   Color jump sound-controlled
+   <Alias Mode="9-channel" Channel="Program Speed" With="Sound Sensitivity"/>
+  </Capability>
+  <Capability Min="141" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Sound Sensitivity">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Sound sensitivity low…high</Capability>
+ </Channel>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer Curves">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="41">Standard</Capability>
+  <Capability Min="42" Max="84">Stage</Capability>
+  <Capability Min="85" Max="127">TV</Capability>
+  <Capability Min="128" Max="170">Architectural</Capability>
+  <Capability Min="171" Max="213">Theatre</Capability>
+  <Capability Min="214" Max="255">Default to unit curve setting</Capability>
+ </Channel>
+ <Mode Name="3-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+ </Mode>
+ <Mode Name="4-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">Master Dimmer</Channel>
+ </Mode>
+ <Mode Name="5-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">Master Dimmer</Channel>
+  <Channel Number="4">Dimmer Curves</Channel>
+ </Mode>
+ <Mode Name="9-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">Master Dimmer</Channel>
+  <Channel Number="4">Color Macros</Channel>
+  <Channel Number="5">Programs</Channel>
+  <Channel Number="6">Program Speed</Channel>
+  <Channel Number="7">Strobe</Channel>
+  <Channel Number="8">Dimmer Curves</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="36W COB Tri LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="2" Width="114" Height="222" Depth="209"/>
+  <Lens Name="Other" DegreesMin="25" DegreesMax="60"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="36"/>
+ </Physical>
+</FixtureDefinition>

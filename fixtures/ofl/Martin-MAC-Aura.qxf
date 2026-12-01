@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/martin/mac-aura</Name>
+  <Version>1.3.2</Version>
+  <Author>novasfronteiras.co</Author>
+ </Creator>
+ <Manufacturer>Martin</Manufacturer>
+ <Model>MAC Aura</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Shutter">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="19" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="20" Max="24" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="25" Max="64" Preset="StrobeFastToSlow">Strobe fast…slow</Capability>
+  <Capability Min="65" Max="69" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="70" Max="84" Preset="RampUpFastToSlow">Ramp up strobe fast…slow</Capability>
+  <Capability Min="85" Max="89" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="90" Max="104" Preset="RampDownFastToSlow">Ramp down strobe fast…slow</Capability>
+  <Capability Min="105" Max="109" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="110" Max="124" Preset="StrobeRandomFastToSlow">Random strobe fast…slow</Capability>
+  <Capability Min="125" Max="129" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="130" Max="144" Preset="RampUpFastToSlow">Random ramp up strobe fast…slow</Capability>
+  <Capability Min="145" Max="149" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="150" Max="164" Preset="RampDownFastToSlow">Random ramp down strobe fast…slow</Capability>
+  <Capability Min="165" Max="169" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="170" Max="184" Preset="FastToSlow">Burst strobe effect fast…slow</Capability>
+  <Capability Min="185" Max="189" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="190" Max="204" Preset="FastToSlow">Random burst strobe effect fast…slow</Capability>
+  <Capability Min="205" Max="209" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="210" Max="224" Preset="PulseFastToSlow">Pulse strobe fast…slow (Sine wave)</Capability>
+  <Capability Min="225" Max="229" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="230" Max="244" Preset="FastToSlow">Burst strobe effect fast…slow</Capability>
+  <Capability Min="245" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Beam dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Zoom" Preset="BeamZoomBigSmall"/>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="255" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="255" Preset="PositionTiltFine"/>
+ <Channel Name="Fixture control settings">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="14" Preset="ResetAll">reset entire fixture</Capability>
+  <Capability Min="15" Max="39">No function</Capability>
+  <Capability Min="40" Max="44">PTSP = NORM</Capability>
+  <Capability Min="45" Max="49">PTSP = FAST</Capability>
+  <Capability Min="50" Max="54">PTSP = SLOW</Capability>
+  <Capability Min="55" Max="59">No function</Capability>
+  <Capability Min="60" Max="64">Fan mode FULL</Capability>
+  <Capability Min="65" Max="69">No function</Capability>
+  <Capability Min="70" Max="74">Fan mode REGULATED</Capability>
+  <Capability Min="75" Max="89">No function</Capability>
+  <Capability Min="90" Max="94">Calibrated color output mode COLOR CALIB = ON</Capability>
+  <Capability Min="95" Max="99">No function</Capability>
+  <Capability Min="100" Max="104">Raw color output mode COLOR CALIB = OFF</Capability>
+  <Capability Min="105" Max="109">No function</Capability>
+  <Capability Min="110" Max="114">Fast dimming, speed of changes unrestricted</Capability>
+  <Capability Min="115" Max="119">No function</Capability>
+  <Capability Min="120" Max="124">Smooth dimming, speed of changes restricted slightly</Capability>
+  <Capability Min="125" Max="249">No function</Capability>
+  <Capability Min="250" Max="255">Illuminate display</Capability>
+ </Channel>
+ <Channel Name="Beam color wheel effect">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="14" Preset="ColorMacro" Res1="#ffeb34">LEE 790 - Moroccan Pink</Capability>
+  <Capability Min="15" Max="19" Preset="ColorMacro" Res1="#d68630">LEE 157 - Pink</Capability>
+  <Capability Min="20" Max="24" Preset="ColorMacro" Res1="#ff002c">LEE 332 - Special rose Pink</Capability>
+  <Capability Min="25" Max="29" Preset="ColorMacro" Res1="#ff3b71">LEE 328 - Follies Pink</Capability>
+  <Capability Min="30" Max="34" Preset="ColorMacro" Res1="#ff8adb">LEE 345 - Fuchsia Pink</Capability>
+  <Capability Min="35" Max="39" Preset="ColorMacro" Res1="#e2afe2">LEE 194 - Surprise Pink</Capability>
+  <Capability Min="40" Max="44" Preset="ColorMacro" Res1="#2801ff">LEE 181 - Congo Blue</Capability>
+  <Capability Min="45" Max="49" Preset="ColorMacro" Res1="#0000ff">LEE 071 - Tokyo Blue</Capability>
+  <Capability Min="50" Max="54" Preset="ColorMacro" Res1="#004eff">LEE 120 - Deep Blue</Capability>
+  <Capability Min="55" Max="59" Preset="ColorMacro" Res1="#00c7ff">LEE 079 - Just Blue</Capability>
+  <Capability Min="60" Max="64" Preset="ColorMacro" Res1="#00ffea">LEE 132 - Medium Blue</Capability>
+  <Capability Min="65" Max="69" Preset="ColorMacro" Res1="#95f6ff">LEE 200 - Double CT Blue</Capability>
+  <Capability Min="70" Max="74" Preset="ColorMacro" Res1="#89ffe3">LEE 161 - State Blue</Capability>
+  <Capability Min="75" Max="79" Preset="ColorMacro" Res1="#d5dcde">LEE 201 - Full CT Blue</Capability>
+  <Capability Min="80" Max="84" Preset="ColorMacro" Res1="#dbe8af">LEE 202 - Half CT Blue</Capability>
+  <Capability Min="85" Max="89" Preset="ColorMacro" Res1="#cdffc7">LEE 117 - Steel Blue</Capability>
+  <Capability Min="90" Max="94" Preset="ColorMacro" Res1="#73ffa5">LEE 353 - Lighter Blue</Capability>
+  <Capability Min="95" Max="99" Preset="ColorMacro" Res1="#06ff8f">LEE 118 - Light Blue</Capability>
+  <Capability Min="100" Max="104" Preset="ColorMacro" Res1="#00ff5e">LEE 116 - Medium Blue Green</Capability>
+  <Capability Min="105" Max="109" Preset="ColorMacro" Res1="#1dff00">LEE 124 - Dark Green</Capability>
+  <Capability Min="110" Max="114" Preset="ColorMacro" Res1="#20df00">LEE 139 - Primary Green</Capability>
+  <Capability Min="115" Max="119" Preset="ColorMacro" Res1="#4bff00">LEE 089 - Moss Green</Capability>
+  <Capability Min="120" Max="124" Preset="ColorMacro" Res1="#50e800">LEE 122 - Fern Green</Capability>
+  <Capability Min="125" Max="129" Preset="ColorMacro" Res1="#6ce200">LEE 738 - JAS Green</Capability>
+  <Capability Min="130" Max="134" Preset="ColorMacro" Res1="#91c200">LEE 088 - Lime Green</Capability>
+  <Capability Min="135" Max="139" Preset="ColorMacro" Res1="#d2ff00">LEE 100 - Spring Yellow</Capability>
+  <Capability Min="140" Max="144" Preset="ColorMacro" Res1="#e1e800">LEE 104 - Deep Amber</Capability>
+  <Capability Min="145" Max="149" Preset="ColorMacro" Res1="#17d700">LEE 179 - Chrome Orange</Capability>
+  <Capability Min="150" Max="154" Preset="ColorMacro" Res1="#f7d600">LEE 105 - Orange</Capability>
+  <Capability Min="155" Max="159" Preset="ColorMacro" Res1="#ffa300">LEE 021 - Gold Amber</Capability>
+  <Capability Min="160" Max="164" Preset="ColorMacro" Res1="#ff9800">LEE 778 - Millennium Gold</Capability>
+  <Capability Min="165" Max="169" Preset="ColorMacro" Res1="#ff6c00">LEE 135 - Deep Golden Amber</Capability>
+  <Capability Min="170" Max="174" Preset="ColorMacro" Res1="#ff5000">LEE 164 - Flame Red</Capability>
+  <Capability Min="175" Max="179">No function</Capability>
+  <Capability Min="180" Max="201" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade fast…slow (Virtual color wheel rotation)</Capability>
+  <Capability Min="202" Max="207">Color fade stop (Virtual color wheel rotation)</Capability>
+  <Capability Min="208" Max="229" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade reverse slow…fast (Virtual color wheel rotation)</Capability>
+  <Capability Min="230" Max="234">No function</Capability>
+  <Capability Min="235" Max="239">Random color fast</Capability>
+  <Capability Min="240" Max="244">Random color 50% speed</Capability>
+  <Capability Min="245" Max="249">Random color slow</Capability>
+  <Capability Min="250" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Beam red" Preset="IntensityRed"/>
+ <Channel Name="Beam green" Preset="IntensityGreen"/>
+ <Channel Name="Beam blue" Preset="IntensityBlue"/>
+ <Channel Name="Beam white" Preset="IntensityWhite"/>
+ <Channel Name="Beam CTC">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="19">No function</Capability>
+  <Capability Min="20" Max="255">Color temperature 10000…2500K</Capability>
+ </Channel>
+ <Channel Name="FX1 select">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">Idle</Capability>
+  <Capability Min="10" Max="12">Dimmer sync</Capability>
+  <Capability Min="13" Max="15">Strobe sync</Capability>
+  <Capability Min="16" Max="18">Dimmer + strobe sync</Capability>
+  <Capability Min="19" Max="21">Aura color sync</Capability>
+  <Capability Min="22" Max="24">Aura all sync</Capability>
+  <Capability Min="25" Max="39">Reserved</Capability>
+  <Capability Min="40" Max="42" Preset="Alias">
+   Aura strobe delay
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Trigger Delay"/>
+  </Capability>
+  <Capability Min="43" Max="45" Preset="Alias">
+   Strobe alternate single
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="46" Max="48" Preset="Alias">
+   Strobe alternate dual
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="49" Max="51" Preset="Alias">
+   Strobe alternate triple
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="52" Max="54" Preset="Alias">
+   3-step strobe
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="55" Max="60">Reserved</Capability>
+  <Capability Min="61" Max="63" Preset="Alias">
+   Intensity random alternate
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="64" Max="66" Preset="Alias">
+   Aura ramp, Beam flash
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="67" Max="69" Preset="Alias">
+   Beam ramp, Aura flash
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="70" Max="72" Preset="Alias">
+   Intensity Aura, Beam ramp
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="73" Max="75" Preset="Alias">
+   Intensity Beam, Aura ramp
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="76" Max="99">Reserved</Capability>
+  <Capability Min="100" Max="102" Preset="Alias">
+   Aura color offset
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Color offset"/>
+  </Capability>
+  <Capability Min="103" Max="108">Reserved</Capability>
+  <Capability Min="109" Max="111" Preset="Alias">
+   Hue shimmer
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Amount"/>
+  </Capability>
+  <Capability Min="112" Max="114" Preset="Alias">
+   Saturation shimmer
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Amount"/>
+  </Capability>
+  <Capability Min="115" Max="126">Reserved</Capability>
+  <Capability Min="127" Max="129">Color strobe</Capability>
+  <Capability Min="130" Max="132" Preset="Alias">
+   Color offset strobe
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Color offset"/>
+  </Capability>
+  <Capability Min="133" Max="135">Aura color strobe</Capability>
+  <Capability Min="136" Max="138" Preset="Alias">
+   Aura color offset strobe
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Color offset"/>
+  </Capability>
+  <Capability Min="139" Max="141" Preset="Alias">
+   Color spikes
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Strength"/>
+  </Capability>
+  <Capability Min="142" Max="159">Reserved</Capability>
+  <Capability Min="160" Max="162" Preset="Alias">
+   Color zoom ramp in
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="163" Max="165" Preset="Alias">
+   Color zoom ramp out
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="166" Max="168" Preset="Alias">
+   Color zoom fade in
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="169" Max="171" Preset="Alias">
+   Color zoom fade out
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="172" Max="174">Reserved</Capability>
+  <Capability Min="175" Max="177" Preset="Alias">
+   Zoom ramp up
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="178" Max="180" Preset="Alias">
+   Zoom ramp down
+   <Alias Mode="Extended" Channel="No Function" With="FX1 adjust Speed"/>
+  </Capability>
+  <Capability Min="181" Max="219">Reserved</Capability>
+  <Capability Min="220" Max="255">Reserved</Capability>
+ </Channel>
+ <Channel Name="FX1 adjust Trigger Delay">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Effect duration instant…long</Capability>
+ </Channel>
+ <Channel Name="FX1 adjust Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="FastToSlow">Effect speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="FX1 adjust Color offset">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Color offset low…high</Capability>
+ </Channel>
+ <Channel Name="FX1 adjust Amount">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Amount low…high</Capability>
+ </Channel>
+ <Channel Name="FX1 adjust Strength">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Strength low…high</Capability>
+ </Channel>
+ <Channel Name="FX2 select">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">Idle</Capability>
+  <Capability Min="10" Max="12">Dimmer sync</Capability>
+  <Capability Min="13" Max="15">Strobe sync</Capability>
+  <Capability Min="16" Max="18">Dimmer + strobe sync</Capability>
+  <Capability Min="19" Max="21">Aura color sync</Capability>
+  <Capability Min="22" Max="24">Aura all sync</Capability>
+  <Capability Min="25" Max="39">Reserved</Capability>
+  <Capability Min="40" Max="42" Preset="Alias">
+   Aura strobe delay
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Trigger Delay"/>
+  </Capability>
+  <Capability Min="43" Max="45" Preset="Alias">
+   Strobe alternate single
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="46" Max="48" Preset="Alias">
+   Strobe alternate dual
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="49" Max="51" Preset="Alias">
+   Strobe alternate triple
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="52" Max="54" Preset="Alias">
+   3-step strobe
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="55" Max="60">Reserved</Capability>
+  <Capability Min="61" Max="63" Preset="Alias">
+   Intensity random alternate
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="64" Max="66" Preset="Alias">
+   Aura ramp, Beam flash
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="67" Max="69" Preset="Alias">
+   Beam ramp, Aura flash
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="70" Max="72" Preset="Alias">
+   Intensity Aura, Beam ramp
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="73" Max="75" Preset="Alias">
+   Intensity Beam, Aura ramp
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="76" Max="99">Reserved</Capability>
+  <Capability Min="100" Max="102" Preset="Alias">
+   Aura color offset
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Color offset"/>
+  </Capability>
+  <Capability Min="103" Max="108">Reserved</Capability>
+  <Capability Min="109" Max="111" Preset="Alias">
+   Hue shimmer
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Amount"/>
+  </Capability>
+  <Capability Min="112" Max="114" Preset="Alias">
+   Saturation shimmer
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Amount"/>
+  </Capability>
+  <Capability Min="115" Max="126">Reserved</Capability>
+  <Capability Min="127" Max="129">Color strobe</Capability>
+  <Capability Min="130" Max="132" Preset="Alias">
+   Color offset strobe
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Color offset"/>
+  </Capability>
+  <Capability Min="133" Max="135">Aura color strobe</Capability>
+  <Capability Min="136" Max="138" Preset="Alias">
+   Aura color offset strobe
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Color offset"/>
+  </Capability>
+  <Capability Min="139" Max="141" Preset="Alias">
+   Color spikes
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Strength"/>
+  </Capability>
+  <Capability Min="142" Max="159">Reserved</Capability>
+  <Capability Min="160" Max="162" Preset="Alias">
+   Color zoom ramp in
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="163" Max="165" Preset="Alias">
+   Color zoom ramp out
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="166" Max="168" Preset="Alias">
+   Color zoom fade in
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="169" Max="171" Preset="Alias">
+   Color zoom fade out
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="172" Max="174">Reserved</Capability>
+  <Capability Min="175" Max="177" Preset="Alias">
+   Zoom ramp up
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="178" Max="180" Preset="Alias">
+   Zoom ramp down
+   <Alias Mode="Extended" Channel="No Function 2" With="FX2 adjust Speed"/>
+  </Capability>
+  <Capability Min="181" Max="219">Reserved</Capability>
+  <Capability Min="220" Max="255">Reserved</Capability>
+ </Channel>
+ <Channel Name="FX2 adjust Trigger Delay">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Effect duration instant…long</Capability>
+ </Channel>
+ <Channel Name="FX2 adjust Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="FastToSlow">Effect speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="FX2 adjust Color offset">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Color offset low…high</Capability>
+ </Channel>
+ <Channel Name="FX2 adjust Amount">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Amount low…high</Capability>
+ </Channel>
+ <Channel Name="FX2 adjust Strength">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Strength low…high</Capability>
+ </Channel>
+ <Channel Name="FX sync">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="49">no sync</Capability>
+  <Capability Min="50" Max="50">sync</Capability>
+  <Capability Min="51" Max="169">sync shift (offset 0 to max)</Capability>
+  <Capability Min="170" Max="209">sync random</Capability>
+  <Capability Min="210" Max="255">no sync random</Capability>
+ </Channel>
+ <Channel Name="Aura shutter">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="19" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="20" Max="24" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="25" Max="64" Preset="StrobeFastToSlow">Strobe fast…slow</Capability>
+  <Capability Min="65" Max="69" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="70" Max="84" Preset="RampUpFastToSlow">Ramp up strobe fast…slow</Capability>
+  <Capability Min="85" Max="89" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="90" Max="104" Preset="RampDownFastToSlow">Ramp down strobe fast…slow</Capability>
+  <Capability Min="105" Max="109" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="110" Max="124" Preset="StrobeRandomFastToSlow">Random strobe fast…slow</Capability>
+  <Capability Min="125" Max="129" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="130" Max="144" Preset="RampUpFastToSlow">Random ramp up strobe fast…slow</Capability>
+  <Capability Min="145" Max="149" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="150" Max="164" Preset="RampDownFastToSlow">Random ramp down strobe fast…slow</Capability>
+  <Capability Min="165" Max="169" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="170" Max="184" Preset="FastToSlow">Burst strobe effect fast…slow</Capability>
+  <Capability Min="185" Max="189" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="190" Max="204" Preset="FastToSlow">Random burst strobe effect fast…slow</Capability>
+  <Capability Min="205" Max="209" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="210" Max="224" Preset="PulseFastToSlow">Pulse strobe fast…slow (Sine wave)</Capability>
+  <Capability Min="225" Max="229" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="230" Max="244" Preset="FastToSlow">Burst strobe effect fast…slow</Capability>
+  <Capability Min="245" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Aura dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Aura color wheel effect">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="14" Preset="ColorMacro" Res1="#ffeb34">LEE 790 - Moroccan Pink</Capability>
+  <Capability Min="15" Max="19" Preset="ColorMacro" Res1="#d68630">LEE 157 - Pink</Capability>
+  <Capability Min="20" Max="24" Preset="ColorMacro" Res1="#ff002c">LEE 332 - Special rose Pink</Capability>
+  <Capability Min="25" Max="29" Preset="ColorMacro" Res1="#ff3b71">LEE 328 - Follies Pink</Capability>
+  <Capability Min="30" Max="34" Preset="ColorMacro" Res1="#ff8adb">LEE 345 - Fuchsia Pink</Capability>
+  <Capability Min="35" Max="39" Preset="ColorMacro" Res1="#e2afe2">LEE 194 - Surprise Pink</Capability>
+  <Capability Min="40" Max="44" Preset="ColorMacro" Res1="#2801ff">LEE 181 - Congo Blue</Capability>
+  <Capability Min="45" Max="49" Preset="ColorMacro" Res1="#0000ff">LEE 071 - Tokyo Blue</Capability>
+  <Capability Min="50" Max="54" Preset="ColorMacro" Res1="#004eff">LEE 120 - Deep Blue</Capability>
+  <Capability Min="55" Max="59" Preset="ColorMacro" Res1="#00c7ff">LEE 079 - Just Blue</Capability>
+  <Capability Min="60" Max="64" Preset="ColorMacro" Res1="#00ffea">LEE 132 - Medium Blue</Capability>
+  <Capability Min="65" Max="69" Preset="ColorMacro" Res1="#95f6ff">LEE 200 - Double CT Blue</Capability>
+  <Capability Min="70" Max="74" Preset="ColorMacro" Res1="#89ffe3">LEE 161 - State Blue</Capability>
+  <Capability Min="75" Max="79" Preset="ColorMacro" Res1="#d5dcde">LEE 201 - Full CT Blue</Capability>
+  <Capability Min="80" Max="84" Preset="ColorMacro" Res1="#dbe8af">LEE 202 - Half CT Blue</Capability>
+  <Capability Min="85" Max="89" Preset="ColorMacro" Res1="#cdffc7">LEE 117 - Steel Blue</Capability>
+  <Capability Min="90" Max="94" Preset="ColorMacro" Res1="#73ffa5">LEE 353 - Lighter Blue</Capability>
+  <Capability Min="95" Max="99" Preset="ColorMacro" Res1="#06ff8f">LEE 118 - Light Blue</Capability>
+  <Capability Min="100" Max="104" Preset="ColorMacro" Res1="#00ff5e">LEE 116 - Medium Blue Green</Capability>
+  <Capability Min="105" Max="109" Preset="ColorMacro" Res1="#1dff00">LEE 124 - Dark Green</Capability>
+  <Capability Min="110" Max="114" Preset="ColorMacro" Res1="#20df00">LEE 139 - Primary Green</Capability>
+  <Capability Min="115" Max="119" Preset="ColorMacro" Res1="#4bff00">LEE 089 - Moss Green</Capability>
+  <Capability Min="120" Max="124" Preset="ColorMacro" Res1="#50e800">LEE 122 - Fern Green</Capability>
+  <Capability Min="125" Max="129" Preset="ColorMacro" Res1="#6ce200">LEE 738 - JAS Green</Capability>
+  <Capability Min="130" Max="134" Preset="ColorMacro" Res1="#91c200">LEE 088 - Lime Green</Capability>
+  <Capability Min="135" Max="139" Preset="ColorMacro" Res1="#d2ff00">LEE 100 - Spring Yellow</Capability>
+  <Capability Min="140" Max="144" Preset="ColorMacro" Res1="#e1e800">LEE 104 - Deep Amber</Capability>
+  <Capability Min="145" Max="149" Preset="ColorMacro" Res1="#17d700">LEE 179 - Chrome Orange</Capability>
+  <Capability Min="150" Max="154" Preset="ColorMacro" Res1="#f7d600">LEE 105 - Orange</Capability>
+  <Capability Min="155" Max="159" Preset="ColorMacro" Res1="#ffa300">LEE 021 - Gold Amber</Capability>
+  <Capability Min="160" Max="164" Preset="ColorMacro" Res1="#ff9800">LEE 778 - Millennium Gold</Capability>
+  <Capability Min="165" Max="169" Preset="ColorMacro" Res1="#ff6c00">LEE 135 - Deep Golden Amber</Capability>
+  <Capability Min="170" Max="174" Preset="ColorMacro" Res1="#ff5000">LEE 164 - Flame Red</Capability>
+  <Capability Min="175" Max="179">No function</Capability>
+  <Capability Min="180" Max="201" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade fast…slow (Virtual color wheel rotation)</Capability>
+  <Capability Min="202" Max="207">Color fade stop (Virtual color wheel rotation)</Capability>
+  <Capability Min="208" Max="229" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade reverse slow…fast (Virtual color wheel rotation)</Capability>
+  <Capability Min="230" Max="234">No function</Capability>
+  <Capability Min="235" Max="239">Random color fast</Capability>
+  <Capability Min="240" Max="244">Random color 50% speed</Capability>
+  <Capability Min="245" Max="249">Random color slow</Capability>
+  <Capability Min="250" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Aura red" Preset="IntensityRed"/>
+ <Channel Name="Aura green" Preset="IntensityGreen"/>
+ <Channel Name="Aura blue" Preset="IntensityBlue"/>
+ <Channel Name="No Function" Preset="NoFunction"/>
+ <Channel Name="No Function 2" Preset="NoFunction"/>
+ <Mode Name="Standard">
+  <Channel Number="0">Shutter</Channel>
+  <Channel Number="1">Beam dimmer</Channel>
+  <Channel Number="2">Zoom</Channel>
+  <Channel Number="3">Pan</Channel>
+  <Channel Number="4">Pan fine</Channel>
+  <Channel Number="5">Tilt</Channel>
+  <Channel Number="6">Tilt fine</Channel>
+  <Channel Number="7">Fixture control settings</Channel>
+  <Channel Number="8">Beam color wheel effect</Channel>
+  <Channel Number="9">Beam red</Channel>
+  <Channel Number="10">Beam green</Channel>
+  <Channel Number="11">Beam blue</Channel>
+  <Channel Number="12">Beam white</Channel>
+  <Channel Number="13">Beam CTC</Channel>
+ </Mode>
+ <Mode Name="Extended">
+  <Channel Number="0">Shutter</Channel>
+  <Channel Number="1">Beam dimmer</Channel>
+  <Channel Number="2">Zoom</Channel>
+  <Channel Number="3">Pan</Channel>
+  <Channel Number="4">Pan fine</Channel>
+  <Channel Number="5">Tilt</Channel>
+  <Channel Number="6">Tilt fine</Channel>
+  <Channel Number="7">Fixture control settings</Channel>
+  <Channel Number="8">Beam color wheel effect</Channel>
+  <Channel Number="9">Beam red</Channel>
+  <Channel Number="10">Beam green</Channel>
+  <Channel Number="11">Beam blue</Channel>
+  <Channel Number="12">Beam white</Channel>
+  <Channel Number="13">Beam CTC</Channel>
+  <Channel Number="14">FX1 select</Channel>
+  <Channel Number="15">No Function</Channel>
+  <Channel Number="16">FX2 select</Channel>
+  <Channel Number="17">No Function 2</Channel>
+  <Channel Number="18">FX sync</Channel>
+  <Channel Number="19">Aura shutter</Channel>
+  <Channel Number="20">Aura dimmer</Channel>
+  <Channel Number="21">Aura color wheel effect</Channel>
+  <Channel Number="22">Aura red</Channel>
+  <Channel Number="23">Aura green</Channel>
+  <Channel Number="24">Aura blue</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="3850" ColourTemperature="10000"/>
+  <Dimensions Weight="5.6" Width="302" Height="360" Depth="302"/>
+  <Lens Name="beam&amp;aura" DegreesMin="11" DegreesMax="58"/>
+  <Focus Type="Head" PanMax="540" TiltMax="232"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="260"/>
+ </Physical>
+</FixtureDefinition>

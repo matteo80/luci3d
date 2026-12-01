@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/qtx/lux-ld30w</Name>
+  <Version>1.3.2</Version>
+  <Author>Nerijus Mongirdas, Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>QTX</Manufacturer>
+ <Model>LUX-LD30W</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="17" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="18" Max="33" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="34" Max="50" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="51" Max="67" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="68" Max="84" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="85" Max="101" Preset="ColorMacro" Res1="#ff7700">Orange</Capability>
+  <Capability Min="102" Max="107" Preset="ColorMacro" Res1="#ff00aa">Purple</Capability>
+  <Capability Min="108" Max="127" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="128" Max="192" Preset="RotationCounterClockwiseFastToSlow">Color Wheel rotation CCW fast…slow</Capability>
+  <Capability Min="193" Max="255" Preset="RotationCounterClockwiseSlowToFast">Color Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="20" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="21" Max="41" Preset="GoboMacro">Gobo 1</Capability>
+  <Capability Min="42" Max="62" Preset="GoboMacro">Gobo 2</Capability>
+  <Capability Min="63" Max="83" Preset="GoboMacro">Gobo 3</Capability>
+  <Capability Min="84" Max="104" Preset="GoboMacro">Gobo 4</Capability>
+  <Capability Min="105" Max="119" Preset="GoboMacro">Gobo 5</Capability>
+  <Capability Min="120" Max="127" Preset="GoboMacro">Gobo 6</Capability>
+  <Capability Min="128" Max="192" Preset="RotationCounterClockwiseFastToSlow">Gobo Wheel rotation CCW fast…slow</Capability>
+  <Capability Min="193" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="1" Max="127" Preset="RotationClockwiseFastToSlow">Gobo stencil rotation CW fast…slow</Capability>
+  <Capability Min="128" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo stencil rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer / Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="0" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="1" Max="115">Intensity off…bright</Capability>
+  <Capability Min="116" Max="243" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="244" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="255" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="255" Preset="PositionTiltFine"/>
+ <Channel Name="Pan/Tilt Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Reset">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="149">No function</Capability>
+  <Capability Min="150" Max="200" Preset="ResetAll">Electronic reset</Capability>
+  <Capability Min="201" Max="255">No function</Capability>
+ </Channel>
+ <Mode Name="10-channel">
+  <Channel Number="0">Color Wheel</Channel>
+  <Channel Number="1">Gobo Wheel</Channel>
+  <Channel Number="2">Gobo rotation</Channel>
+  <Channel Number="3">Dimmer / Strobe</Channel>
+  <Channel Number="4">Pan</Channel>
+  <Channel Number="5">Tilt</Channel>
+  <Channel Number="6">Pan/Tilt Speed</Channel>
+  <Channel Number="7">Pan fine</Channel>
+  <Channel Number="8">Tilt fine</Channel>
+  <Channel Number="9">Reset</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="1x 30W White LED" Lumens="265" ColourTemperature="0"/>
+  <Dimensions Weight="6.8" Width="345" Height="435" Depth="340"/>
+  <Lens Name="Other" DegreesMin="12" DegreesMax="12"/>
+  <Focus Type="Head" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="0"/>
+ </Physical>
+</FixtureDefinition>

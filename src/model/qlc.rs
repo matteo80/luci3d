@@ -197,29 +197,48 @@ pub struct LibEntry {
     pub manufacturer: String,
     pub model: String,
     pub kind: String,
+    /// "QLC+", "OFL" o "altro"
+    pub source: &'static str,
     pub path: std::path::PathBuf,
     /// Testo minuscolo su cui si cerca
     key: String,
 }
 
-/// Legge marca, modello e tipo di tutti i .qxf sotto `dir` (sottocartelle comprese)
-pub fn scan_library(dir: &std::path::Path) -> Vec<LibEntry> {
+fn walk(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
+    let Ok(rd) = std::fs::read_dir(dir) else { return };
+    for e in rd.flatten() {
+        let p = e.path();
+        if p.is_dir() {
+            walk(&p, out);
+        } else if p.extension().and_then(|x| x.to_str()).is_some_and(|x| x.eq_ignore_ascii_case("qxf")) {
+            out.push(p);
+        }
+    }
+}
+
+/// Legge marca, modello e tipo di tutti i .qxf sotto le cartelle indicate.
+/// Lo stesso file (stesso percorso relativo) presente in più cartelle vale solo nella prima.
+pub fn scan_library(roots: &[std::path::PathBuf]) -> Vec<LibEntry> {
+    let mut seen = std::collections::HashSet::new();
     let mut files = Vec::new();
-    let mut stack = vec![dir.to_path_buf()];
-    while let Some(d) = stack.pop() {
-        let Ok(rd) = std::fs::read_dir(&d) else { continue };
-        for e in rd.flatten() {
-            let p = e.path();
-            if p.is_dir() {
-                stack.push(p);
-            } else if p.extension().and_then(|x| x.to_str()).is_some_and(|x| x.eq_ignore_ascii_case("qxf")) {
-                files.push(p);
+    for root in roots {
+        let mut v = Vec::new();
+        walk(root, &mut v);
+        for p in v {
+            let rel = p.strip_prefix(root).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+            if seen.insert(rel.clone()) {
+                let source = match rel.split('/').next() {
+                    Some("qlcplus") => "QLC+",
+                    Some("ofl") => "OFL",
+                    _ => "altro",
+                };
+                files.push((p, source));
             }
         }
     }
     let mut out: Vec<LibEntry> = files
         .into_iter()
-        .filter_map(|path| {
+        .filter_map(|(path, source)| {
             let text = std::fs::read_to_string(&path).ok()?;
             // Basta l'intestazione: niente parsing XML completo
             let tag = |t: &str| -> String {
@@ -235,11 +254,13 @@ pub fn scan_library(dir: &std::path::Path) -> Vec<LibEntry> {
             if model.is_empty() {
                 return None;
             }
-            let key = format!("{manufacturer} {model} {kind}").to_lowercase();
-            Some(LibEntry { manufacturer, model, kind, path, key })
+            let key = format!("{manufacturer} {model} {kind} {source}").to_lowercase();
+            Some(LibEntry { manufacturer, model, kind, source, path, key })
         })
         .collect();
-    out.sort_by(|a, b| (a.manufacturer.to_lowercase(), a.model.to_lowercase()).cmp(&(b.manufacturer.to_lowercase(), b.model.to_lowercase())));
+    out.sort_by(|a, b| {
+        (a.manufacturer.to_lowercase(), a.model.to_lowercase(), a.source).cmp(&(b.manufacturer.to_lowercase(), b.model.to_lowercase(), b.source))
+    });
     out
 }
 
@@ -289,8 +310,9 @@ mod tests {
     #[test]
     fn legge_tutta_la_libreria() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures");
-        let lib = scan_library(&dir);
-        assert!(lib.len() > 1700, "trovati {}", lib.len());
+        let lib = scan_library(&[dir]);
+        assert!(lib.len() > 2300, "trovati {}", lib.len());
+        assert!(lib.iter().any(|e| e.source == "OFL") && lib.iter().any(|e| e.source == "QLC+"));
         let mut bad = Vec::new();
         for e in &lib {
             match std::fs::read_to_string(&e.path).map_err(|e| e.to_string()).and_then(|t| parse(&t)) {

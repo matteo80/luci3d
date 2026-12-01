@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/soundlight/3204r-h</Name>
+  <Version>1.3.2</Version>
+  <Author>LT-P</Author>
+ </Creator>
+ <Manufacturer>SoundLight</Manufacturer>
+ <Model>3204R-H</Model>
+ <Type>Dimmer</Type>
+ <Channel Name="Relay 1" Preset="IntensityDimmer"/>
+ <Channel Name="Relay 2" Preset="IntensityDimmer"/>
+ <Channel Name="Relay 3" Preset="IntensityDimmer"/>
+ <Channel Name="Relay 4" Preset="IntensityDimmer"/>
+ <Mode Name="Relay control">
+  <Channel Number="0">Relay 1</Channel>
+  <Channel Number="1">Relay 2</Channel>
+  <Channel Number="2">Relay 3</Channel>
+  <Channel Number="3">Relay 4</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0" Width="86" Height="67" Depth="90"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="3"/>
+ </Physical>
+</FixtureDefinition>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/laserworld/cs-1000rgb</Name>
+  <Version>1.3.2</Version>
+  <Author>Jo</Author>
+ </Creator>
+ <Manufacturer>Laserworld</Manufacturer>
+ <Model>CS-1000RGB</Model>
+ <Type>Laser</Type>
+ <Channel Name="Mode">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="Pattern">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="Circular Movement">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="Y Rotation">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="X Rotation">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="Horizontal Movement" Default="127" Preset="PositionXAxis"/>
+ <Channel Name="Vertical Movement" Default="127" Preset="PositionYAxis"/>
+ <Channel Name="Manual Zoom" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Pattern Buildup">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="Dot Effect with Strobe">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="Color" Preset="ColorMacro"/>
+ <Mode Name="11-channel">
+  <Channel Number="0">Mode</Channel>
+  <Channel Number="1">Pattern</Channel>
+  <Channel Number="2">Circular Movement</Channel>
+  <Channel Number="3">Y Rotation</Channel>
+  <Channel Number="4">X Rotation</Channel>
+  <Channel Number="5">Horizontal Movement</Channel>
+  <Channel Number="6">Vertical Movement</Channel>
+  <Channel Number="7">Manual Zoom</Channel>
+  <Channel Number="8">Pattern Buildup</Channel>
+  <Channel Number="9">Dot Effect with Strobe</Channel>
+  <Channel Number="10">Color</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="650nm / 532nm / 445nm RGB Laser diodes" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3.15" Width="220" Height="155" Depth="145"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="Other" PowerConsumption="60"/>
+ </Physical>
+</FixtureDefinition>

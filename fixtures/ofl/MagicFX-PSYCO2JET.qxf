@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/magicfx/psyco2jet</Name>
+  <Version>1.3.2</Version>
+  <Author>MAGIC FX B.V.</Author>
+ </Creator>
+ <Manufacturer>MagicFX</Manufacturer>
+ <Model>PSYCO2JET</Model>
+ <Type>Effect</Type>
+ <Channel Name="Safety">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="99">Device disabled</Capability>
+  <Capability Min="100" Max="155">Device enabled</Capability>
+  <Capability Min="156" Max="255">Device test mode (CO₂ output is disabled)</Capability>
+ </Channel>
+ <Channel Name="Angle" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Speed" Preset="SpeedPanTiltSlowFast"/>
+ <Channel Name="Output">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="199">Valve off</Capability>
+  <Capability Min="200" Max="255">Valve on</Capability>
+ </Channel>
+ <Channel Name="Preset">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="24">Single pulse straight up (0°)</Capability>
+  <Capability Min="25" Max="49">2 pulses distributed over 180° (-45° +45°)</Capability>
+  <Capability Min="50" Max="74">3 pulses distributed over 180° (-90°, 0°, +90°)</Capability>
+  <Capability Min="75" Max="99">4 pulses distributed over 180° (-90°, -30°, +30°, +90°)</Capability>
+  <Capability Min="100" Max="124">5 pulses distributed over 180° (-90°, -45°, 0°, +45°, +90°)</Capability>
+  <Capability Min="125" Max="149">Random pulses over 180°</Capability>
+  <Capability Min="150" Max="174">Pulse at +45°, pulse at -45°, pulse at +45°, sweep from -45° back to +45°</Capability>
+  <Capability Min="175" Max="199">Three sweeps over 180° (-90° to -54°, -18° to +18° and +54° to +90°)</Capability>
+  <Capability Min="200" Max="224">Pulse at -90°, pulse at +90°, pulse at -60°, pulse at +60°, pulse at -30°, pulse at +30°, long pulse at 0°</Capability>
+  <Capability Min="225" Max="255">Sweep over 180°</Capability>
+ </Channel>
+ <Channel Name="Direction">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="63">Left to right</Capability>
+  <Capability Min="64" Max="127">Bounce, beginning from left</Capability>
+  <Capability Min="128" Max="191">Bounce, beginning from right</Capability>
+  <Capability Min="192" Max="255">Right to left</Capability>
+ </Channel>
+ <Channel Name="Go">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="199">Off</Capability>
+  <Capability Min="200" Max="249">Continuous mode</Capability>
+  <Capability Min="250" Max="255">Step in preset</Capability>
+ </Channel>
+ <Mode Name="Safety">
+  <Channel Number="0">Safety</Channel>
+ </Mode>
+ <Mode Name="Raw">
+  <Channel Number="0">Angle</Channel>
+  <Channel Number="1">Speed</Channel>
+  <Channel Number="2">Output</Channel>
+ </Mode>
+ <Mode Name="Preset">
+  <Channel Number="0">Preset</Channel>
+  <Channel Number="1">Speed</Channel>
+  <Channel Number="2">Direction</Channel>
+  <Channel Number="3">Go</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="9" Width="250" Height="165" Depth="330"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Head" PanMax="0" TiltMax="180"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="35"/>
+ </Physical>
+</FixtureDefinition>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/prolights/smartbat</Name>
+  <Version>1.3.2</Version>
+  <Author>Matteo Piccina</Author>
+ </Creator>
+ <Manufacturer>Prolights</Manufacturer>
+ <Model>SMARTBAT</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="Color Presets / Temperature">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="30" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#ffff00">Red … Yellow</Capability>
+  <Capability Min="31" Max="50" Preset="ColorDoubleMacro" Res1="#ffff00" Res2="#00ff00">Yellow … Green</Capability>
+  <Capability Min="51" Max="70" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#00ffff">Green … Cyan</Capability>
+  <Capability Min="71" Max="90" Preset="ColorDoubleMacro" Res1="#00ffff" Res2="#0000ff">Cyan … Blue</Capability>
+  <Capability Min="91" Max="110" Preset="ColorDoubleMacro" Res1="#0000ff" Res2="#ff00ff">Blue … Magenta</Capability>
+  <Capability Min="111" Max="130" Preset="ColorDoubleMacro" Res1="#ff00ff" Res2="#ff0000">Magenta … Red</Capability>
+  <Capability Min="131" Max="150" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#ffffff">Red … White</Capability>
+  <Capability Min="151" Max="170" Preset="ColorDoubleMacro" Res1="#ffffff" Res2="#0000ff">White … Blue</Capability>
+  <Capability Min="171" Max="200" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="201" Max="255">Color temperature warm…cold</Capability>
+ </Channel>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Auto/Sound Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="60">Auto Program 1</Capability>
+  <Capability Min="61" Max="120">Auto Program 2</Capability>
+  <Capability Min="121" Max="180">Auto Program 3</Capability>
+  <Capability Min="181" Max="240">Auto Program 4</Capability>
+  <Capability Min="241" Max="255">Sound Show</Capability>
+ </Channel>
+ <Channel Name="Auto Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer Speed">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="51">Use device setting</Capability>
+  <Capability Min="52" Max="101">Dimmer speed off</Capability>
+  <Capability Min="102" Max="152">Dimmer speed fast</Capability>
+  <Capability Min="153" Max="203">Dimmer speed 50%</Capability>
+  <Capability Min="204" Max="255">Dimmer speed slow</Capability>
+ </Channel>
+ <Mode Name="4-Channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">White</Channel>
+ </Mode>
+ <Mode Name="6-Channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+  <Channel Number="4">White</Channel>
+  <Channel Number="5">Strobe</Channel>
+ </Mode>
+ <Mode Name="10-Channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+  <Channel Number="4">White</Channel>
+  <Channel Number="5">Color Presets / Temperature</Channel>
+  <Channel Number="6">Strobe</Channel>
+  <Channel Number="7">Auto/Sound Programs</Channel>
+  <Channel Number="8">Auto Speed</Channel>
+  <Channel Number="9">Dimmer Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="4× 8W RGBW LED" Lumens="1127" ColourTemperature="0"/>
+  <Dimensions Weight="3.4" Width="138" Height="184" Depth="145"/>
+  <Lens Name="Other" DegreesMin="15" DegreesMax="15"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="30"/>
+ </Physical>
+</FixtureDefinition>

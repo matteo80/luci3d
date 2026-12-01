@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/wled/wled</Name>
+  <Version>1.3.2</Version>
+  <Author>mxklb</Author>
+ </Creator>
+ <Manufacturer>WLED</Manufacturer>
+ <Model>WLED</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Effect Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">Solid ~ (Solid primary color on all LEDs)</Capability>
+  <Capability Min="1" Max="1">Blink (Blinks between primary and secondary color. Parameter = Speed, Duty cycle; Colors = Fx, Bg)</Capability>
+  <Capability Min="2" Max="2">Breathe (Fades between primary and secondary color. Parameter = Speed; Colors = Fx, Bg)</Capability>
+  <Capability Min="3" Max="3">Wipe (Switches between primary and secondary, switching LEDs one by one, start to end. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="4" Max="4">Wipe Random (Same as Wipe, but uses random colors. Parameter = Speed)</Capability>
+  <Capability Min="5" Max="5">Random Colors (Applies a new random color to all LEDs. Parameter = Speed, Fade time)</Capability>
+  <Capability Min="6" Max="6">Sweep (Switches between primary and secondary, switching LEDs one by one, start to end to start. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="7" Max="7">Dynamic (Sets each LED to a random color. Parameter = Speed, Intensity, Smooth)</Capability>
+  <Capability Min="8" Max="8">Colorloop (Cycle all LEDs through the rainbow colors. Parameter = Speed, Saturation)</Capability>
+  <Capability Min="9" Max="9">Rainbow (Displays rainbow colors along the whole strip. Parameter = Speed, Size)</Capability>
+  <Capability Min="10" Max="10">Scan (A single primary colored light wanders between start and end. Parameter = Speed, # of dots, Overlay; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="11" Max="11">Scan Dual (Same as Scan but uses two lights starting at both ends. Parameter = Speed, # of dots, Overlay; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="12" Max="12">Fade (Fades smoothly between primary and secondary color. Parameter = Speed; Colors = Fx, Bg)</Capability>
+  <Capability Min="13" Max="13">Theater (Pattern of one lit and two unlit LEDs running. Parameter = Speed, Gap size; Colors = Fx, Bg)</Capability>
+  <Capability Min="14" Max="14">Theater Rainbow (Same as Theater but uses colors of the rainbow. Parameter = Speed, Gap size; Colors = Bg)</Capability>
+  <Capability Min="15" Max="15">Running (Sine Waves scrolling. Parameter = Speed, Wave width; Colors = Fx, Bg)</Capability>
+  <Capability Min="16" Max="16">Saw (Sawtooth Waves scrolling. Parameter = Speed, Width; Colors = Fx, Bg)</Capability>
+  <Capability Min="17" Max="17">Twinkle (Random LEDs light up in the primary color with secondary as background. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="18" Max="18">Dissolve (Fills LEDs with primary in random order, then off again. Parameter = Repeat speed, Dissolve speed, Random; Colors = Fx, Bg)</Capability>
+  <Capability Min="19" Max="19">Dissolve Rnd (Fills LEDs with random colors in random order, then off again. Parameter = Repeat speed, Dissolve speed; Colors = Bg)</Capability>
+  <Capability Min="20" Max="20">Sparkle (Single random LEDs light up in the primary color for a short time, secondary is background. Parameter = Speed, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="21" Max="21">Sparkle Dark (All LEDs are lit in the primary color, single random LEDs turn off for a short time. Parameter = Speed, Intensity, Overlay; Colors = Bg, Fx)</Capability>
+  <Capability Min="22" Max="22">Sparkle+ (All LEDs are lit in the primary color, multiple random LEDs turn off for a short time. Parameter = Speed, Intensity, Overlay; Colors = Bg, Fx)</Capability>
+  <Capability Min="23" Max="23">Strobe (All LEDs are lit in the secondary color, all LEDs flash in a single short burst in primary color. Parameter = Speed; Colors = Fx, Bg)</Capability>
+  <Capability Min="24" Max="24">Strobe Rainbow (Same as strobe, cycles through the rainbow. Parameter = Speed; Colors = Bg)</Capability>
+  <Capability Min="25" Max="25">Strobe Mega (All LEDs are lit in the secondary color, all LEDs flash in several short bursts in primary color. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="26" Max="26">Blink Rainbow (Same as blink, cycles through the rainbow. Parameter = Frequency, Blink duration; Colors = Fx, Bg)</Capability>
+  <Capability Min="27" Max="27">Android (Section of varying length running. Parameter = Speed, Width; Colors = Fx, Bg)</Capability>
+  <Capability Min="28" Max="28">Chase (2 LEDs in primary color running on secondary. Parameter = Speed, Width; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="29" Max="29">Chase Random (Like Chase but leaves trail of random color. Parameter = Speed, Width; Colors = Fx, Cs)</Capability>
+  <Capability Min="30" Max="30">Chase Rainbow (Like 28 but leaves trail of rainbow. Parameter = Speed, Width; Colors = Fx, Bg)</Capability>
+  <Capability Min="31" Max="31">Chase Flash (2 LEDs flash in secondary color while the rest is lit in primary. The flashing LEDs wander from start to end. Parameter = Speed; Colors = Bg, Fx)</Capability>
+  <Capability Min="32" Max="32">Chase Flash Rnd (Like Chase Flash, but the 2 LEDs flash in random colors and leaves a random color behind. Parameter = Speed; Colors = Fx, Bg)</Capability>
+  <Capability Min="33" Max="33">Rainbow Runner (Like Chase, but the 2 LEDs light up in rainbow colors and leave a primary color trail. Parameter = Speed, Size; Colors = Bg)</Capability>
+  <Capability Min="34" Max="34">Colorful (Shifting Red-Amber-Green-Blue pattern. Parameter = Speed, Saturation; Colors = 1, 2, 3)</Capability>
+  <Capability Min="35" Max="35">Traffic Light (Emulates a traffic light. Parameter = Speed, US style; Colors = Bg)</Capability>
+  <Capability Min="36" Max="36">Sweep Random (Like Sweep, but uses random colors. Parameter = Speed)</Capability>
+  <Capability Min="37" Max="37">Chase 2 (Pattern of n LEDs primary and n LEDs secondary moves along the strip. Parameter = Speed, Width; Colors = Fx, Bg)</Capability>
+  <Capability Min="38" Max="38">Aurora (Simulation of the Aurora Borealis. Parameter = Speed, Intensity; Colors = 1, 2, 3)</Capability>
+  <Capability Min="39" Max="39">Stream (Flush bands random hues along the string. Parameter = Speed, Zone size)</Capability>
+  <Capability Min="40" Max="40">Scanner (Dot moves between ends, leaving behind a fading trail. Parameter = Speed, Fade rate; Colors = Fx, Bg)</Capability>
+  <Capability Min="41" Max="41">Lighthouse (Dot moves from start to end, leaving behind a fading trail. Parameter = Speed, Fade rate; Colors = Fx, Bg)</Capability>
+  <Capability Min="42" Max="42">Fireworks # (Random color blobs light up, then fade again. Parameter = Frequency; Colors = Fx, Bg)</Capability>
+  <Capability Min="43" Max="43">Rain # (Like Fireworks, but the blobs move. Parameter = Speed, Spawning rate; Colors = Fx, Bg)</Capability>
+  <Capability Min="44" Max="44">Tetrix (Falling blocks stack. Parameter = Speed, Width, One color; Colors = Fx, Bg)</Capability>
+  <Capability Min="45" Max="45">Fire Flicker (LEDs randomly flickering. Parameter = Speed, Intensity; Colors = Fx)</Capability>
+  <Capability Min="46" Max="46">Gradient (Moves a saturation gradient of the primary color along the strip. Parameter = Speed, Spread; Colors = Fx, Bg)</Capability>
+  <Capability Min="47" Max="47">Loading (Moves a sawtooth pattern along the strip. Parameter = Speed, Fade; Colors = Fx, Bg)</Capability>
+  <Capability Min="48" Max="48">Police (Outdated since WLED 0.14+ replaced by 'Two Dot')</Capability>
+  <Capability Min="49" Max="49">Fairy (Inspired by twinkle style Christmas lights. Parameter = Speed, # of flashers; Colors = Fx, Bg)</Capability>
+  <Capability Min="50" Max="50">Two Dots (Two areas sweeping. Parameter = Speed, Dot size, Overlay; Colors = 1, 2, Bg)</Capability>
+  <Capability Min="51" Max="51">Fairytwinkle (Like Colortwinkle, but starting from all lit. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="52" Max="52">Running Dual (Sine waves in both directions. Parameter = Speed, Wave width; Colors = L, Bg, R)</Capability>
+  <Capability Min="53" Max="53">Halloween (Outdated since WLED 0.14+ replaced by 'Chase 2')</Capability>
+  <Capability Min="54" Max="54">Chase 3 (Like Chase, but with 3 colors. Parameter = Speed, Size; Colors = 1, 2, 3)</Capability>
+  <Capability Min="55" Max="55">Tri Wipe (Like Wipe but turns LEDs off as  third color . Parameter = Speed; Colors = 1, 2, 3)</Capability>
+  <Capability Min="56" Max="56">Tri Fade (Fades the whole strip from primary color to secondary color to off. Parameter = Speed; Colors = 1, 2, 3)</Capability>
+  <Capability Min="57" Max="57">Lightning (Short random white strobe similar to a lightning bolt. Parameter = Speed, Intensity, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="58" Max="58">ICU (Two  eyes  running on opposite sides of the strip. Parameter = Speed, Intensity, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="59" Max="59">Multi Comet ~ (Like Scanner, but creates multiple trails)</Capability>
+  <Capability Min="60" Max="60">Scanner Dual (Like Scanner, but with two dots running on opposite sides. Parameter = Speed, Fade rate; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="61" Max="61">Stream 2 ~ (Flush random hues along the string. Parameter = Speed)</Capability>
+  <Capability Min="62" Max="62">Oscillate ~ (Areas of primary and secondary colors move between opposite ends, combining colors where they touch)</Capability>
+  <Capability Min="63" Max="63">Pride 2015 ~ (Rainbow cycling with brightness variation. Parameter = Speed)</Capability>
+  <Capability Min="64" Max="64">Juggle (Eight colored dots running, leaving trails. Parameter = Speed, Trail)</Capability>
+  <Capability Min="65" Max="65">Palette (Running color palette. Parameter = Cycle speed)</Capability>
+  <Capability Min="66" Max="66">Fire 2012 (Simulates flickering fire in red and yellow. Parameter = Cooling, Spark rate, Boost)</Capability>
+  <Capability Min="67" Max="67">Colorwaves (Like Pride 2015, but uses palettes. Parameter = Speed, Hue; Colors = Fx)</Capability>
+  <Capability Min="68" Max="68">Bpm (Pulses moving back and forth on palette. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="69" Max="69">Fill Noise (Noise pattern. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="70" Max="70">Noise 1 (Fast Noise shift pattern. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="71" Max="71">Noise 2 (Fast Noise shift pattern. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="72" Max="72">Noise 3 (Noise shift pattern. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="73" Max="73">Noise 4 (Noise sparkle pattern. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="74" Max="74">Colortwinkles (LEDs light up randomly in random colors and fade off again. Parameter = Fade speed, Spawn speed)</Capability>
+  <Capability Min="75" Max="75">Lake (Calm palette waving. Parameter = Speed; Colors = Fx)</Capability>
+  <Capability Min="76" Max="76">Meteor (The primary color creates a trail of randomly decaying color. Parameter = Speed, Trail length; Colors = Fx)</Capability>
+  <Capability Min="77" Max="77">Meteor Smooth (Smoothly animated meteor. Parameter = Speed, Trail length; Colors = Fx)</Capability>
+  <Capability Min="78" Max="78">Railway (Shows primary and secondary color on alternating LEDs. All LEDs fade to their opposite color and back again. Parameter = Speed, Smoothness; Colors = 1, 2)</Capability>
+  <Capability Min="79" Max="79">Ripple # (Effect resembling random water ripples. Parameter = Speed, Wave #, Overlay; Colors = Bg)</Capability>
+  <Capability Min="80" Max="80">Twinklefox (FastLED gentle twinkling with slow fade in/out. Parameter = Speed, Twinkle rate)</Capability>
+  <Capability Min="81" Max="81">Twinklecat (Twinkling with fast in / slow out. Parameter = Speed, Twinkle rate)</Capability>
+  <Capability Min="82" Max="82">Halloween Eyes # (One Pair of blinking eyes at random intervals along strip. Parameter = Duration, Eye fade time, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="83" Max="83">Solid Pattern (Speed sets number of LEDs on, intensity sets off. Parameter = Fg size, Bg size; Colors = Fg, Bg)</Capability>
+  <Capability Min="84" Max="84">Solid Pattern Tri (Solid Pattern with three colors. Parameter = Size; Colors = 1, 2, 3)</Capability>
+  <Capability Min="85" Max="85">Spots (Solid lights with even distance. Parameter = Spread, Width, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="86" Max="86">Spots Fade (Spots, getting bigger and smaller. Parameter = Spread, Width, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="87" Max="87">Glitter (Rainbow with white sparkles. Parameter = Speed, Intensity, Overlay; Colors = 1, 2, Glitter color)</Capability>
+  <Capability Min="88" Max="88">Candle (Flicker resembling a candle flame. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="89" Max="89">Fireworks Starburst (Exploding multicolor fireworks. Parameter = Chance, Fragments, Overlay; Colors = Bg)</Capability>
+  <Capability Min="90" Max="90">Fireworks 1D # (one dimension fireworks with flare. Parameter = Gravity, Firing side; Colors = Fx, Bg)</Capability>
+  <Capability Min="91" Max="91">Bouncing Balls (Bouncing ball effect. Parameter = Gravity, # of balls, Overlay; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="92" Max="92">Sinelon (Fastled sinusoidal moving eye. Parameter = Speed, Trail; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="93" Max="93">Sinelon Dual (Sinelon from both directions. Parameter = Speed, Trail; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="94" Max="94">Sinelon Rainbow (Sinelon in rainbow colours. Parameter = Speed, Trail; Colors = Cs)</Capability>
+  <Capability Min="95" Max="95">Popcorn (popping kernels. Parameter = Speed, Intensity, Overlay; Colors = Fx, Bg, Cs)</Capability>
+  <Capability Min="96" Max="96">Drip (Water dripping effect. Parameter = Gravity, # of drips, Overlay; Colors = Fx, Bg)</Capability>
+  <Capability Min="97" Max="97">Plasma (Plasma lamp. Parameter = Phase, Intensity; Colors = Fx)</Capability>
+  <Capability Min="98" Max="98">Percent (Lights up a percentage of segment. Parameter = % of fill, One color; Colors = Fx, Bg)</Capability>
+  <Capability Min="99" Max="99">Ripple Rainbow # (Like ripple, but with a dimly lit changing background. Parameter = Speed, Wave #)</Capability>
+  <Capability Min="100" Max="100">Heartbeat (led strip pulsing rhythm similar to a heart beat. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="101" Max="101">Pacifica (Gentle ocean waves. Parameter = Speed, Angle)</Capability>
+  <Capability Min="102" Max="102">Candle Multi (Like candle effect, but each LED has it's own flicker pattern. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="103" Max="103">Solid Glitter (Like Glitter, but with solid color background. Parameter = Intensity; Colors = Bg, Glitter color)</Capability>
+  <Capability Min="104" Max="104">Sunrise (Simulates a gradual sunrise or sunset. Speed sets: 0 static sun, 1 60: sunrise time in minutes,60 120: sunset time in minutes 60, above:  breathing  rise and set. Parameter = Time [min], Width)</Capability>
+  <Capability Min="105" Max="105">Phased (Sine waves (in sourcecode). Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="106" Max="106">Twinkleup (Twinkle effect with fade-in. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="107" Max="107">Noise Pal (Peaceful noise that's slow and with gradually changing palettes. Parameter = Speed, Scale)</Capability>
+  <Capability Min="108" Max="108">Sine ~ (Controllable sine waves)</Capability>
+  <Capability Min="109" Max="109">Phased Noise (Noisy sine waves. Parameter = Speed, Intensity; Colors = Fx, Bg)</Capability>
+  <Capability Min="110" Max="110">Flow (Blend of palette and spot effects. Parameter = Speed, Zones)</Capability>
+  <Capability Min="111" Max="111">Chunchun (Birds flying in a circle formation. Parameter = Speed, Gap size; Colors = Fx, Bg)</Capability>
+  <Capability Min="112" Max="112">Dancing Shadows (Moving spotlights. Parameter = Speed, # of shadows; Colors = Fx)</Capability>
+  <Capability Min="113" Max="113">Washing Machine (Spins, slows, reverses directions. Parameter = Speed, Intensity)</Capability>
+  <Capability Min="114" Max="114">Candy Cane (Outdated since WLED 0.14+ replaced by 'Chase 2 red/white')</Capability>
+  <Capability Min="115" Max="115">Blends (Blends random colors across palette. Parameter = Shift speed, Blend speed)</Capability>
+  <Capability Min="116" Max="116">TV Simulator ~ (TV light spill simulation. Parameter = Speed, Intensity)</Capability>
+  <Capability Min="117" Max="117">Dynamic Smooth (Like Dynamic, but with smooth palette blends. Parameter = Speed, Intensity)</Capability>
+  <Capability Min="118" Max="118">Spaceships + (Circling ships with fading trails. Homage to 80s spaceship shooter games. Parameter = Speed, Blur)</Capability>
+  <Capability Min="119" Max="119">Crazy Bees +~ (Bees darting from flower to flower. Parameter = Speed, Blur)</Capability>
+  <Capability Min="120" Max="120">Ghost Rider + (Color changing ghost riding a kite... in a tornado. Parameter = Fade rate, Blur)</Capability>
+  <Capability Min="121" Max="121">Blobs + (No really, they are blobs. Parameter = Speed, # blobs, Blur; Colors = Fx)</Capability>
+  <Capability Min="122" Max="122">Scrolling Text + (Edit segment name to set text (variables #DATE, #TIME, #DDMM, #MMDD, #HHMM, #HH, #MM; suffix with 0 to have leading 0s, i.e. #DATE0). Use segment grouping to increase text size on a large matrix. Parameter = Speed, Y Offset, Trail, Font size, Gradient, Overlay, 0; Colors = Fx, Bg, Gradient)</Capability>
+  <Capability Min="123" Max="123">Drift Rose +~ (Spinning arms that adds and removes nodes as it winds and unwinds. Parameter = Fade, Blur)</Capability>
+  <Capability Min="124" Max="124">Distortion Waves +~ (Distorted sine waves with a psychedelic flair. Parameter = Speed, Scale)</Capability>
+  <Capability Min="125" Max="125">Soap + (Like soap bubbles, but lasts longer. Parameter = Speed, Smoothness)</Capability>
+  <Capability Min="126" Max="126">Octopus + (A cephalopod stuck in a whirlpool. Parameter = Speed, Offset X, Offset Y, Legs)</Capability>
+  <Capability Min="127" Max="127">Waving Cell + (If a bunch of eucaryotes went to a sports stadium and did the wave, it would look exactly like this. Parameter = Speed, Amplitude 1, Amplitude 2, Amplitude 3)</Capability>
+  <Capability Min="128" Max="128">Pixels * (Random pixels. Parameter = Fade rate, # of pixels; Colors = Fx, Bg)</Capability>
+  <Capability Min="129" Max="129">Pixelwave * (Pixels emanating from center. Parameter = Speed, Sensitivity; Colors = Fx, Bg)</Capability>
+  <Capability Min="130" Max="130">Juggles * (Juggling balls. Parameter = Speed, # of balls; Colors = Fx, Bg)</Capability>
+  <Capability Min="131" Max="131">Matripix * (Similar to Matrix. Parameter = Speed, Brightness; Colors = Fx, Bg)</Capability>
+  <Capability Min="132" Max="132">Gravimeter * (Volume reactive vu-meter with gravity and perlin noise. Parameter = Rate of fall, Sensitivity; Colors = Fx, Bg)</Capability>
+  <Capability Min="133" Max="133">Plasmoid * (Sine wave based plasma. Parameter = Phase, # of pixels; Colors = Fx, Bg)</Capability>
+  <Capability Min="134" Max="134">Puddles * (Blast coloured puddles based on volume. Parameter = Fade rate, Puddle size; Colors = Fx, Bg)</Capability>
+  <Capability Min="135" Max="135">Midnoise * (Perlin noise emanating from center. Parameter = Fade rate, Max. length; Colors = Fx, Bg)</Capability>
+  <Capability Min="136" Max="136">Noisemeter * (Volume reactive vu-meter. Parameter = Fade rate, Width; Colors = Fx, Bg)</Capability>
+  <Capability Min="137" Max="137">Freqwave ~** (Maps the major frequencies from the incoming signal to colors in the HSV color space. Parameter = Speed, Sound effect, Low bin, High bin, Pre-amp)</Capability>
+  <Capability Min="138" Max="138">Freqmatrix ~** (The temporal tail for this animation starts at the beginning of the Segment rather than in the center of the segment. Parameter = Speed, Sound effect, Low bin, High bin, Sensivity)</Capability>
+  <Capability Min="139" Max="139">GEQ +** (A 16x16 graphic equalizer. Parameter = Fade speed, Ripple decay, # of bands, Color bars; Colors = Fx, Peaks)</Capability>
+  <Capability Min="140" Max="140">Waterfall ** (A volume AND FFT version of a Waterfall that has 'beat' support. Parameter = Speed, Adjust color, Select bin, Volume (min); Colors = Fx, Bg)</Capability>
+  <Capability Min="141" Max="141">Freqpixels ~** (Random pixels coloured by frequency. Parameter = Fade rate, Starting color and # of pixels)</Capability>
+  <Capability Min="142" Max="142">Undefined 1 (Undefined in WLED &gt;= 0.14+)</Capability>
+  <Capability Min="143" Max="143">Noisefire ~* (A perlin noise based volume reactive fire routine. Parameter = Speed, Intensity)</Capability>
+  <Capability Min="144" Max="144">Puddlepeak * (Blast coloured puddles randomly up and down the strand with the 'beat'. Parameter = Fade rate, Puddle size, Select bin, Volume (min); Colors = Fx, Bg)</Capability>
+  <Capability Min="145" Max="145">Noisemove ** (Using perlin noise as movement for different frequency bins. Parameter = Speed of perlin movement, Fade rate; Colors = Fx, Bg)</Capability>
+  <Capability Min="146" Max="146">Noise2D + (Parameter = Speed, Scale)</Capability>
+  <Capability Min="147" Max="147">Perlin Move (Using Perlin Noise for movement. Parameter = Speed, # of pixels, Fade rate; Colors = Fx, Bg)</Capability>
+  <Capability Min="148" Max="148">Ripple Peak * (Peak detection triggers ripples. Parameter = Fade rate, Max # of ripples, Select bin, Volume (min); Colors = Fx, Bg)</Capability>
+  <Capability Min="149" Max="149">Firenoise + (Using Perlin Noise for fire. Parameter = X scale, Y scale)</Capability>
+  <Capability Min="150" Max="150">Squared Swirl + (Boxes moving around. Parameter = Blur)</Capability>
+  <Capability Min="151" Max="151">Undefined 2 (Undefined in WLED &gt;= 0.14+)</Capability>
+  <Capability Min="152" Max="152">DNA + (A very cool DNA like pattern. Parameter = Scroll speed, Blur)</Capability>
+  <Capability Min="153" Max="153">Matrix + (The Matrix, on a 2D matrix. Parameter = Speed, Spawning rate, Trail, Custom color; Colors = Spawn, Trail)</Capability>
+  <Capability Min="154" Max="154">Metaballs + (A cool plasma type effect. Parameter = Speed)</Capability>
+  <Capability Min="155" Max="155">Freqmap ** (Map the loudest frequency throughout the length of the LED's. Parameter = Fade rate, Starting color; Colors = Fx, Bg)</Capability>
+  <Capability Min="156" Max="156">Gravcenter * (Volume reactive vu-meter from center with gravity and perlin noise. Parameter = Rate of fall, Sensitivity; Colors = Fx, Bg)</Capability>
+  <Capability Min="157" Max="157">Gravcentric * (Volume reactive vu-meter from center with gravity. Volume provides index to (time rotating) palette colour. Parameter = Rate of fall, Sensitivity; Colors = Fx, Bg)</Capability>
+  <Capability Min="158" Max="158">Gravfreq ** (VU Meter from center. Log of frequency is index to center colour. Parameter = Rate of fall, Sensivity; Colors = Fx, Bg)</Capability>
+  <Capability Min="159" Max="159">DJ Light ~** (An effect emanating from the center to the edges. Parameter = Speed)</Capability>
+  <Capability Min="160" Max="160">Funky Plank +~** (A 2D wall of reactivity running from bottom to top. Parameter = Scroll speed, # of bands)</Capability>
+  <Capability Min="161" Max="161">Undefined 3 (Undefined in WLED &gt;= 0.14+)</Capability>
+  <Capability Min="162" Max="162">Pulser + (Travelling waves. Parameter = Speed, Blur)</Capability>
+  <Capability Min="163" Max="163">Blurz ** (Flash an fftResult bin per frame and then blur/fade. Parameter = Fade rate, Blur; Colors = Fx, Color mix)</Capability>
+  <Capability Min="164" Max="164">Drift + (A rotating kaleidoscope. Parameter = Rotation speed, Blur amount)</Capability>
+  <Capability Min="165" Max="165">Waverly +* (Noise waves with some sound. Parameter = Amplification, Sensitivity)</Capability>
+  <Capability Min="166" Max="166">Sun Radiation +~ (The sun! Doesn't support segments. Parameter = Variance, Brightness)</Capability>
+  <Capability Min="167" Max="167">Colored Bursts + (Rotating rays of color. Parameter = Speed, # of lines, Blur, Gradient, Dots)</Capability>
+  <Capability Min="168" Max="168">Julia + (Animated Julia set fractal named after mathematician Gaston Julia. Parameter = Max iterations per pixel, X center, Y center, Area size; Colors = Fx)</Capability>
+  <Capability Min="169" Max="169">Undefined 4 (Undefined in WLED &gt;= 0.14+)</Capability>
+  <Capability Min="170" Max="170">Undefined 5 (Undefined in WLED &gt;= 0.14+)</Capability>
+  <Capability Min="171" Max="171">Undefined 6 (Undefined in WLED &gt;= 0.14+)</Capability>
+  <Capability Min="172" Max="172">Game Of Life + (Scrolling game of life. Parameter = Speed; Colors = Fx, Bg)</Capability>
+  <Capability Min="173" Max="173">Tartan + (Plaid pattern of horizontal and vertical bands. Makes a great kilt. Parameter = X scale, Y scale, Sharpness)</Capability>
+  <Capability Min="174" Max="174">Polar Lights +~ (The northern lights. Parameter = Speed, Scale)</Capability>
+  <Capability Min="175" Max="175">Swirl +* (Several blurred circles. Looks good with pink plasma palette. Supports AGC. Parameter = Speed, Sensitivity, Blur; Colors = Bg Swirl)</Capability>
+  <Capability Min="176" Max="176">Lissajous + (A frequency based Lissajous pattern. Parameter = X frequency, Fade rate, Speed; Colors = Fx)</Capability>
+  <Capability Min="177" Max="177">Frizzles + (Moving patterns. Parameter = X frequency, Y frequency, Blur)</Capability>
+  <Capability Min="178" Max="178">Plasma Ball + (A ball of plasma. Parameter = Speed, Fade, Blur)</Capability>
+  <Capability Min="179" Max="179">Flow Stripe ~ (Strip with rotating colours. Parameter = Hue speed, Effect speed)</Capability>
+  <Capability Min="180" Max="180">Hiphotic + (A moving plasma. Parameter = X scale, Y scale, Speed; Colors = Fx)</Capability>
+  <Capability Min="181" Max="181">Sindots + (Dots revolving in a circle while the camera. Parameter = Speed, Dot distance, Fade rate, Blur)</Capability>
+  <Capability Min="182" Max="182">DNA Spiral + (Spiraling DNA pattern. Parameter = Scroll speed, Y frequency)</Capability>
+  <Capability Min="183" Max="183">Black Hole + (Colorful dots orbiting a white black hole. Parameter = Fade rate, Outer Y freq., Outer X freq., Inner X freq., Inner Y freq., Solid; Colors = Fx)</Capability>
+  <Capability Min="184" Max="184">Wavesins (Beat waves and phase shifting. Looks OK in 2D'ish as well. Parameter = Speed, Brightness variation, Starting color, Range of colors, Color variation; Colors = Fx)</Capability>
+  <Capability Min="185" Max="185">Rocktaves ** (Colours the same for each note between octaves, with sine wave going back and forth.; Colors = Fx, Bg)</Capability>
+  <Capability Min="186" Max="186">Akemi +** (The WLED mascot rocking to your tunes. Parameter = Color speed, Dance; Colors = Head palette, Arms &amp; Legs, Eyes &amp; Mouth)</Capability>
+  <Capability Min="187" Max="255">XXX Final + (Unused WLED effect slots, may be used for custom user mod effects)</Capability>
+ </Channel>
+ <Channel Name="Effect Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Effect Intensity">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Effect parameter low…high</Capability>
+ </Channel>
+ <Channel Name="Effect Option">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Controls mirror &amp; reverse segment options = 4 macro parts for 1D. The effect option channel is divided into 128 macro parts to control the various states a 2D segment can be in. Using 2D effect options on a 1D strip has no effect. low…high</Capability>
+ </Channel>
+ <Channel Name="Effect Palette">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">Default</Capability>
+  <Capability Min="1" Max="1">Random Cycle</Capability>
+  <Capability Min="2" Max="2">Color 1</Capability>
+  <Capability Min="3" Max="3">Colors 1+2</Capability>
+  <Capability Min="4" Max="4">Color Gradient</Capability>
+  <Capability Min="5" Max="5">Colors Only</Capability>
+  <Capability Min="6" Max="6">Party</Capability>
+  <Capability Min="7" Max="7">Cloud</Capability>
+  <Capability Min="8" Max="8">Lava</Capability>
+  <Capability Min="9" Max="9">Ocean</Capability>
+  <Capability Min="10" Max="10">Forest</Capability>
+  <Capability Min="11" Max="11">Rainbow</Capability>
+  <Capability Min="12" Max="12">Rainbow Bands</Capability>
+  <Capability Min="13" Max="13">Sunset</Capability>
+  <Capability Min="14" Max="14">Rivendell</Capability>
+  <Capability Min="15" Max="15">Breeze</Capability>
+  <Capability Min="16" Max="16">Red &amp; Blue</Capability>
+  <Capability Min="17" Max="17">Yellowout</Capability>
+  <Capability Min="18" Max="18">Analogous</Capability>
+  <Capability Min="19" Max="19">Splash</Capability>
+  <Capability Min="20" Max="20">Pastel</Capability>
+  <Capability Min="21" Max="21">Sunset 2</Capability>
+  <Capability Min="22" Max="22">Beach</Capability>
+  <Capability Min="23" Max="23">Vintage</Capability>
+  <Capability Min="24" Max="24">Departure</Capability>
+  <Capability Min="25" Max="25">Landscape</Capability>
+  <Capability Min="26" Max="26">Beech</Capability>
+  <Capability Min="27" Max="27">Sherbet</Capability>
+  <Capability Min="28" Max="28">Hult</Capability>
+  <Capability Min="29" Max="29">Hult 64</Capability>
+  <Capability Min="30" Max="30">Drywet</Capability>
+  <Capability Min="31" Max="31">Jul</Capability>
+  <Capability Min="32" Max="32">Grintage</Capability>
+  <Capability Min="33" Max="33">Rewhi</Capability>
+  <Capability Min="34" Max="34">Tertiary</Capability>
+  <Capability Min="35" Max="35">Fire</Capability>
+  <Capability Min="36" Max="36">Icefire</Capability>
+  <Capability Min="37" Max="37">Cyane</Capability>
+  <Capability Min="38" Max="38">Light Pink</Capability>
+  <Capability Min="39" Max="39">Autumn</Capability>
+  <Capability Min="40" Max="40">Magenta</Capability>
+  <Capability Min="41" Max="41">Magred</Capability>
+  <Capability Min="42" Max="42">Yelmag</Capability>
+  <Capability Min="43" Max="43">Yelblu</Capability>
+  <Capability Min="44" Max="44">Orange &amp; Teal</Capability>
+  <Capability Min="45" Max="45">Tiamat</Capability>
+  <Capability Min="46" Max="46">April Night</Capability>
+  <Capability Min="47" Max="47">Orangery</Capability>
+  <Capability Min="48" Max="48">C9</Capability>
+  <Capability Min="49" Max="49">Sakura</Capability>
+  <Capability Min="50" Max="50">Aurora</Capability>
+  <Capability Min="51" Max="51">Atlantica</Capability>
+  <Capability Min="52" Max="52">C9 2</Capability>
+  <Capability Min="53" Max="53">C9 New</Capability>
+  <Capability Min="54" Max="54">Temperature</Capability>
+  <Capability Min="55" Max="55">Aurora 2</Capability>
+  <Capability Min="56" Max="56">Retro Clown</Capability>
+  <Capability Min="57" Max="57">Candy</Capability>
+  <Capability Min="58" Max="58">Toxy Reaf</Capability>
+  <Capability Min="59" Max="59">Fairy Reaf</Capability>
+  <Capability Min="60" Max="60">Semi Blue</Capability>
+  <Capability Min="61" Max="61">Pink Candy</Capability>
+  <Capability Min="62" Max="62">Red Reaf</Capability>
+  <Capability Min="63" Max="63">Aqua Flash</Capability>
+  <Capability Min="64" Max="64">Yelblu Hot</Capability>
+  <Capability Min="65" Max="65">Lite Light</Capability>
+  <Capability Min="66" Max="66">Red Flash</Capability>
+  <Capability Min="67" Max="67">Blink Red</Capability>
+  <Capability Min="68" Max="68">Red Shift</Capability>
+  <Capability Min="69" Max="69">Red Tide</Capability>
+  <Capability Min="70" Max="70">Candy2</Capability>
+  <Capability Min="71" Max="255">Z Custom</Capability>
+ </Channel>
+ <Channel Name="Red 2nd" Preset="IntensityRed"/>
+ <Channel Name="Green 2nd" Preset="IntensityGreen"/>
+ <Channel Name="Blue 2nd" Preset="IntensityBlue"/>
+ <Channel Name="Red 3rd" Preset="IntensityRed"/>
+ <Channel Name="Green 3rd" Preset="IntensityGreen"/>
+ <Channel Name="Blue 3rd" Preset="IntensityBlue"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="White 2nd" Preset="IntensityWhite"/>
+ <Channel Name="White 3rd" Preset="IntensityWhite"/>
+ <Channel Name="Preset">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">User defined preset ID</Capability>
+ </Channel>
+ <Mode Name="Single RGB">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+ </Mode>
+ <Mode Name="Single RGBW">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">White</Channel>
+ </Mode>
+ <Mode Name="Single DRGB">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+ </Mode>
+ <Mode Name="Single DRGBW">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+  <Channel Number="4">White</Channel>
+ </Mode>
+ <Mode Name="Effect">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Effect Mode</Channel>
+  <Channel Number="2">Effect Speed</Channel>
+  <Channel Number="3">Effect Intensity</Channel>
+  <Channel Number="4">Effect Palette</Channel>
+  <Channel Number="5">Effect Option</Channel>
+  <Channel Number="6">Red</Channel>
+  <Channel Number="7">Green</Channel>
+  <Channel Number="8">Blue</Channel>
+  <Channel Number="9">Red 2nd</Channel>
+  <Channel Number="10">Green 2nd</Channel>
+  <Channel Number="11">Blue 2nd</Channel>
+  <Channel Number="12">Red 3rd</Channel>
+  <Channel Number="13">Green 3rd</Channel>
+  <Channel Number="14">Blue 3rd</Channel>
+ </Mode>
+ <Mode Name="Effect White">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Effect Mode</Channel>
+  <Channel Number="2">Effect Speed</Channel>
+  <Channel Number="3">Effect Intensity</Channel>
+  <Channel Number="4">Effect Palette</Channel>
+  <Channel Number="5">Effect Option</Channel>
+  <Channel Number="6">Red</Channel>
+  <Channel Number="7">Green</Channel>
+  <Channel Number="8">Blue</Channel>
+  <Channel Number="9">Red 2nd</Channel>
+  <Channel Number="10">Green 2nd</Channel>
+  <Channel Number="11">Blue 2nd</Channel>
+  <Channel Number="12">Red 3rd</Channel>
+  <Channel Number="13">Green 3rd</Channel>
+  <Channel Number="14">Blue 3rd</Channel>
+  <Channel Number="15">White</Channel>
+  <Channel Number="16">White 2nd</Channel>
+  <Channel Number="17">White 3rd</Channel>
+ </Mode>
+ <Mode Name="Effect RGB">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Effect Mode</Channel>
+  <Channel Number="2">Effect Speed</Channel>
+  <Channel Number="3">Effect Intensity</Channel>
+  <Channel Number="4">Effect Palette</Channel>
+  <Channel Number="5">Red</Channel>
+  <Channel Number="6">Green</Channel>
+  <Channel Number="7">Blue</Channel>
+  <Channel Number="8">Red 2nd</Channel>
+  <Channel Number="9">Green 2nd</Channel>
+  <Channel Number="10">Blue 2nd</Channel>
+ </Mode>
+ <Mode Name="Preset">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Preset</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0" Width="0" Height="0" Depth="0"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+ </Physical>
+</FixtureDefinition>

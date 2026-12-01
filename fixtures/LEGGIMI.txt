@@ -1,12 +1,13 @@
 Libreria delle luci di Luci3D
 
-qlcplus/   libreria completa di QLC+ (1.781 modelli, 144 produttori)
-           https://github.com/mcallegari/qlcplus - licenza Apache 2.0, vedi qlcplus/ORIGINE.txt
+qlcplus/   libreria di QLC+ (1.781 modelli) - https://github.com/mcallegari/qlcplus - Apache 2.0
+ofl/       Open Fixture Library (656 modelli) - https://open-fixture-library.org - MIT
+versioni.json   data delle copie incluse
 
 In Luci3D: pannello Luci > "Cerca modello nella libreria…" (es. "lixada moving", "par rgbw", "fog").
+"Controlla aggiornamenti" confronta con internet; "Aggiorna" scarica solo i file nuovi o cambiati
+nella cartella dell'utente (Mac: ~/Library/Application Support/Luci3D, Windows: %APPDATA%\Luci3D),
+che ha la precedenza su questa.
 
-Modelli che mancano: scarica il file .qxf da https://open-fixture-library.org
-(scegli il modello, poi Download > QLC+ 4.x) e copialo in questa cartella:
-compare nella ricerca al prossimo avvio. In alternativa: pulsante "Da file…" nella ricerca.
-
-Questa cartella deve stare accanto al programma (o nella cartella del progetto).
+Modelli che mancano: copia qui (o nella cartella dell'utente) un file .qxf,
+oppure usa il pulsante "Da file…" nella ricerca.

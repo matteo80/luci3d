@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/explo/gasprojector-gx2</Name>
+  <Version>1.3.2</Version>
+  <Author>Gloryfire</Author>
+ </Creator>
+ <Manufacturer>Explo</Manufacturer>
+ <Model>Gasprojector GX2</Model>
+ <Type>Effect</Type>
+ <Channel Name="Ignition">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="252">No ignition</Capability>
+  <Capability Min="253" Max="255">Single ignition</Capability>
+ </Channel>
+ <Channel Name="Valve Opening Time">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="10">Saftety zone</Capability>
+  <Capability Min="11" Max="13">Time 20…60ms (Small fireball)</Capability>
+  <Capability Min="14" Max="34">Time 80…480ms (Flame pillar)</Capability>
+  <Capability Min="35" Max="60">Time 500…1000ms (Larger flames)</Capability>
+  <Capability Min="61" Max="200">Time 1020…3800ms (Extra large flames)</Capability>
+  <Capability Min="201" Max="250">Flame every 5 seconds</Capability>
+  <Capability Min="251" Max="255">Safety zone</Capability>
+ </Channel>
+ <Mode Name="Standard">
+  <Channel Number="0">Ignition</Channel>
+  <Channel Number="1">Valve Opening Time</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="6.8" Width="260" Height="390" Depth="260"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="0"/>
+ </Physical>
+</FixtureDefinition>

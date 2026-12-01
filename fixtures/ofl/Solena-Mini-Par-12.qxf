@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/solena/mini-par-12</Name>
+  <Version>1.3.2</Version>
+  <Author>Ranaivo, Felix Edelmann</Author>
+ </Creator>
+ <Manufacturer>Solena</Manufacturer>
+ <Model>Mini Par 12</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="Color Change">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="31">No function</Capability>
+  <Capability Min="32" Max="95" Preset="Alias">
+   Static color
+   <Alias Mode="8-channel" Channel="Program Speed" With="Color Select"/>
+  </Capability>
+  <Capability Min="96" Max="143" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (RGB)</Capability>
+  <Capability Min="144" Max="191" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (RGBW)</Capability>
+  <Capability Min="192" Max="223">Color jump (RGBW)</Capability>
+  <Capability Min="224" Max="255">Color jump sound-controlled (RGBW)</Capability>
+ </Channel>
+ <Channel Name="Color Select" Preset="ColorMacro"/>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="63" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="64" Max="223" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="224" Max="255" Preset="StrobeRandom">Random strobe</Capability>
+ </Channel>
+ <Mode Name="5-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">White</Channel>
+  <Channel Number="4">Strobe</Channel>
+ </Mode>
+ <Mode Name="8-channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+  <Channel Number="4">White</Channel>
+  <Channel Number="5">Color Change</Channel>
+  <Channel Number="6">Program Speed</Channel>
+  <Channel Number="7">Strobe</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="12x 1W LEDs (3x red, 3x green, 3x blue, 3x white)" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0.3" Width="137" Height="115" Depth="153"/>
+  <Lens Name="Other" DegreesMin="25" DegreesMax="25"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="12"/>
+ </Physical>
+</FixtureDefinition>

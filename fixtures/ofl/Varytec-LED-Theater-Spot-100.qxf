@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/varytec/led-theater-spot-100</Name>
+  <Version>1.3.2</Version>
+  <Author>benni</Author>
+ </Creator>
+ <Manufacturer>Varytec</Manufacturer>
+ <Model>LED Theater Spot 100</Model>
+ <Type>Dimmer</Type>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="0" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="1" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Mode Name="1-channel">
+  <Channel Number="0">Dimmer</Channel>
+ </Mode>
+ <Mode Name="2-channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Strobe</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="100W COB LED" Lumens="0" ColourTemperature="3000"/>
+  <Dimensions Weight="5" Width="160" Height="185" Depth="260"/>
+  <Lens Name="Other" DegreesMin="15" DegreesMax="45"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="115"/>
+ </Physical>
+</FixtureDefinition>

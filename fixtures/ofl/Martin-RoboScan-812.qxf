@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/martin/roboscan-812</Name>
+  <Version>1.3.2</Version>
+  <Author>Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Martin</Manufacturer>
+ <Model>RoboScan 812</Model>
+ <Type>Scanner</Type>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="74" Preset="StrobeFastToSlow">Strobe fast…slow (Gobo strobe)</Capability>
+  <Capability Min="75" Max="138" Preset="StrobeFastToSlow">Strobe fast…slow (Color strobe)</Capability>
+  <Capability Min="139" Max="170">Strobe (Remote Auto Trigger)</Capability>
+  <Capability Min="171" Max="202">Strobe sound-controlled</Capability>
+  <Capability Min="203" Max="235" Preset="ResetAll">Reset fixture</Capability>
+  <Capability Min="236" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="0" Preset="ColorMacro" Res1="#000000">Closed</Capability>
+  <Capability Min="1" Max="14" Preset="ColorDoubleMacro" Res1="#000000" Res2="#ffffff">Closed … Open</Capability>
+  <Capability Min="15" Max="15" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="16" Max="29" Preset="ColorDoubleMacro" Res1="#ffffff" Res2="#ca1f7b">Open … Magenta</Capability>
+  <Capability Min="30" Max="30" Preset="ColorMacro" Res1="#ca1f7b">Magenta</Capability>
+  <Capability Min="31" Max="44" Preset="ColorDoubleMacro" Res1="#ca1f7b" Res2="#ffc0cb">Magenta … Pink</Capability>
+  <Capability Min="45" Max="45" Preset="ColorMacro" Res1="#ffc0cb">Pink</Capability>
+  <Capability Min="46" Max="59" Preset="ColorDoubleMacro" Res1="#ffc0cb" Res2="#ff0000">Pink … Red</Capability>
+  <Capability Min="60" Max="60" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="61" Max="74" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#ff7f00">Red … Orange</Capability>
+  <Capability Min="75" Max="75" Preset="ColorMacro" Res1="#ff7f00">Orange</Capability>
+  <Capability Min="76" Max="89" Preset="ColorDoubleMacro" Res1="#ff7f00" Res2="#ffbf00">Orange … Amber</Capability>
+  <Capability Min="90" Max="90" Preset="ColorMacro" Res1="#ffbf00">Amber</Capability>
+  <Capability Min="91" Max="104" Preset="ColorDoubleMacro" Res1="#ffbf00" Res2="#ffff00">Amber … Yellow</Capability>
+  <Capability Min="105" Max="105" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="106" Max="119" Preset="ColorDoubleMacro" Res1="#ffff00" Res2="#90ee90">Yellow … Light Green</Capability>
+  <Capability Min="120" Max="120" Preset="ColorMacro" Res1="#90ee90">Light Green</Capability>
+  <Capability Min="121" Max="134" Preset="ColorDoubleMacro" Res1="#90ee90" Res2="#00ff00">Light Green … Green</Capability>
+  <Capability Min="135" Max="135" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="136" Max="149" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#00ffff">Green … Cyan</Capability>
+  <Capability Min="150" Max="150" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="151" Max="164" Preset="ColorDoubleMacro" Res1="#00ffff" Res2="#0000ff">Cyan … Blue</Capability>
+  <Capability Min="165" Max="165" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="166" Max="179" Preset="ColorDoubleMacro" Res1="#0000ff" Res2="#00008b">Blue … Dark Blue</Capability>
+  <Capability Min="180" Max="184" Preset="ColorMacro" Res1="#00008b">Dark Blue</Capability>
+  <Capability Min="185" Max="189" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="190" Max="194" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="195" Max="199" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="200" Max="204" Preset="ColorMacro" Res1="#90ee90">Light Green</Capability>
+  <Capability Min="205" Max="209" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="210" Max="214" Preset="ColorMacro" Res1="#ffbf00">Amber</Capability>
+  <Capability Min="215" Max="219" Preset="ColorMacro" Res1="#ff7f00">Orange</Capability>
+  <Capability Min="220" Max="224" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="225" Max="229" Preset="ColorMacro" Res1="#ffc0cb">Pink</Capability>
+  <Capability Min="230" Max="234" Preset="ColorMacro" Res1="#ca1f7b">Magenta</Capability>
+  <Capability Min="235" Max="239" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="240" Max="255" Preset="ColorMacro" Res1="#000000">Closed</Capability>
+ </Channel>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="0" Preset="GoboMacro">Closed</Capability>
+  <Capability Min="1" Max="14" Preset="GoboMacro">Closed … Open</Capability>
+  <Capability Min="15" Max="15" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="16" Max="29" Preset="GoboMacro">Open … Gobo Dot</Capability>
+  <Capability Min="30" Max="30" Preset="GoboMacro">Gobo Dot</Capability>
+  <Capability Min="31" Max="44" Preset="GoboMacro">Gobo Dot … Gobo Line</Capability>
+  <Capability Min="45" Max="45" Preset="GoboMacro">Gobo Line</Capability>
+  <Capability Min="46" Max="59" Preset="GoboMacro">Gobo Line … Gobo Stars</Capability>
+  <Capability Min="60" Max="60" Preset="GoboMacro">Gobo Stars</Capability>
+  <Capability Min="61" Max="74" Preset="GoboMacro">Gobo Stars … Gobo Triangles</Capability>
+  <Capability Min="75" Max="75" Preset="GoboMacro">Gobo Triangles</Capability>
+  <Capability Min="76" Max="89" Preset="GoboMacro">Gobo Triangles … Gobo Star</Capability>
+  <Capability Min="90" Max="90" Preset="GoboMacro">Gobo Star</Capability>
+  <Capability Min="91" Max="104" Preset="GoboMacro">Gobo Star … Gobo Dots</Capability>
+  <Capability Min="105" Max="105" Preset="GoboMacro">Gobo Dots</Capability>
+  <Capability Min="106" Max="119" Preset="GoboMacro">Gobo Dots … Gobo Bells</Capability>
+  <Capability Min="120" Max="120" Preset="GoboMacro">Gobo Bells</Capability>
+  <Capability Min="121" Max="134" Preset="GoboMacro">Gobo Bells … Gobo Cone</Capability>
+  <Capability Min="135" Max="135" Preset="GoboMacro">Gobo Cone</Capability>
+  <Capability Min="136" Max="149" Preset="GoboMacro">Gobo Cone … Gobo Phone</Capability>
+  <Capability Min="150" Max="150" Preset="GoboMacro">Gobo Phone</Capability>
+  <Capability Min="151" Max="164" Preset="GoboMacro">Gobo Phone … Gobo Window</Capability>
+  <Capability Min="165" Max="165" Preset="GoboMacro">Gobo Window</Capability>
+  <Capability Min="166" Max="179" Preset="GoboMacro">Gobo Window … Gobo Triangle</Capability>
+  <Capability Min="180" Max="184" Preset="GoboMacro">Gobo Triangle</Capability>
+  <Capability Min="185" Max="189" Preset="GoboMacro">Gobo Window</Capability>
+  <Capability Min="190" Max="194" Preset="GoboMacro">Gobo Phone</Capability>
+  <Capability Min="195" Max="199" Preset="GoboMacro">Gobo Cone</Capability>
+  <Capability Min="200" Max="204" Preset="GoboMacro">Gobo Bells</Capability>
+  <Capability Min="205" Max="209" Preset="GoboMacro">Gobo Dots</Capability>
+  <Capability Min="210" Max="214" Preset="GoboMacro">Gobo Star</Capability>
+  <Capability Min="215" Max="219" Preset="GoboMacro">Gobo Triangles</Capability>
+  <Capability Min="220" Max="224" Preset="GoboMacro">Gobo Stars</Capability>
+  <Capability Min="225" Max="229" Preset="GoboMacro">Gobo Line</Capability>
+  <Capability Min="230" Max="234" Preset="GoboMacro">Gobo Dot</Capability>
+  <Capability Min="235" Max="239" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="240" Max="255" Preset="GoboMacro">Closed</Capability>
+ </Channel>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Movement Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0">Pan/tilt movement fast (Tracking mode)</Capability>
+  <Capability Min="1" Max="255" Preset="FastToSlow">Pan/tilt movement fast…slow</Capability>
+ </Channel>
+ <Channel Name="Color/Gobo Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0">Speed fast (Tracking mode)</Capability>
+  <Capability Min="1" Max="255" Preset="FastToSlow">Speed fast…slow</Capability>
+ </Channel>
+ <Mode Name="5-channel tracking">
+  <Channel Number="0">Strobe</Channel>
+  <Channel Number="1">Color Wheel</Channel>
+  <Channel Number="2">Gobo Wheel</Channel>
+  <Channel Number="3">Pan</Channel>
+  <Channel Number="4">Tilt</Channel>
+ </Mode>
+ <Mode Name="7-channel vector">
+  <Channel Number="0">Strobe</Channel>
+  <Channel Number="1">Color Wheel</Channel>
+  <Channel Number="2">Gobo Wheel</Channel>
+  <Channel Number="3">Pan</Channel>
+  <Channel Number="4">Tilt</Channel>
+  <Channel Number="5">Movement Speed</Channel>
+  <Channel Number="6">Color/Gobo Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="9.4" Width="190" Height="165" Depth="436"/>
+  <Lens Name="Other" DegreesMin="15.5" DegreesMax="15.5"/>
+  <Focus Type="Mirror" PanMax="173" TiltMax="83"/>
+  <Technical DmxConnector="3-pin (swapped +/-)" PowerConsumption="170"/>
+ </Physical>
+</FixtureDefinition>

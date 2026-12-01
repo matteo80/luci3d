@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/bitfocus/companion-v2</Name>
+  <Version>1.3.2</Version>
+  <Author>Ryan Goodwin</Author>
+ </Creator>
+ <Manufacturer>Bitfocus</Manufacturer>
+ <Model>Companion v2.0</Model>
+ <Type>Other</Type>
+ <Channel Name="Page">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="0">No Page</Capability>
+  <Capability Min="1" Max="1">Page 1</Capability>
+  <Capability Min="2" Max="2">Page 2</Capability>
+  <Capability Min="3" Max="3">Page 3</Capability>
+  <Capability Min="4" Max="4">Page 4</Capability>
+  <Capability Min="5" Max="5">Page 5</Capability>
+  <Capability Min="6" Max="6">Page 6</Capability>
+  <Capability Min="7" Max="7">Page 7</Capability>
+  <Capability Min="8" Max="8">Page 8</Capability>
+  <Capability Min="9" Max="9">Page 9</Capability>
+  <Capability Min="10" Max="10">Page 10</Capability>
+  <Capability Min="11" Max="11">Page 11</Capability>
+  <Capability Min="12" Max="12">Page 12</Capability>
+  <Capability Min="13" Max="13">Page 13</Capability>
+  <Capability Min="14" Max="14">Page 14</Capability>
+  <Capability Min="15" Max="15">Page 15</Capability>
+  <Capability Min="16" Max="16">Page 16</Capability>
+  <Capability Min="17" Max="17">Page 17</Capability>
+  <Capability Min="18" Max="18">Page 18</Capability>
+  <Capability Min="19" Max="19">Page 19</Capability>
+  <Capability Min="20" Max="20">Page 20</Capability>
+  <Capability Min="21" Max="21">Page 21</Capability>
+  <Capability Min="22" Max="22">Page 22</Capability>
+  <Capability Min="23" Max="23">Page 23</Capability>
+  <Capability Min="24" Max="24">Page 24</Capability>
+  <Capability Min="25" Max="25">Page 25</Capability>
+  <Capability Min="26" Max="26">Page 26</Capability>
+  <Capability Min="27" Max="27">Page 27</Capability>
+  <Capability Min="28" Max="28">Page 28</Capability>
+  <Capability Min="29" Max="29">Page 29</Capability>
+  <Capability Min="30" Max="30">Page 30</Capability>
+  <Capability Min="31" Max="31">Page 31</Capability>
+  <Capability Min="32" Max="32">Page 32</Capability>
+  <Capability Min="33" Max="33">Page 33</Capability>
+  <Capability Min="34" Max="34">Page 34</Capability>
+  <Capability Min="35" Max="35">Page 35</Capability>
+  <Capability Min="36" Max="36">Page 36</Capability>
+  <Capability Min="37" Max="37">Page 37</Capability>
+  <Capability Min="38" Max="38">Page 38</Capability>
+  <Capability Min="39" Max="39">Page 39</Capability>
+  <Capability Min="40" Max="40">Page 40</Capability>
+  <Capability Min="41" Max="41">Page 41</Capability>
+  <Capability Min="42" Max="42">Page 42</Capability>
+  <Capability Min="43" Max="43">Page 43</Capability>
+  <Capability Min="44" Max="44">Page 44</Capability>
+  <Capability Min="45" Max="45">Page 45</Capability>
+  <Capability Min="46" Max="46">Page 46</Capability>
+  <Capability Min="47" Max="47">Page 47</Capability>
+  <Capability Min="48" Max="48">Page 48</Capability>
+  <Capability Min="49" Max="49">Page 49</Capability>
+  <Capability Min="50" Max="50">Page 50</Capability>
+  <Capability Min="51" Max="51">Page 51</Capability>
+  <Capability Min="52" Max="52">Page 52</Capability>
+  <Capability Min="53" Max="53">Page 53</Capability>
+  <Capability Min="54" Max="54">Page 54</Capability>
+  <Capability Min="55" Max="55">Page 55</Capability>
+  <Capability Min="56" Max="56">Page 56</Capability>
+  <Capability Min="57" Max="57">Page 57</Capability>
+  <Capability Min="58" Max="58">Page 58</Capability>
+  <Capability Min="59" Max="59">Page 59</Capability>
+  <Capability Min="60" Max="60">Page 60</Capability>
+  <Capability Min="61" Max="61">Page 61</Capability>
+  <Capability Min="62" Max="62">Page 62</Capability>
+  <Capability Min="63" Max="63">Page 63</Capability>
+  <Capability Min="64" Max="64">Page 64</Capability>
+  <Capability Min="65" Max="65">Page 65</Capability>
+  <Capability Min="66" Max="66">Page 66</Capability>
+  <Capability Min="67" Max="67">Page 67</Capability>
+  <Capability Min="68" Max="68">Page 68</Capability>
+  <Capability Min="69" Max="69">Page 69</Capability>
+  <Capability Min="70" Max="70">Page 70</Capability>
+  <Capability Min="71" Max="71">Page 71</Capability>
+  <Capability Min="72" Max="72">Page 72</Capability>
+  <Capability Min="73" Max="73">Page 73</Capability>
+  <Capability Min="74" Max="74">Page 74</Capability>
+  <Capability Min="75" Max="75">Page 75</Capability>
+  <Capability Min="76" Max="76">Page 76</Capability>
+  <Capability Min="77" Max="77">Page 77</Capability>
+  <Capability Min="78" Max="78">Page 78</Capability>
+  <Capability Min="79" Max="79">Page 79</Capability>
+  <Capability Min="80" Max="80">Page 80</Capability>
+  <Capability Min="81" Max="81">Page 81</Capability>
+  <Capability Min="82" Max="82">Page 82</Capability>
+  <Capability Min="83" Max="83">Page 83</Capability>
+  <Capability Min="84" Max="84">Page 84</Capability>
+  <Capability Min="85" Max="85">Page 85</Capability>
+  <Capability Min="86" Max="86">Page 86</Capability>
+  <Capability Min="87" Max="87">Page 87</Capability>
+  <Capability Min="88" Max="88">Page 88</Capability>
+  <Capability Min="89" Max="89">Page 89</Capability>
+  <Capability Min="90" Max="90">Page 90</Capability>
+  <Capability Min="91" Max="91">Page 91</Capability>
+  <Capability Min="92" Max="92">Page 92</Capability>
+  <Capability Min="93" Max="93">Page 93</Capability>
+  <Capability Min="94" Max="94">Page 94</Capability>
+  <Capability Min="95" Max="95">Page 95</Capability>
+  <Capability Min="96" Max="96">Page 96</Capability>
+  <Capability Min="97" Max="97">Page 97</Capability>
+  <Capability Min="98" Max="98">Page 98</Capability>
+  <Capability Min="99" Max="99">Page 99</Capability>
+  <Capability Min="100" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Bank">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="0">No Bank</Capability>
+  <Capability Min="1" Max="1">Bank 1</Capability>
+  <Capability Min="2" Max="2">Bank 2</Capability>
+  <Capability Min="3" Max="3">Bank 3</Capability>
+  <Capability Min="4" Max="4">Bank 4</Capability>
+  <Capability Min="5" Max="5">Bank 5</Capability>
+  <Capability Min="6" Max="6">Bank 6</Capability>
+  <Capability Min="7" Max="7">Bank 7</Capability>
+  <Capability Min="8" Max="8">Bank 8</Capability>
+  <Capability Min="9" Max="9">Bank 9</Capability>
+  <Capability Min="10" Max="10">Bank 10</Capability>
+  <Capability Min="11" Max="11">Bank 11</Capability>
+  <Capability Min="12" Max="12">Bank 12</Capability>
+  <Capability Min="13" Max="13">Bank 13</Capability>
+  <Capability Min="14" Max="14">Bank 14</Capability>
+  <Capability Min="15" Max="15">Bank 15</Capability>
+  <Capability Min="16" Max="16">Bank 16</Capability>
+  <Capability Min="17" Max="17">Bank 17</Capability>
+  <Capability Min="18" Max="18">Bank 18</Capability>
+  <Capability Min="19" Max="19">Bank 19</Capability>
+  <Capability Min="20" Max="20">Bank 20</Capability>
+  <Capability Min="21" Max="21">Bank 21</Capability>
+  <Capability Min="22" Max="22">Bank 22</Capability>
+  <Capability Min="23" Max="23">Bank 23</Capability>
+  <Capability Min="24" Max="24">Bank 24</Capability>
+  <Capability Min="25" Max="25">Bank 25</Capability>
+  <Capability Min="26" Max="26">Bank 26</Capability>
+  <Capability Min="27" Max="27">Bank 27</Capability>
+  <Capability Min="28" Max="28">Bank 28</Capability>
+  <Capability Min="29" Max="29">Bank 29</Capability>
+  <Capability Min="30" Max="30">Bank 30</Capability>
+  <Capability Min="31" Max="31">Bank 31</Capability>
+  <Capability Min="32" Max="32">Bank 32</Capability>
+  <Capability Min="33" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Button">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="10">No Button</Capability>
+  <Capability Min="11" Max="128">Button Down</Capability>
+  <Capability Min="129" Max="255">Button Up</Capability>
+ </Channel>
+ <Mode Name="00">
+  <Channel Number="0">Page</Channel>
+  <Channel Number="1">Bank</Channel>
+  <Channel Number="2">Button</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0" Width="0" Height="0" Depth="0"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+ </Physical>
+</FixtureDefinition>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/magicfx/stage-flame</Name>
+  <Version>1.3.2</Version>
+  <Author>Alejo Cervera</Author>
+ </Creator>
+ <Manufacturer>MagicFX</Manufacturer>
+ <Model>Stage Flame</Model>
+ <Type>Effect</Type>
+ <Channel Name="Safety">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="139">Safety ON</Capability>
+  <Capability Min="140" Max="153">Safety OFF</Capability>
+  <Capability Min="154" Max="255">Safety ON</Capability>
+ </Channel>
+ <Channel Name="Flame">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Flame Intensity off…high</Capability>
+ </Channel>
+ <Mode Name="Default">
+  <Channel Number="0">Safety</Channel>
+  <Channel Number="1">Flame</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="11.5" Width="310" Height="210" Depth="360"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="100"/>
+ </Physical>
+</FixtureDefinition>

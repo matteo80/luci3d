@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/kam/gobotracer</Name>
+  <Version>1.3.2</Version>
+  <Author>Justin Hornsby</Author>
+ </Creator>
+ <Manufacturer>KAM</Manufacturer>
+ <Model>GoboTracer</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="255" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="255" Preset="PositionTiltFine"/>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="10" Max="19" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="20" Max="29" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="30" Max="39" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="40" Max="49" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="50" Max="59" Preset="ColorMacro" Res1="#ff00ff">Purple</Capability>
+  <Capability Min="60" Max="69" Preset="ColorMacro" Res1="#ffaa00">Orange</Capability>
+  <Capability Min="70" Max="79" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="80" Max="89" Preset="ColorDoubleMacro" Res1="#ffffff" Res2="#ff0000">Split Open / Red</Capability>
+  <Capability Min="90" Max="99" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">Split Red / Green</Capability>
+  <Capability Min="100" Max="109" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#0000ff">Split Green / Blue</Capability>
+  <Capability Min="110" Max="119" Preset="ColorDoubleMacro" Res1="#0000ff" Res2="#ffff00">Split Blue / Yellow</Capability>
+  <Capability Min="120" Max="129" Preset="ColorDoubleMacro" Res1="#ffff00" Res2="#ff00ff">Split Yellow / Purple</Capability>
+  <Capability Min="130" Max="139" Preset="ColorDoubleMacro" Res1="#ff00ff" Res2="#ffaa00">Split Purple / Orange</Capability>
+  <Capability Min="140" Max="149" Preset="ColorDoubleMacro" Res1="#ffaa00" Res2="#00ffff">Split Orange / Cyan</Capability>
+  <Capability Min="150" Max="159" Preset="ColorDoubleMacro" Res1="#00ffff" Res2="#ffffff">Split Cyan / Open</Capability>
+  <Capability Min="160" Max="255" Preset="RotationClockwiseSlowToFast">Color Wheel rotation CW slow…fast (Color scroll)</Capability>
+ </Channel>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="7" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="8" Max="15" Preset="GoboMacro">Gobo 1</Capability>
+  <Capability Min="16" Max="23" Preset="GoboMacro">Gobo 2</Capability>
+  <Capability Min="24" Max="31" Preset="GoboMacro">Gobo 3</Capability>
+  <Capability Min="32" Max="39" Preset="GoboMacro">Gobo 4</Capability>
+  <Capability Min="40" Max="47" Preset="GoboMacro">Gobo 5</Capability>
+  <Capability Min="48" Max="55" Preset="GoboMacro">Gobo 6</Capability>
+  <Capability Min="56" Max="63" Preset="GoboMacro">Gobo 7</Capability>
+  <Capability Min="64" Max="127" Preset="GoboShakeMacro">Gobo 1 … Gobo 7 shake</Capability>
+  <Capability Min="128" Max="255" Preset="RotationClockwiseSlowToFast">Gobo Wheel rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Strobe" Preset="ShutterStrobeSlowFast"/>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Horizontal Vertical Run">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Generic</Capability>
+ </Channel>
+ <Channel Name="Auto Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="59">Other channels on</Capability>
+  <Capability Min="60" Max="84">Auto mode 3</Capability>
+  <Capability Min="85" Max="109">Auto mode 2</Capability>
+  <Capability Min="110" Max="134">Auto mode 1</Capability>
+  <Capability Min="135" Max="159">Sound-to-light mode 0</Capability>
+  <Capability Min="160" Max="184">Sound-to-light mode 3</Capability>
+  <Capability Min="185" Max="209">Sound-to-light mode 2</Capability>
+  <Capability Min="210" Max="234">Sound-to-light mode 1</Capability>
+  <Capability Min="235" Max="255">Sound-to-light mode 0</Capability>
+ </Channel>
+ <Channel Name="Reset">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="249">No function</Capability>
+  <Capability Min="250" Max="255" Preset="ResetAll">Reset (hold 5s)</Capability>
+ </Channel>
+ <Mode Name="9ch">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Color Wheel</Channel>
+  <Channel Number="3">Gobo Wheel</Channel>
+  <Channel Number="4">Strobe</Channel>
+  <Channel Number="5">Dimmer</Channel>
+  <Channel Number="6">Horizontal Vertical Run</Channel>
+  <Channel Number="7">Auto Mode</Channel>
+  <Channel Number="8">Reset</Channel>
+ </Mode>
+ <Mode Name="11ch">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Color Wheel</Channel>
+  <Channel Number="5">Gobo Wheel</Channel>
+  <Channel Number="6">Strobe</Channel>
+  <Channel Number="7">Dimmer</Channel>
+  <Channel Number="8">Horizontal Vertical Run</Channel>
+  <Channel Number="9">Auto Mode</Channel>
+  <Channel Number="10">Reset</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3.2" Width="210" Height="285" Depth="147"/>
+  <Lens Name="Other" DegreesMin="12" DegreesMax="12"/>
+  <Focus Type="Head" PanMax="540" TiltMax="230"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="0"/>
+ </Physical>
+</FixtureDefinition>

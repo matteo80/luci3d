@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/cameo/storm</Name>
+  <Version>1.3.2</Version>
+  <Author>Felix Edelmann</Author>
+ </Creator>
+ <Manufacturer>cameo</Manufacturer>
+ <Model>STORM</Model>
+ <Type>Flower</Type>
+ <Channel Name="Derby Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Derby Colors">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9" Preset="ColorMacro" Res1="#000000">Black</Capability>
+  <Capability Min="10" Max="14" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="15" Max="19" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="20" Max="24" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="25" Max="29" Preset="ColorMacro" Res1="#ffbf00">Amber</Capability>
+  <Capability Min="30" Max="34" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="35" Max="39" Preset="ColorDoubleMacro" Res1="#ffffff" Res2="#ff0000">White + Red</Capability>
+  <Capability Min="40" Max="44" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">Red + Green</Capability>
+  <Capability Min="45" Max="49" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#0000ff">Green + Blue</Capability>
+  <Capability Min="50" Max="54" Preset="ColorDoubleMacro" Res1="#0000ff" Res2="#ffbf00">Blue + Amber</Capability>
+  <Capability Min="55" Max="59" Preset="ColorDoubleMacro" Res1="#ffbf00" Res2="#ffffff">Amber + White</Capability>
+  <Capability Min="60" Max="64" Preset="ColorDoubleMacro" Res1="#ffffff" Res2="#00ff00">White + Green</Capability>
+  <Capability Min="65" Max="69" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#ffbf00">Green + Amber</Capability>
+  <Capability Min="70" Max="74" Preset="ColorDoubleMacro" Res1="#ffbf00" Res2="#ff0000">Amber + Red</Capability>
+  <Capability Min="75" Max="79" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#0000ff">Red + Blue</Capability>
+  <Capability Min="80" Max="84" Preset="ColorDoubleMacro" Res1="#0000ff" Res2="#ffffff">Blue + White</Capability>
+  <Capability Min="85" Max="89">Red + Green + Blue</Capability>
+  <Capability Min="90" Max="94">Red + Green + Amber</Capability>
+  <Capability Min="95" Max="99">Red + Green + White</Capability>
+  <Capability Min="100" Max="104">Red + Amber + Blue</Capability>
+  <Capability Min="105" Max="109">Red + White + Blue</Capability>
+  <Capability Min="110" Max="114">Red + Amber + White</Capability>
+  <Capability Min="115" Max="119">Amber + Green + Blue</Capability>
+  <Capability Min="120" Max="124">Blue + Green + White</Capability>
+  <Capability Min="125" Max="129">Amber + Green + White</Capability>
+  <Capability Min="130" Max="134">Amber + White + Blue</Capability>
+  <Capability Min="135" Max="139">Red + Green + Blue + Amber</Capability>
+  <Capability Min="140" Max="144">Red + Green + Blue + White</Capability>
+  <Capability Min="145" Max="149">Blue + Green + White + Amber</Capability>
+  <Capability Min="150" Max="154">Red + Green + Amber + White</Capability>
+  <Capability Min="155" Max="159">White + Red + Blue + Amber</Capability>
+  <Capability Min="160" Max="164">Red + Green + Blue + Amber + White</Capability>
+  <Capability Min="165" Max="209">Color jump (one color)</Capability>
+  <Capability Min="210" Max="255">Color jump (two colors)</Capability>
+ </Channel>
+ <Channel Name="Color Change Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="White LEDs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">LEDs off</Capability>
+  <Capability Min="10" Max="29" Preset="SlowToFast">Program 1 slow…fast</Capability>
+  <Capability Min="30" Max="49" Preset="SlowToFast">Program 2 slow…fast</Capability>
+  <Capability Min="50" Max="69" Preset="SlowToFast">Program 3 slow…fast</Capability>
+  <Capability Min="70" Max="89" Preset="SlowToFast">Program 4 slow…fast</Capability>
+  <Capability Min="90" Max="109" Preset="SlowToFast">Program 5 slow…fast</Capability>
+  <Capability Min="110" Max="129" Preset="SlowToFast">Program 6 slow…fast</Capability>
+  <Capability Min="130" Max="149" Preset="SlowToFast">Program 7 slow…fast</Capability>
+  <Capability Min="150" Max="169" Preset="SlowToFast">Program 8 slow…fast</Capability>
+  <Capability Min="170" Max="189" Preset="SlowToFast">Program 9 slow…fast</Capability>
+  <Capability Min="190" Max="209" Preset="SlowToFast">Program 10 slow…fast</Capability>
+  <Capability Min="210" Max="255">All LEDs on</Capability>
+ </Channel>
+ <Channel Name="Laser Color">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9">Laser off</Capability>
+  <Capability Min="10" Max="49" Preset="ColorMacro" Res1="#ff0000">Red laser on</Capability>
+  <Capability Min="50" Max="89" Preset="ColorMacro" Res1="#00ff00">Green laser on</Capability>
+  <Capability Min="90" Max="129" Preset="ColorDoubleMacro" Res1="#aa0000" Res2="#00aa00">Red &amp; green flashing alternately</Capability>
+  <Capability Min="130" Max="169" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00aa00">Red on, green flashing</Capability>
+  <Capability Min="170" Max="209" Preset="ColorDoubleMacro" Res1="#aa0000" Res2="#00ff00">Red flashing, green on</Capability>
+  <Capability Min="210" Max="255" Preset="ColorDoubleMacro" Res1="#aa0000" Res2="#00aa00">Red &amp; green flashing</Capability>
+ </Channel>
+ <Channel Name="Auto Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="24">DMX mode</Capability>
+  <Capability Min="25" Max="39">Auto Program 1</Capability>
+  <Capability Min="40" Max="54">Auto Program 2</Capability>
+  <Capability Min="55" Max="69">Auto Program 3</Capability>
+  <Capability Min="70" Max="84">Auto Program 4</Capability>
+  <Capability Min="85" Max="99">Auto Program 5</Capability>
+  <Capability Min="100" Max="114">Auto Program 6</Capability>
+  <Capability Min="115" Max="129">Auto Program 7</Capability>
+  <Capability Min="130" Max="144">Music Program 1</Capability>
+  <Capability Min="145" Max="159">Music Program 2</Capability>
+  <Capability Min="160" Max="174">Music Program 3</Capability>
+  <Capability Min="175" Max="189">Music Program 4</Capability>
+  <Capability Min="190" Max="204">Music Program 5</Capability>
+  <Capability Min="205" Max="219">Music Program 6</Capability>
+  <Capability Min="220" Max="234">Music Program 7</Capability>
+  <Capability Min="235" Max="255">Blackout</Capability>
+ </Channel>
+ <Channel Name="Laser Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="4">No function</Capability>
+  <Capability Min="5" Max="249" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="250" Max="255">Strobe sound-controlled</Capability>
+ </Channel>
+ <Channel Name="Derby Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="4">No function</Capability>
+  <Capability Min="5" Max="249" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="250" Max="255">Strobe sound-controlled</Capability>
+ </Channel>
+ <Channel Name="Laser Rotation" Default="130">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="4" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="5" Max="127" Preset="RotationClockwiseFastToSlow">Rotation CW fast…slow</Capability>
+  <Capability Min="128" Max="133" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="134" Max="255" Preset="RotationCounterClockwiseSlowToFast">Rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Derby Rotation" Default="130">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="4" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="5" Max="127" Preset="RotationClockwiseFastToSlow">Rotation CW fast…slow</Capability>
+  <Capability Min="128" Max="133" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="134" Max="255" Preset="RotationCounterClockwiseSlowToFast">Rotation CCW slow…fast</Capability>
+ </Channel>
+ <Mode Name="10-channel">
+  <Channel Number="0">Derby Dimmer</Channel>
+  <Channel Number="1">Derby Colors</Channel>
+  <Channel Number="2">Color Change Speed</Channel>
+  <Channel Number="3">Derby Strobe</Channel>
+  <Channel Number="4">Derby Rotation</Channel>
+  <Channel Number="5">White LEDs</Channel>
+  <Channel Number="6">Laser Color</Channel>
+  <Channel Number="7">Laser Strobe</Channel>
+  <Channel Number="8">Laser Rotation</Channel>
+  <Channel Number="9">Auto Mode</Channel>
+  <Head/>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head/>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head/>
+  <Head/>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head/>
+  <Head/>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head/>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head/>
+ </Mode>
+ <Physical>
+  <Bulb Type="5x 3W RGBWA Derby LEDs, 8x 1W white LEDs, red &amp; green laser" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="4" Width="250" Height="250" Depth="170"/>
+  <Lens Name="Other" DegreesMin="74" DegreesMax="74"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="7" Height="7"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="50"/>
+ </Physical>
+</FixtureDefinition>

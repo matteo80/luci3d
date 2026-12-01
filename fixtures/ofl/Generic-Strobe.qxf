@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/generic/strobe</Name>
+  <Version>1.3.2</Version>
+  <Author>Mikey Rowlands</Author>
+ </Creator>
+ <Manufacturer>Generic</Manufacturer>
+ <Model>Strobe</Model>
+ <Type>Strobe</Type>
+ <Channel Name="Frequency" Preset="ShutterStrobeSlowFast"/>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Mode Name="Frequency + Dimmer">
+  <Channel Number="0">Frequency</Channel>
+  <Channel Number="1">Dimmer</Channel>
+ </Mode>
+ <Mode Name="Dimmer + Frequency">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Frequency</Channel>
+ </Mode>
+</FixtureDefinition>

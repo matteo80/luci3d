@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/fun-generation/picospot-20-led</Name>
+  <Version>1.3.2</Version>
+  <Author>LordVonAdel, Moritz Weirauch</Author>
+ </Creator>
+ <Manufacturer>Fun Generation</Manufacturer>
+ <Model>PicoSpot 20 LED</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Pan/Tilt Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="10" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="11" Max="21" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="22" Max="32" Preset="ColorMacro" Res1="#ff9900">Orange</Capability>
+  <Capability Min="33" Max="43" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="44" Max="54" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="55" Max="65" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="66" Max="76" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="77" Max="87" Preset="ColorMacro" Res1="#ff00ff">Purple</Capability>
+  <Capability Min="88" Max="98" Preset="ColorDoubleMacro" Res1="#ffffff" Res2="#ff0000">White … Red</Capability>
+  <Capability Min="99" Max="109" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#ff9900">Red … Orange</Capability>
+  <Capability Min="110" Max="120" Preset="ColorDoubleMacro" Res1="#ff9900" Res2="#ffff00">Orange … Yellow</Capability>
+  <Capability Min="121" Max="131" Preset="ColorDoubleMacro" Res1="#ffff00" Res2="#00ff00">Yellow … Green</Capability>
+  <Capability Min="132" Max="142" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#0000ff">Green … Blue</Capability>
+  <Capability Min="143" Max="153" Preset="ColorDoubleMacro" Res1="#0000ff" Res2="#00ffff">Blue … Cyan</Capability>
+  <Capability Min="154" Max="164" Preset="ColorDoubleMacro" Res1="#00ffff" Res2="#ff00ff">Cyan … Purple</Capability>
+  <Capability Min="165" Max="175" Preset="ColorDoubleMacro" Res1="#ff00ff" Res2="#ffffff">Purple … White</Capability>
+  <Capability Min="176" Max="255" Preset="RotationClockwiseSlowToFast">Color Wheel rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="15" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="16" Max="31" Preset="GoboMacro">Gobo 1</Capability>
+  <Capability Min="32" Max="46" Preset="GoboMacro">Gobo 2</Capability>
+  <Capability Min="47" Max="62" Preset="GoboMacro">Gobo 3</Capability>
+  <Capability Min="63" Max="78" Preset="GoboMacro">Gobo 4</Capability>
+  <Capability Min="79" Max="93" Preset="GoboMacro">Gobo 5</Capability>
+  <Capability Min="94" Max="109" Preset="GoboMacro">Gobo 6</Capability>
+  <Capability Min="110" Max="124" Preset="GoboMacro">Gobo 7</Capability>
+  <Capability Min="125" Max="140" Preset="GoboShakeMacro">Gobo 1 shake slow…fast</Capability>
+  <Capability Min="141" Max="156" Preset="GoboShakeMacro">Gobo 2 shake slow…fast</Capability>
+  <Capability Min="157" Max="171" Preset="GoboShakeMacro">Gobo 3 shake slow…fast</Capability>
+  <Capability Min="172" Max="187" Preset="GoboShakeMacro">Gobo 4 shake slow…fast</Capability>
+  <Capability Min="188" Max="203" Preset="GoboShakeMacro">Gobo 5 shake slow…fast</Capability>
+  <Capability Min="204" Max="218" Preset="GoboShakeMacro">Gobo 6 shake slow…fast</Capability>
+  <Capability Min="219" Max="249" Preset="GoboShakeMacro">Gobo 7 shake slow…fast</Capability>
+  <Capability Min="250" Max="255" Preset="RotationClockwiseSlowToFast">Gobo Wheel rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Shutter / Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="9" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="10" Max="255" Preset="StrobeFreqRange" Res1="1" Res2="25">Strobe 1…25Hz</Capability>
+ </Channel>
+ <Channel Name="Program">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="49">No function</Capability>
+  <Capability Min="50" Max="59" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="60" Max="69">Scene 02 (empty)</Capability>
+  <Capability Min="70" Max="79">Scene 03 (empty)</Capability>
+  <Capability Min="80" Max="89">Scene 04 (empty)</Capability>
+  <Capability Min="90" Max="99">Scene 05 (empty)</Capability>
+  <Capability Min="100" Max="109">Scene 06 (empty)</Capability>
+  <Capability Min="110" Max="119">Scene 07 (empty)</Capability>
+  <Capability Min="120" Max="129">Scene 08 (empty)</Capability>
+  <Capability Min="130" Max="139">Scene 09 (empty)</Capability>
+  <Capability Min="140" Max="149">Programme 1</Capability>
+  <Capability Min="150" Max="159">Programme 2</Capability>
+  <Capability Min="160" Max="169">Programme 3</Capability>
+  <Capability Min="170" Max="179">Programme 4</Capability>
+  <Capability Min="180" Max="189">Programme 5</Capability>
+  <Capability Min="190" Max="199">Programme 6</Capability>
+  <Capability Min="200" Max="209">Programme 7</Capability>
+  <Capability Min="210" Max="219">Programme 8 (empty)</Capability>
+  <Capability Min="220" Max="229">Programme 9 (empty)</Capability>
+  <Capability Min="230" Max="239">Empty</Capability>
+  <Capability Min="240" Max="249">Empty</Capability>
+  <Capability Min="250" Max="255">Sound-controlled operation</Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Mode Name="5-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Pan/Tilt Speed</Channel>
+  <Channel Number="3">Color Wheel</Channel>
+  <Channel Number="4">Dimmer</Channel>
+ </Mode>
+ <Mode Name="9-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Pan fine</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Color Wheel</Channel>
+  <Channel Number="6">Gobo Wheel</Channel>
+  <Channel Number="7">Dimmer</Channel>
+  <Channel Number="8">Shutter / Strobe</Channel>
+ </Mode>
+ <Mode Name="11-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Pan fine</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Color Wheel</Channel>
+  <Channel Number="6">Gobo Wheel</Channel>
+  <Channel Number="7">Dimmer</Channel>
+  <Channel Number="8">Shutter / Strobe</Channel>
+  <Channel Number="9">Program</Channel>
+  <Channel Number="10">Program Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="12W white CREE LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3" Width="162" Height="242" Depth="174"/>
+  <Lens Name="Other" DegreesMin="13" DegreesMax="13"/>
+  <Focus Type="Head" PanMax="540" TiltMax="200"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="35"/>
+ </Physical>
+</FixtureDefinition>

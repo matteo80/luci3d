@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/american-dj/stinger-ii</Name>
+  <Version>1.3.2</Version>
+  <Author>Felix Edelmann</Author>
+ </Creator>
+ <Manufacturer>American DJ</Manufacturer>
+ <Model>Stinger II</Model>
+ <Type>Laser</Type>
+ <Channel Name="Show Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="44">Show 1</Capability>
+  <Capability Min="45" Max="79">Show 2</Capability>
+  <Capability Min="80" Max="114">Show 3</Capability>
+  <Capability Min="115" Max="149">Show 4</Capability>
+  <Capability Min="150" Max="184">Show 5</Capability>
+  <Capability Min="185" Max="219">Show 6</Capability>
+  <Capability Min="220" Max="255">Random show</Capability>
+ </Channel>
+ <Channel Name="Show Speed / Sound Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="247" Preset="SlowToFast">Effect speed slow…fast</Capability>
+  <Capability Min="248" Max="255">Sound active</Capability>
+ </Channel>
+ <Channel Name="Color Macro">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="198">Color jump</Capability>
+  <Capability Min="199" Max="225" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (1)</Capability>
+  <Capability Min="226" Max="255" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (2)</Capability>
+ </Channel>
+ <Channel Name="LED Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="244" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="245" Max="255">Strobe sound-controlled</Capability>
+ </Channel>
+ <Channel Name="UV">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="134">No function</Capability>
+  <Capability Min="135" Max="255">UV chase</Capability>
+ </Channel>
+ <Channel Name="UV Chase Speed / Strobe">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="127" Preset="SlowToFast">Effect speed slow…fast</Capability>
+  <Capability Min="128" Max="255" Preset="SlowToFast">Effect speed slow…fast (strobing)</Capability>
+ </Channel>
+ <Channel Name="Lasers">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="49" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="50" Max="89" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="90" Max="129" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">Red + green</Capability>
+  <Capability Min="130" Max="169" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">Red + green flicker</Capability>
+  <Capability Min="170" Max="209" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#ff0000">Green + red flicker</Capability>
+  <Capability Min="210" Max="249" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">Red + green flicker sync</Capability>
+  <Capability Min="250" Max="255" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">Red + green flicker alternate</Capability>
+ </Channel>
+ <Channel Name="Laser Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="244" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="245" Max="255">Strobe sound-controlled</Capability>
+ </Channel>
+ <Channel Name="LED Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="9" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="10" Max="127" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+  <Capability Min="128" Max="255" Preset="RotationCounterClockwiseSlowToFast">Rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Laser Rotation">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="127">Laser patterns</Capability>
+  <Capability Min="128" Max="255" Preset="SlowToFast">Pattern chase slow…fast</Capability>
+ </Channel>
+ <Mode Name="2-channel">
+  <Channel Number="0">Show Mode</Channel>
+  <Channel Number="1">Show Speed / Sound Mode</Channel>
+ </Mode>
+ <Mode Name="9-channel">
+  <Channel Number="0">Show Mode</Channel>
+  <Channel Number="1">Color Macro</Channel>
+  <Channel Number="2">LED Strobe</Channel>
+  <Channel Number="3">UV</Channel>
+  <Channel Number="4">UV Chase Speed / Strobe</Channel>
+  <Channel Number="5">Lasers</Channel>
+  <Channel Number="6">Laser Strobe</Channel>
+  <Channel Number="7">LED Rotation</Channel>
+  <Channel Number="8">Laser Rotation</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="6x 5W RGBWAUV and 8x 3W UV LEDs; red and green laser (4.9mW)" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="5" Width="231" Height="304" Depth="248"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="60"/>
+ </Physical>
+</FixtureDefinition>

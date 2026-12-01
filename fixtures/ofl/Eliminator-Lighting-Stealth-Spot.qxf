@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/eliminator/stealth-spot</Name>
+  <Version>1.3.2</Version>
+  <Author>Aaron Geiser</Author>
+ </Creator>
+ <Manufacturer>Eliminator Lighting</Manufacturer>
+ <Model>Stealth Spot</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="255" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="255" Preset="PositionTiltFine"/>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="13" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="14" Max="31" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="32" Max="49" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="50" Max="67" Preset="ColorMacro" Res1="#add8e6">Light Blue</Capability>
+  <Capability Min="68" Max="85" Preset="ColorMacro" Res1="#00aa00">Green</Capability>
+  <Capability Min="86" Max="103" Preset="ColorMacro" Res1="#ff7f00">Orange</Capability>
+  <Capability Min="104" Max="121" Preset="ColorMacro" Res1="#ff69b4">Pink</Capability>
+  <Capability Min="122" Max="130" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="131" Max="139" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="140" Max="195" Preset="RotationClockwiseFastToSlow">Color Wheel rotation CW fast…slow</Capability>
+  <Capability Min="196" Max="199" Preset="RotationStop">Color Wheel rotation stop</Capability>
+  <Capability Min="200" Max="255" Preset="RotationCounterClockwiseSlowToFast">Color Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="8" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="9" Max="33" Preset="GoboMacro">Gobo 1</Capability>
+  <Capability Min="34" Max="58" Preset="GoboMacro">Gobo 2</Capability>
+  <Capability Min="59" Max="83" Preset="GoboMacro">Gobo 3</Capability>
+  <Capability Min="84" Max="108" Preset="GoboMacro">Gobo 4</Capability>
+  <Capability Min="109" Max="133" Preset="GoboMacro">Gobo 5</Capability>
+  <Capability Min="134" Max="194" Preset="RotationClockwiseFastToSlow">Gobo Wheel rotation CW fast…slow</Capability>
+  <Capability Min="195" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="9" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="10" Max="129" Preset="RotationClockwiseFastToSlow">Gobo stencil rotation CW fast…slow</Capability>
+  <Capability Min="130" Max="134" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="135" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo stencil rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Master Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Shutter / Strobe" Default="255">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="4" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="5" Max="250" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="251" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Focus" Preset="BeamFocusFarNear"/>
+ <Channel Name="Prism">
+  <Group Byte="0">Prism</Group>
+  <Capability Min="0" Max="7" Preset="PrismEffectOff">No function</Capability>
+  <Capability Min="8" Max="127" Preset="PrismEffectOn">Prism (3-facet prism)</Capability>
+  <Capability Min="128" Max="191" Preset="RotationClockwiseFastToSlow">Prism rotation CW fast…slow</Capability>
+  <Capability Min="192" Max="255" Preset="RotationCounterClockwiseSlowToFast">Prism rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="7">No function</Capability>
+  <Capability Min="8" Max="47">Program 1</Capability>
+  <Capability Min="48" Max="87">Program 2</Capability>
+  <Capability Min="88" Max="127">Program 3</Capability>
+  <Capability Min="128" Max="167">Program 4</Capability>
+  <Capability Min="168" Max="207">Program 5</Capability>
+  <Capability Min="208" Max="247">Program 6</Capability>
+  <Capability Min="248" Max="255">Sound Active</Capability>
+ </Channel>
+ <Channel Name="Pan/Tilt Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="7">No function</Capability>
+  <Capability Min="8" Max="32">Pan/Tilt Program 1</Capability>
+  <Capability Min="33" Max="58">Pan/Tilt Program 2</Capability>
+  <Capability Min="59" Max="84">Pan/Tilt Program 3</Capability>
+  <Capability Min="85" Max="110">Pan/Tilt Program 4</Capability>
+  <Capability Min="111" Max="136">Pan/Tilt Program 5</Capability>
+  <Capability Min="137" Max="162">Pan/Tilt Program 6</Capability>
+  <Capability Min="163" Max="214">Pan/Tilt Program 7</Capability>
+  <Capability Min="215" Max="240">Pan/Tilt Program 8</Capability>
+  <Capability Min="241" Max="255">Sound Active</Capability>
+ </Channel>
+ <Channel Name="Pan/Tilt Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Pan/Tilt Program Speed">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="50">No function</Capability>
+  <Capability Min="51" Max="100">Speed Mode High (hold 10s)</Capability>
+  <Capability Min="101" Max="150">No function</Capability>
+  <Capability Min="151" Max="200">Speed Mode Low / Fade (hold 10s)</Capability>
+  <Capability Min="201" Max="255" Preset="ResetAll">Reset (hold 10s)</Capability>
+ </Channel>
+ <Mode Name="15-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Color Wheel</Channel>
+  <Channel Number="5">Gobo Wheel</Channel>
+  <Channel Number="6">Gobo Rotation</Channel>
+  <Channel Number="7">Master Dimmer</Channel>
+  <Channel Number="8">Shutter / Strobe</Channel>
+  <Channel Number="9">Focus</Channel>
+  <Channel Number="10">Prism</Channel>
+  <Channel Number="11">Programs</Channel>
+  <Channel Number="12">Pan/Tilt Programs</Channel>
+  <Channel Number="13">Pan/Tilt Speed</Channel>
+  <Channel Number="14">Pan/Tilt Program Speed</Channel>
+ </Mode>
+ <Mode Name="5-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Programs</Channel>
+  <Channel Number="3">Pan/Tilt Programs</Channel>
+  <Channel Number="4">Pan/Tilt Program Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="60W White LED" Lumens="0" ColourTemperature="6000"/>
+  <Dimensions Weight="4.6" Width="239" Height="355" Depth="170"/>
+  <Lens Name="Spot" DegreesMin="13" DegreesMax="13"/>
+  <Focus Type="Head" PanMax="540" TiltMax="210"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="90"/>
+ </Physical>
+</FixtureDefinition>

@@ -15,7 +15,8 @@ richiama le scene memorizzate sulla centralina.
    (nelle viste 2D le luci si spostano trascinandole).
 3. **Luci.** Nel pannello di destra si aggiungono le luci col loro indirizzo DMX
    (di solito una per tasto Scanner: 1, 17, 33…) e si spostano trascinandole sul palco.
-   Per i modelli reali: **Cerca modello nella libreria…** (1.781 modelli di QLC+, inclusi offline)
+   Per i modelli reali: **Cerca modello nella libreria…** (2.437 modelli di QLC+ e Open Fixture Library,
+   inclusi offline, con **Controlla aggiornamenti** / **Aggiorna** da internet)
    legge i canali esatti e i valori (es. dimmer 8–134, strobo 135–239). Vedi `fixtures/LEGGIMI.txt`.
 4. **Brano.** *File > Carica audio*: in un progetto nuovo BPM e battuta 1 si rilevano da soli
    (oppure tasto **Auto**). Se il valore è il doppio o la metà si usano **×2** / **÷2**; a mano: campo BPM o **Tap**.

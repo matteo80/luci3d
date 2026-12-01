@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/stairville/xbrick-quad-16x8w-rgbw</Name>
+  <Version>1.3.2</Version>
+  <Author>Maximilian B., Luke Nelson</Author>
+ </Creator>
+ <Manufacturer>Stairville</Manufacturer>
+ <Model>xBrick Quad 16x8W RGBW</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Intensity red" Preset="IntensityRed"/>
+ <Channel Name="Intensity green" Preset="IntensityGreen"/>
+ <Channel Name="Intensity blue" Preset="IntensityBlue"/>
+ <Channel Name="Intensity white" Preset="IntensityWhite"/>
+ <Channel Name="Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Strobe" Preset="ShutterStrobeSlowFast"/>
+ <Channel Name="Function select">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="4">No function</Capability>
+  <Capability Min="5" Max="9" Preset="Alias">
+   Cyan
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="10" Max="14" Preset="Alias">
+   Purple
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="15" Max="19" Preset="Alias">
+   Pink
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="20" Max="24" Preset="Alias">
+   Orange
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="25" Max="29" Preset="Alias">
+   Cold White
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="30" Max="34" Preset="Alias">
+   Bright Red
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="35" Max="39" Preset="Alias">
+   Bright Green
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="40" Max="44" Preset="Alias">
+   Bright Blue
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="45" Max="49" Preset="Alias">
+   Yellow
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="50" Max="54" Preset="Alias">
+   Warm White
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="55" Max="59" Preset="Alias">
+   Red
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="60" Max="64" Preset="Alias">
+   Green
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="65" Max="69" Preset="Alias">
+   Blue
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="70" Max="74" Preset="Alias">
+   Amber
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="75" Max="79" Preset="Alias">
+   All
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+  </Capability>
+  <Capability Min="80" Max="86" Preset="Alias">
+   Program 02
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="87" Max="93" Preset="Alias">
+   Program 03
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="94" Max="100" Preset="Alias">
+   Program 04
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="101" Max="107" Preset="Alias">
+   Program 05
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="108" Max="114" Preset="Alias">
+   Program 06
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="115" Max="121" Preset="Alias">
+   Program 07
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="122" Max="128" Preset="Alias">
+   Program 08
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="129" Max="135" Preset="Alias">
+   Program 09
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="136" Max="142" Preset="Alias">
+   Program 10
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="143" Max="149" Preset="Alias">
+   Program 11
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="150" Max="156" Preset="Alias">
+   Program 12
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="157" Max="163" Preset="Alias">
+   Program 13
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="164" Max="170" Preset="Alias">
+   Program 14
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="171" Max="177" Preset="Alias">
+   Program 15
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="178" Max="184" Preset="Alias">
+   Program 16
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="185" Max="191" Preset="Alias">
+   Program 17
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="192" Max="198" Preset="Alias">
+   Program 18
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="199" Max="205" Preset="Alias">
+   Program 19
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="206" Max="212" Preset="Alias">
+   Program 20
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="213" Max="219" Preset="Alias">
+   Program 21
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="220" Max="226" Preset="Alias">
+   Program 22
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="227" Max="233" Preset="Alias">
+   Program 23
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Program Speed"/>
+  </Capability>
+  <Capability Min="234" Max="240" Preset="Alias">
+   Sound controlled (slow) (Sound-controlled operation, slow transition Programs 02 to 23)
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Microphone Sensitivity"/>
+  </Capability>
+  <Capability Min="241" Max="255" Preset="Alias">
+   Sound controlled (fast) (Sound-controlled operation, fast transition Programs 02 to 23)
+   <Alias Mode="8-channel" Channel="Intensity red" With="No Function 4"/>
+   <Alias Mode="8-channel" Channel="Intensity green" With="No Function 5"/>
+   <Alias Mode="8-channel" Channel="Intensity blue" With="No Function 6"/>
+   <Alias Mode="8-channel" Channel="Intensity white" With="No Function 7"/>
+   <Alias Mode="8-channel" Channel="No Function" With="Dimmer"/>
+   <Alias Mode="8-channel" Channel="No Function 2" With="Strobe"/>
+   <Alias Mode="8-channel" Channel="No Function 3" With="Microphone Sensitivity"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Microphone Sensitivity">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Sound sensitivity low…high</Capability>
+ </Channel>
+ <Channel Name="No Function" Preset="NoFunction"/>
+ <Channel Name="No Function 2" Preset="NoFunction"/>
+ <Channel Name="No Function 3" Preset="NoFunction"/>
+ <Channel Name="No Function 4" Preset="NoFunction"/>
+ <Channel Name="No Function 5" Preset="NoFunction"/>
+ <Channel Name="No Function 6" Preset="NoFunction"/>
+ <Channel Name="No Function 7" Preset="NoFunction"/>
+ <Channel Name="Red 1" Preset="IntensityRed"/>
+ <Channel Name="Red 2" Preset="IntensityRed"/>
+ <Channel Name="Red 3" Preset="IntensityRed"/>
+ <Channel Name="Red 4" Preset="IntensityRed"/>
+ <Channel Name="Red All" Preset="IntensityRed"/>
+ <Channel Name="Green 1" Preset="IntensityGreen"/>
+ <Channel Name="Green 2" Preset="IntensityGreen"/>
+ <Channel Name="Green 3" Preset="IntensityGreen"/>
+ <Channel Name="Green 4" Preset="IntensityGreen"/>
+ <Channel Name="Green All" Preset="IntensityGreen"/>
+ <Channel Name="Blue 1" Preset="IntensityBlue"/>
+ <Channel Name="Blue 2" Preset="IntensityBlue"/>
+ <Channel Name="Blue 3" Preset="IntensityBlue"/>
+ <Channel Name="Blue 4" Preset="IntensityBlue"/>
+ <Channel Name="Blue All" Preset="IntensityBlue"/>
+ <Channel Name="White 1" Preset="IntensityWhite"/>
+ <Channel Name="White 2" Preset="IntensityWhite"/>
+ <Channel Name="White 3" Preset="IntensityWhite"/>
+ <Channel Name="White 4" Preset="IntensityWhite"/>
+ <Channel Name="White All" Preset="IntensityWhite"/>
+ <Mode Name="4-channel">
+  <Channel Number="0">Red All</Channel>
+  <Channel Number="1">Green All</Channel>
+  <Channel Number="2">Blue All</Channel>
+  <Channel Number="3">White All</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="6-channel">
+  <Channel Number="0">Red All</Channel>
+  <Channel Number="1">Green All</Channel>
+  <Channel Number="2">Blue All</Channel>
+  <Channel Number="3">White All</Channel>
+  <Channel Number="4">Dimmer</Channel>
+  <Channel Number="5">Strobe</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="8-channel">
+  <Channel Number="0">Intensity red</Channel>
+  <Channel Number="1">Intensity green</Channel>
+  <Channel Number="2">Intensity blue</Channel>
+  <Channel Number="3">Intensity white</Channel>
+  <Channel Number="4">No Function</Channel>
+  <Channel Number="5">No Function 2</Channel>
+  <Channel Number="6">Function select</Channel>
+  <Channel Number="7">No Function 3</Channel>
+ </Mode>
+ <Mode Name="16-channel">
+  <Channel Number="0">Red 1</Channel>
+  <Channel Number="1">Green 1</Channel>
+  <Channel Number="2">Blue 1</Channel>
+  <Channel Number="3">White 1</Channel>
+  <Channel Number="4">Red 2</Channel>
+  <Channel Number="5">Green 2</Channel>
+  <Channel Number="6">Blue 2</Channel>
+  <Channel Number="7">White 2</Channel>
+  <Channel Number="8">Red 3</Channel>
+  <Channel Number="9">Green 3</Channel>
+  <Channel Number="10">Blue 3</Channel>
+  <Channel Number="11">White 3</Channel>
+  <Channel Number="12">Red 4</Channel>
+  <Channel Number="13">Green 4</Channel>
+  <Channel Number="14">Blue 4</Channel>
+  <Channel Number="15">White 4</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="18-channel">
+  <Channel Number="0">Red 1</Channel>
+  <Channel Number="1">Green 1</Channel>
+  <Channel Number="2">Blue 1</Channel>
+  <Channel Number="3">White 1</Channel>
+  <Channel Number="4">Red 2</Channel>
+  <Channel Number="5">Green 2</Channel>
+  <Channel Number="6">Blue 2</Channel>
+  <Channel Number="7">White 2</Channel>
+  <Channel Number="8">Red 3</Channel>
+  <Channel Number="9">Green 3</Channel>
+  <Channel Number="10">Blue 3</Channel>
+  <Channel Number="11">White 3</Channel>
+  <Channel Number="12">Red 4</Channel>
+  <Channel Number="13">Green 4</Channel>
+  <Channel Number="14">Blue 4</Channel>
+  <Channel Number="15">White 4</Channel>
+  <Channel Number="16">Dimmer</Channel>
+  <Channel Number="17">Strobe</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="4.3" Width="315" Height="88" Depth="195"/>
+  <Lens Name="Other" DegreesMin="25" DegreesMax="25"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="11" Height="2"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="125"/>
+ </Physical>
+</FixtureDefinition>

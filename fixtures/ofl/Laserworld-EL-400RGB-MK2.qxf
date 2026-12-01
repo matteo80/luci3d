@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/laserworld/el-400rgb-mk2</Name>
+  <Version>1.3.2</Version>
+  <Author>Anon, wagskydive, Luke Nelson</Author>
+ </Creator>
+ <Manufacturer>Laserworld</Manufacturer>
+ <Model>EL-400RGB MK2</Model>
+ <Type>Laser</Type>
+ <Channel Name="Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="49">Laser off</Capability>
+  <Capability Min="50" Max="99">Sound mode</Capability>
+  <Capability Min="100" Max="149">Automatic mode</Capability>
+  <Capability Min="150" Max="199">Static pattern</Capability>
+  <Capability Min="200" Max="255">Dynamic pattern</Capability>
+ </Channel>
+ <Channel Name="Pattern Selection">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Pattern Selection</Capability>
+ </Channel>
+ <Channel Name="Horizontal Angle">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="10">Horizontal beam position center</Capability>
+  <Capability Min="11" Max="255">Beam position left…right</Capability>
+ </Channel>
+ <Channel Name="Vertical Angle">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="10">Vertical beam position center</Capability>
+  <Capability Min="11" Max="255">Beam position bottom…top</Capability>
+ </Channel>
+ <Channel Name="Scanning Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="FastToSlow">Speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="Dynamic Pattern Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="FastToSlow">Effect speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="Zoom" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Color">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="1">Color Macros (Multi Color)</Capability>
+  <Capability Min="2" Max="3" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="4" Max="5" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="6" Max="7" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="8" Max="9" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="10" Max="11" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="12" Max="13" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="14" Max="15" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="16" Max="21" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="22" Max="27" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="28" Max="33" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="34" Max="39" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="40" Max="45" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="46" Max="51" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="52" Max="57" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="58" Max="67" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="68" Max="77" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="78" Max="87" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="88" Max="97" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="98" Max="107" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="108" Max="117" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="118" Max="127" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="128" Max="137" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="138" Max="147" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="148" Max="157" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="158" Max="167" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="168" Max="177" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="178" Max="187" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="188" Max="197" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="198" Max="203" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="204" Max="209" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="210" Max="215" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="216" Max="221" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="222" Max="227" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="228" Max="233" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="234" Max="239" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="240" Max="241" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="242" Max="243" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="244" Max="245" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="246" Max="247" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="248" Max="249" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="250" Max="251" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="252" Max="253" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="254" Max="255" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+ </Channel>
+ <Channel Name="Color Segment">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Color Segment</Capability>
+ </Channel>
+ <Mode Name="9-channel">
+  <Channel Number="0">Mode</Channel>
+  <Channel Number="1">Pattern Selection</Channel>
+  <Channel Number="2">Horizontal Angle</Channel>
+  <Channel Number="3">Vertical Angle</Channel>
+  <Channel Number="4">Scanning Speed</Channel>
+  <Channel Number="5">Dynamic Pattern Speed</Channel>
+  <Channel Number="6">Zoom</Channel>
+  <Channel Number="7">Color</Channel>
+  <Channel Number="8">Color Segment</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3.1" Width="255" Height="245" Depth="100"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="30"/>
+ </Physical>
+</FixtureDefinition>

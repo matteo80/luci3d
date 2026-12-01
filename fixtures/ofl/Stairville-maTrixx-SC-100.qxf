@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/stairville/matrixx-sc-100</Name>
+  <Version>1.3.2</Version>
+  <Author>PLANET_XYZ, JonahKr</Author>
+ </Creator>
+ <Manufacturer>Stairville</Manufacturer>
+ <Model>maTrixx SC-100</Model>
+ <Type>Scanner</Type>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Patterns / Shows">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">Intensity off (Blackout)</Capability>
+  <Capability Min="10" Max="19">Pattern 1</Capability>
+  <Capability Min="20" Max="29">Pattern 2</Capability>
+  <Capability Min="30" Max="39">Pattern 3</Capability>
+  <Capability Min="40" Max="49">Pattern 4</Capability>
+  <Capability Min="50" Max="59">Pattern 5</Capability>
+  <Capability Min="60" Max="69">Pattern 6</Capability>
+  <Capability Min="70" Max="79">Pattern 7</Capability>
+  <Capability Min="80" Max="89">Pattern 8</Capability>
+  <Capability Min="90" Max="99">Pattern 9</Capability>
+  <Capability Min="100" Max="109">Pattern 10</Capability>
+  <Capability Min="110" Max="119">Pattern 11</Capability>
+  <Capability Min="120" Max="129">Pattern 12</Capability>
+  <Capability Min="130" Max="139">Pattern 13</Capability>
+  <Capability Min="140" Max="149">Pattern 14</Capability>
+  <Capability Min="150" Max="159">Pattern 15</Capability>
+  <Capability Min="160" Max="169">Automatic Show 1</Capability>
+  <Capability Min="170" Max="179">Automatic Show 2</Capability>
+  <Capability Min="180" Max="189">Automatic Show 3</Capability>
+  <Capability Min="190" Max="199">Automatic Show 4</Capability>
+  <Capability Min="200" Max="209">Automatic Show 5</Capability>
+  <Capability Min="210" Max="219">Automatic Show 6</Capability>
+  <Capability Min="220" Max="229">Automatic Show 7</Capability>
+  <Capability Min="230" Max="239">Automatic Show 8</Capability>
+  <Capability Min="240" Max="249">Automatic Show 9</Capability>
+  <Capability Min="250" Max="255">Automatic Show 10</Capability>
+ </Channel>
+ <Channel Name="Strobe">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="10" Max="249" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="250" Max="255">Sound control</Capability>
+ </Channel>
+ <Mode Name="DMX">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Patterns / Shows</Channel>
+  <Channel Number="3">Strobe</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED matrix (16× red, 12× green, 12× blue, 12× white)" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3.1" Width="145" Height="165" Depth="425"/>
+  <Lens Name="Other" DegreesMin="21" DegreesMax="21"/>
+  <Focus Type="Mirror" PanMax="180" TiltMax="90"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="40"/>
+ </Physical>
+</FixtureDefinition>

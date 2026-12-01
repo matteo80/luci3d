@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/eurolite/led-tmh-14</Name>
+  <Version>1.3.2</Version>
+  <Author>Victor Hampel</Author>
+ </Creator>
+ <Manufacturer>Eurolite</Manufacturer>
+ <Model>LED TMH-14</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Default="128" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="128" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Pan/Tilt Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="0" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="1" Max="255" Preset="StrobeFreqRange" Res1="1" Res2="18">Strobe 1…18Hz</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Zoom" Preset="BeamZoomBigSmall"/>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="Colors, color change">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="15" Preset="ColorMacro" Res1="#61b8ff">light blue</Capability>
+  <Capability Min="16" Max="23" Preset="ColorMacro" Res1="#0000ff">blue</Capability>
+  <Capability Min="24" Max="31" Preset="ColorMacro" Res1="#ac00ac">purple</Capability>
+  <Capability Min="32" Max="39" Preset="ColorMacro" Res1="#ff00ff">pink</Capability>
+  <Capability Min="40" Max="47" Preset="ColorMacro" Res1="#ff0080">rose</Capability>
+  <Capability Min="48" Max="71" Preset="ColorMacro" Res1="#ff0000">red</Capability>
+  <Capability Min="72" Max="79" Preset="ColorMacro" Res1="#ff8000">orange</Capability>
+  <Capability Min="80" Max="87" Preset="ColorMacro" Res1="#ffda95">warm white (mixed from rgbw)</Capability>
+  <Capability Min="88" Max="95" Preset="ColorMacro" Res1="#ffff00">yellow</Capability>
+  <Capability Min="96" Max="103" Preset="ColorMacro" Res1="#a6ff00">lime</Capability>
+  <Capability Min="104" Max="119" Preset="ColorMacro" Res1="#00ec27">green</Capability>
+  <Capability Min="120" Max="127" Preset="ColorMacro" Res1="#ffffff">white (mixed rgbw)</Capability>
+  <Capability Min="128" Max="160">Color jump</Capability>
+  <Capability Min="161" Max="200" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (fade in and fade out)</Capability>
+  <Capability Min="201" Max="255" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade (crossfade)</Capability>
+ </Channel>
+ <Channel Name="Color change speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Internal programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="120">Internal program 1</Capability>
+  <Capability Min="121" Max="244">Internal program 2</Capability>
+  <Capability Min="245" Max="255">Music control</Capability>
+ </Channel>
+ <Channel Name="Internal programs speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Reset">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="149">No function</Capability>
+  <Capability Min="150" Max="200" Preset="ResetAll">Reset all motors</Capability>
+  <Capability Min="201" Max="255">No function</Capability>
+ </Channel>
+ <Mode Name="11-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Pan/Tilt Speed</Channel>
+  <Channel Number="3">Strobe</Channel>
+  <Channel Number="4">Dimmer</Channel>
+  <Channel Number="5">Zoom</Channel>
+  <Channel Number="6">Red</Channel>
+  <Channel Number="7">Green</Channel>
+  <Channel Number="8">Blue</Channel>
+  <Channel Number="9">White</Channel>
+  <Channel Number="10">Reset</Channel>
+ </Mode>
+ <Mode Name="17-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Strobe</Channel>
+  <Channel Number="6">Dimmer</Channel>
+  <Channel Number="7">Zoom</Channel>
+  <Channel Number="8">Red</Channel>
+  <Channel Number="9">Green</Channel>
+  <Channel Number="10">Blue</Channel>
+  <Channel Number="11">White</Channel>
+  <Channel Number="12">Colors, color change</Channel>
+  <Channel Number="13">Color change speed</Channel>
+  <Channel Number="14">Internal programs</Channel>
+  <Channel Number="15">Internal programs speed</Channel>
+  <Channel Number="16">Reset</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="3× 12W COB RGBW LEDs" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3.25" Width="145" Height="200" Depth="280"/>
+  <Lens Name="Other" DegreesMin="4" DegreesMax="32"/>
+  <Focus Type="Head" PanMax="540" TiltMax="190"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="65"/>
+ </Physical>
+</FixtureDefinition>

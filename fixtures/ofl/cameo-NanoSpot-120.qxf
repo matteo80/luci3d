@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/cameo/nanospot-120</Name>
+  <Version>1.3.2</Version>
+  <Author>Felix Edelmann</Author>
+ </Creator>
+ <Manufacturer>cameo</Manufacturer>
+ <Model>NanoSpot 120</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="255" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="255" Preset="PositionTiltFine"/>
+ <Channel Name="Motor Running Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="10" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="11" Max="21" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="22" Max="32" Preset="ColorMacro" Res1="#ffaa00">Orange</Capability>
+  <Capability Min="33" Max="43" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="44" Max="54" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="55" Max="65" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="66" Max="76" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="77" Max="87" Preset="ColorMacro" Res1="#ff00ff">Purple</Capability>
+  <Capability Min="88" Max="175" Preset="ColorWheelIndex">Color Wheel rotation 0…360°</Capability>
+  <Capability Min="176" Max="255" Preset="RotationClockwiseSlowToFast">Color Wheel rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="15" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="16" Max="124" Preset="GoboMacro">Gobo 1 … Gobo 6</Capability>
+  <Capability Min="125" Max="234" Preset="GoboShakeMacro">Gobo 1 … Gobo 6 shake</Capability>
+  <Capability Min="235" Max="249" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="250" Max="255" Preset="RotationClockwise">Gobo Wheel rotation fast CW</Capability>
+ </Channel>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Program">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="29">No function</Capability>
+  <Capability Min="30" Max="55">Auto Mode show 1</Capability>
+  <Capability Min="56" Max="81">Auto Mode show 2</Capability>
+  <Capability Min="82" Max="107">Auto Mode show 3</Capability>
+  <Capability Min="108" Max="133">Auto Mode show 4</Capability>
+  <Capability Min="134" Max="159">Auto Mode show 5</Capability>
+  <Capability Min="160" Max="185">Auto Mode show 6</Capability>
+  <Capability Min="186" Max="211">Auto Mode show 7</Capability>
+  <Capability Min="212" Max="237" Preset="Alias">
+   Sound Control
+   <Alias Mode="11-channel" Channel="Program Speed" With="Mic Sensitivity"/>
+  </Capability>
+  <Capability Min="238" Max="250" Preset="ResetAll">Reset</Capability>
+  <Capability Min="251" Max="255">Sync (Head goes to mid position and blackout)</Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Mic Sensitivity">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Sound sensitivity low…high</Capability>
+ </Channel>
+ <Mode Name="5-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Motor Running Speed</Channel>
+  <Channel Number="3">Color Wheel</Channel>
+  <Channel Number="4">Dimmer</Channel>
+ </Mode>
+ <Mode Name="9-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Pan fine</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Motor Running Speed</Channel>
+  <Channel Number="5">Color Wheel</Channel>
+  <Channel Number="6">Gobo Wheel</Channel>
+  <Channel Number="7">Dimmer</Channel>
+  <Channel Number="8">Strobe</Channel>
+ </Mode>
+ <Mode Name="11-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Pan fine</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Motor Running Speed</Channel>
+  <Channel Number="5">Color Wheel</Channel>
+  <Channel Number="6">Gobo Wheel</Channel>
+  <Channel Number="7">Dimmer</Channel>
+  <Channel Number="8">Strobe</Channel>
+  <Channel Number="9">Program</Channel>
+  <Channel Number="10">Program Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="12 W CREE LED" Lumens="428" ColourTemperature="0"/>
+  <Dimensions Weight="2.6" Width="159" Height="265" Depth="147"/>
+  <Lens Name="Other" DegreesMin="13" DegreesMax="13"/>
+  <Focus Type="Head" PanMax="540" TiltMax="230"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="40"/>
+ </Physical>
+</FixtureDefinition>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/fun-generation/picoblade-fx-4x10w-rgbw</Name>
+  <Version>1.3.2</Version>
+  <Author>Raimund</Author>
+ </Creator>
+ <Manufacturer>Fun Generation</Manufacturer>
+ <Model>PicoBlade FX 4x10W RGBW</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Lenses Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="191" Preset="RotationIndexed">Rotation 0…360°</Capability>
+  <Capability Min="192" Max="222" Preset="RotationCounterClockwiseFastToSlow">Rotation CCW fast…slow</Capability>
+  <Capability Min="223" Max="224" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="225" Max="255" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Master" Preset="IntensityDimmer"/>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="255" Preset="StrobeFreqRange" Res1="1" Res2="25">Strobe 1…25Hz</Capability>
+ </Channel>
+ <Channel Name="Programs">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="49">No function</Capability>
+  <Capability Min="50" Max="59" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="60" Max="69" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="70" Max="79" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="80" Max="89" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="90" Max="99" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="100" Max="109" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="110" Max="119" Preset="ColorMacro" Res1="#ff00ff">Purple</Capability>
+  <Capability Min="120" Max="129" Preset="ColorMacro" Res1="#ffffff">All white</Capability>
+  <Capability Min="130" Max="139">No function</Capability>
+  <Capability Min="140" Max="149">Program 1</Capability>
+  <Capability Min="150" Max="159">Program 2</Capability>
+  <Capability Min="160" Max="169">Program 3</Capability>
+  <Capability Min="170" Max="179">Program 4</Capability>
+  <Capability Min="180" Max="233">No function</Capability>
+  <Capability Min="234" Max="236" Preset="ResetAll">Reset</Capability>
+  <Capability Min="237" Max="249">No function</Capability>
+  <Capability Min="250" Max="255" Preset="Alias">
+   Sound control
+   <Alias Mode="7-channel" Channel="Program Speed" With="Sound Sensitivity"/>
+   <Alias Mode="11-channel" Channel="Program Speed" With="Sound Sensitivity"/>
+   <Alias Mode="14-channel" Channel="Program Speed" With="Sound Sensitivity"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Sound Sensitivity">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Sound sensitivity low…high</Capability>
+ </Channel>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="Motor Speed" Preset="SpeedPanTiltSlowFast"/>
+ <Mode Name="7-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Lenses Rotation</Channel>
+  <Channel Number="3">Master</Channel>
+  <Channel Number="4">Strobe</Channel>
+  <Channel Number="5">Programs</Channel>
+  <Channel Number="6">Program Speed</Channel>
+ </Mode>
+ <Mode Name="11-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Lenses Rotation</Channel>
+  <Channel Number="3">Master</Channel>
+  <Channel Number="4">Strobe</Channel>
+  <Channel Number="5">Red</Channel>
+  <Channel Number="6">Green</Channel>
+  <Channel Number="7">Blue</Channel>
+  <Channel Number="8">White</Channel>
+  <Channel Number="9">Programs</Channel>
+  <Channel Number="10">Program Speed</Channel>
+ </Mode>
+ <Mode Name="14-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Motor Speed</Channel>
+  <Channel Number="5">Lenses Rotation</Channel>
+  <Channel Number="6">Master</Channel>
+  <Channel Number="7">Strobe</Channel>
+  <Channel Number="8">Red</Channel>
+  <Channel Number="9">Green</Channel>
+  <Channel Number="10">Blue</Channel>
+  <Channel Number="11">White</Channel>
+  <Channel Number="12">Programs</Channel>
+  <Channel Number="13">Program Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="4× 10W RGBW LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3" Width="160" Height="250" Depth="150"/>
+  <Lens Name="Other" DegreesMin="4" DegreesMax="4"/>
+  <Focus Type="Head" PanMax="540" TiltMax="230"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="60"/>
+ </Physical>
+</FixtureDefinition>

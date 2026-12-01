@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/generic/rgbww-fader</Name>
+  <Version>1.3.2</Version>
+  <Author>ameisso</Author>
+ </Creator>
+ <Manufacturer>Generic</Manufacturer>
+ <Model>RGBWW Fader</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Red fine" Preset="IntensityRedFine"/>
+ <Channel Name="Red fine^2">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Fine^2 adjustment for Red</Capability>
+ </Channel>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Green fine" Preset="IntensityGreenFine"/>
+ <Channel Name="Green fine^2">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Fine^2 adjustment for Green</Capability>
+ </Channel>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Blue fine" Preset="IntensityBlueFine"/>
+ <Channel Name="Blue fine^2">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Fine^2 adjustment for Blue</Capability>
+ </Channel>
+ <Channel Name="Warm White" Preset="IntensityWhite"/>
+ <Channel Name="Warm White fine" Preset="IntensityWhiteFine"/>
+ <Channel Name="Warm White fine^2">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Fine^2 adjustment for Warm White</Capability>
+ </Channel>
+ <Channel Name="Cold White" Preset="IntensityWhite"/>
+ <Channel Name="Cold White fine" Preset="IntensityWhiteFine"/>
+ <Channel Name="Cold White fine^2">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Fine^2 adjustment for Cold White</Capability>
+ </Channel>
+ <Mode Name="8 bit">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">Warm White</Channel>
+  <Channel Number="4">Cold White</Channel>
+ </Mode>
+ <Mode Name="16 Bit">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Red fine</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Green fine</Channel>
+  <Channel Number="4">Blue</Channel>
+  <Channel Number="5">Blue fine</Channel>
+  <Channel Number="6">Warm White</Channel>
+  <Channel Number="7">Warm White fine</Channel>
+  <Channel Number="8">Cold White</Channel>
+  <Channel Number="9">Cold White fine</Channel>
+ </Mode>
+ <Mode Name="24 Bit">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Red fine</Channel>
+  <Channel Number="2">Red fine^2</Channel>
+  <Channel Number="3">Green</Channel>
+  <Channel Number="4">Green fine</Channel>
+  <Channel Number="5">Green fine^2</Channel>
+  <Channel Number="6">Blue</Channel>
+  <Channel Number="7">Blue fine</Channel>
+  <Channel Number="8">Blue fine^2</Channel>
+  <Channel Number="9">Warm White</Channel>
+  <Channel Number="10">Warm White fine</Channel>
+  <Channel Number="11">Warm White fine^2</Channel>
+  <Channel Number="12">Cold White</Channel>
+  <Channel Number="13">Cold White fine</Channel>
+  <Channel Number="14">Cold White fine^2</Channel>
+ </Mode>
+</FixtureDefinition>

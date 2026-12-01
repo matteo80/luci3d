@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/gantom/precision-dmx</Name>
+  <Version>1.3.2</Version>
+  <Author>Brian McDade</Author>
+ </Creator>
+ <Manufacturer>Gantom</Manufacturer>
+ <Model>Precision DMX</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Color Macros">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="31">No function</Capability>
+  <Capability Min="32" Max="255">Color preset</Capability>
+ </Channel>
+ <Channel Name="Strobe" Preset="ShutterStrobeSlowFast"/>
+ <Channel Name="Effect Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Built-in Functions">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="31" Preset="Alias">
+   No function
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="32" Max="71" Preset="Alias">
+   Ramp up strobe
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="72" Max="111" Preset="Alias">
+   Ramp down strobe
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="112" Max="151" Preset="Alias">
+   Pulse strobe
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="152" Max="191" Preset="Alias">
+   Color fade
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="192" Max="231" Preset="Alias">
+   Color jump (red, green, blue)
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="232" Max="250" Preset="Alias">
+   Color jump (6-color)
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+  <Capability Min="251" Max="255" Preset="Alias">
+   Candle Flicker
+   <Alias Mode="7-channel" Channel="Strobe" With="Effect Speed"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Master Dimmer" Preset="IntensityDimmer"/>
+ <Mode Name="3-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+ </Mode>
+ <Mode Name="7-channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">Color Macros</Channel>
+  <Channel Number="4">Strobe</Channel>
+  <Channel Number="5">Built-in Functions</Channel>
+  <Channel Number="6">Master Dimmer</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="RGB LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0" Width="45" Height="53" Depth="52"/>
+  <Lens Name="Other" DegreesMin="21" DegreesMax="21"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3.5 mm stereo jack" PowerConsumption="4"/>
+ </Physical>
+</FixtureDefinition>

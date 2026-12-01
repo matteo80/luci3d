@@ -5,6 +5,7 @@ mod audio;
 mod beat;
 mod capture;
 mod export;
+mod library;
 mod model;
 mod ui;
 mod view3d;

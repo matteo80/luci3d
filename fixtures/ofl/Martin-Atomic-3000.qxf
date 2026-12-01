@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/martin/atomic-3000</Name>
+  <Version>1.3.2</Version>
+  <Author>Flo Edelmann, Felix Edelmann</Author>
+ </Creator>
+ <Manufacturer>Martin</Manufacturer>
+ <Model>Atomic 3000</Model>
+ <Type>Strobe</Type>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="5" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="6" Max="249" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="250" Max="255" Preset="ShutterOpen">Shutter open (Blind)</Capability>
+ </Channel>
+ <Channel Name="Intensity">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="5">Intensity off</Capability>
+  <Capability Min="6" Max="255">Intensity dark…bright</Capability>
+ </Channel>
+ <Channel Name="Flash Duration">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Strobe duration 0…650ms</Capability>
+ </Channel>
+ <Channel Name="Flash Rate">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="5">Single Flash</Capability>
+  <Capability Min="6" Max="255" Preset="SlowToFast">Strobe speed 0.5…25Hz</Capability>
+ </Channel>
+ <Channel Name="Effects">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="5">Strobe</Capability>
+  <Capability Min="6" Max="42">Ramp up strobe</Capability>
+  <Capability Min="43" Max="85">Ramp down strobe</Capability>
+  <Capability Min="86" Max="128">Ramp up and down strobe</Capability>
+  <Capability Min="129" Max="171" Preset="StrobeRandom">Random strobe</Capability>
+  <Capability Min="172" Max="214">Lightning strobe effect</Capability>
+  <Capability Min="215" Max="255">Spikes strobe effect</Capability>
+ </Channel>
+ <Mode Name="1-channel">
+  <Channel Number="0">Strobe</Channel>
+ </Mode>
+ <Mode Name="3-channel">
+  <Channel Number="0">Intensity</Channel>
+  <Channel Number="1">Flash Duration</Channel>
+  <Channel Number="2">Flash Rate</Channel>
+ </Mode>
+ <Mode Name="4-channel">
+  <Channel Number="0">Intensity</Channel>
+  <Channel Number="1">Flash Duration</Channel>
+  <Channel Number="2">Flash Rate</Channel>
+  <Channel Number="3">Effects</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Xenon 3000W" Lumens="0" ColourTemperature="5600"/>
+  <Dimensions Weight="7.5" Width="450" Height="239" Depth="234"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin and 5-pin" PowerConsumption="3000"/>
+ </Physical>
+</FixtureDefinition>

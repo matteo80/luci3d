@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/martin/mac-250-krypton</Name>
+  <Version>1.3.2</Version>
+  <Author>Teichi</Author>
+ </Creator>
+ <Manufacturer>Martin</Manufacturer>
+ <Model>Mac 250 Krypton</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Shutter / Maintenance">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="19" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="20" Max="49" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="50" Max="72" Preset="StrobeFreqRange" Res1="0.1" Res2="20">Strobe 0.1…20Hz</Capability>
+  <Capability Min="73" Max="79" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="80" Max="99" Preset="RampUpFastToSlow">Ramp up strobe fast…slow</Capability>
+  <Capability Min="100" Max="119" Preset="RampDownSlowToFast">Ramp down strobe slow…fast</Capability>
+  <Capability Min="120" Max="127" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="128" Max="187" Preset="StrobeRandomFastToSlow">Random strobe fast…slow</Capability>
+  <Capability Min="188" Max="190" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="191" Max="196" Preset="RampUpFastToSlow">Random ramp up strobe fast…slow</Capability>
+  <Capability Min="197" Max="202" Preset="RampDownFastToSlow">Random ramp down strobe fast…slow</Capability>
+  <Capability Min="203" Max="207" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="208" Max="217" Preset="ResetAll">Reset (hold 5s)</Capability>
+  <Capability Min="218" Max="227" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="228" Max="237" Preset="LampOn">Lamp on (hold 2s)</Capability>
+  <Capability Min="238" Max="247" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="248" Max="255" Preset="LampOff">Lamp off (hold 2s)</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer fine" Preset="IntensityDimmerFine"/>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="10">Open … CTB</Capability>
+  <Capability Min="11" Max="21">CTB … Yellow 603</Capability>
+  <Capability Min="22" Max="32" Preset="ColorDoubleMacro" Res1="#ede04b" Res2="#1e4f6f">Yellow 603 … Blue 104</Capability>
+  <Capability Min="33" Max="43" Preset="ColorDoubleMacro" Res1="#1e4f6f" Res2="#ffc0cb">Blue 104 … Pink 312</Capability>
+  <Capability Min="44" Max="54" Preset="ColorDoubleMacro" Res1="#ffc0cb" Res2="#97cda9">Pink 312 … Green 206</Capability>
+  <Capability Min="55" Max="65" Preset="ColorDoubleMacro" Res1="#97cda9" Res2="#3b4875">Green 206 … Blue 108</Capability>
+  <Capability Min="66" Max="76" Preset="ColorDoubleMacro" Res1="#3b4875" Res2="#cb301e">Blue 108 … Red 301</Capability>
+  <Capability Min="77" Max="87" Preset="ColorDoubleMacro" Res1="#cb301e" Res2="#8e507e">Red 301 … Magenta 507</Capability>
+  <Capability Min="88" Max="98" Preset="ColorDoubleMacro" Res1="#8e507e" Res2="#385287">Magenta 507 … Blue 101</Capability>
+  <Capability Min="99" Max="109" Preset="ColorDoubleMacro" Res1="#385287" Res2="#ffa500">Blue 101 … Orange 306</Capability>
+  <Capability Min="110" Max="120" Preset="ColorDoubleMacro" Res1="#ffa500" Res2="#006400">Orange 306 … Darkgreen</Capability>
+  <Capability Min="121" Max="131" Preset="ColorDoubleMacro" Res1="#006400" Res2="#a666ea">Darkgreen … Purple 502</Capability>
+  <Capability Min="132" Max="142" Preset="ColorDoubleMacro" Res1="#a666ea" Res2="#ffffff">Purple 502 … Open</Capability>
+  <Capability Min="143" Max="159" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="160" Max="163">CTB</Capability>
+  <Capability Min="164" Max="167" Preset="ColorMacro" Res1="#ede04b">Yellow 603</Capability>
+  <Capability Min="168" Max="171" Preset="ColorMacro" Res1="#1e4f6f">Blue 104</Capability>
+  <Capability Min="172" Max="175" Preset="ColorMacro" Res1="#ffc0cb">Pink 312</Capability>
+  <Capability Min="176" Max="179" Preset="ColorMacro" Res1="#97cda9">Green 206</Capability>
+  <Capability Min="180" Max="183" Preset="ColorMacro" Res1="#3b4875">Blue 108</Capability>
+  <Capability Min="184" Max="187" Preset="ColorMacro" Res1="#cb301e">Red 301</Capability>
+  <Capability Min="188" Max="191" Preset="ColorMacro" Res1="#8e507e">Magenta 507</Capability>
+  <Capability Min="192" Max="195" Preset="ColorMacro" Res1="#385287">Blue 101</Capability>
+  <Capability Min="196" Max="199" Preset="ColorMacro" Res1="#ffa500">Orange 306</Capability>
+  <Capability Min="200" Max="203" Preset="ColorMacro" Res1="#006400">Darkgreen</Capability>
+  <Capability Min="204" Max="207" Preset="ColorMacro" Res1="#a666ea">Purple 502</Capability>
+  <Capability Min="208" Max="226" Preset="RotationClockwiseSlowToFast">Color Wheel rotation CW slow…fast</Capability>
+  <Capability Min="227" Max="245" Preset="RotationCounterClockwiseSlowToFast">Color Wheel rotation CCW slow…fast</Capability>
+  <Capability Min="246" Max="255" Preset="FastToSlow">Random color fast…slow</Capability>
+ </Channel>
+ <Channel Name="Color Wheel fine" Preset="ColorWheelFine"/>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="4" Preset="GoboMacro" Res1="Others/open.svg">Open (indexing)</Capability>
+  <Capability Min="5" Max="10" Preset="GoboMacro">Gobo Eclipse (indexing)</Capability>
+  <Capability Min="11" Max="15" Preset="GoboMacro">Gobo Fat bar (indexing)</Capability>
+  <Capability Min="16" Max="20" Preset="GoboMacro">Gobo Fan (indexing)</Capability>
+  <Capability Min="21" Max="25" Preset="GoboMacro">Gobo Happy Yins (indexing)</Capability>
+  <Capability Min="26" Max="30" Preset="GoboMacro">Gobo Twisted triangle (indexing)</Capability>
+  <Capability Min="31" Max="35" Preset="GoboMacro">Gobo Splash (indexing)</Capability>
+  <Capability Min="36" Max="42" Preset="GoboMacro">Gobo Affobet (indexing)</Capability>
+  <Capability Min="43" Max="50" Preset="Alias">
+   Open (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="51" Max="58" Preset="Alias">
+   Gobo Eclipse (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="59" Max="65" Preset="Alias">
+   Gobo Fat bar (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="66" Max="73" Preset="Alias">
+   Gobo Fan (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="74" Max="81" Preset="Alias">
+   Gobo Happy Yins (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="82" Max="89" Preset="Alias">
+   Gobo Twisted triangle (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="90" Max="96" Preset="Alias">
+   Gobo Splash (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="97" Max="104" Preset="Alias">
+   Gobo Affobet (rotating)
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="105" Max="119" Preset="Alias">
+   Gobo Affobet shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="120" Max="134" Preset="Alias">
+   Gobo Splash shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="135" Max="149" Preset="Alias">
+   Gobo Twisted triangle shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="150" Max="164" Preset="Alias">
+   Gobo Happy Yins shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="165" Max="179" Preset="Alias">
+   Gobo Fan shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="180" Max="194" Preset="Alias">
+   Gobo Fat bar shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="195" Max="209" Preset="Alias">
+   Gobo Eclipse shake slow…fast
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle" With="Gobo Rotation Speed"/>
+   <Alias Mode="16-Bit" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+   <Alias Mode="16-Bit Extended" Channel="Gobo Rotation Angle fine" With="Gobo Rotation Speed fine"/>
+  </Capability>
+  <Capability Min="210" Max="232" Preset="RotationClockwiseSlowToFast">Gobo Wheel rotation CW slow…fast</Capability>
+  <Capability Min="233" Max="255" Preset="RotationCounterClockwiseFastToSlow">Gobo Wheel rotation CCW fast…slow</Capability>
+ </Channel>
+ <Channel Name="Gobo Rotation Angle" Preset="GoboIndex"/>
+ <Channel Name="Gobo Rotation Angle fine" Preset="GoboIndexFine"/>
+ <Channel Name="Gobo Rotation Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="2" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="3" Max="127" Preset="RotationClockwiseSlowToFast">Gobo stencil rotation CW slow…fast</Capability>
+  <Capability Min="128" Max="252" Preset="RotationCounterClockwiseSlowToFast">Gobo stencil rotation CCW slow…fast</Capability>
+  <Capability Min="253" Max="255" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+ </Channel>
+ <Channel Name="Gobo Rotation Speed fine" Preset="GoboIndexFine"/>
+ <Channel Name="Focus" Preset="BeamFocusFarNear"/>
+ <Channel Name="Focus fine" Preset="BeamFocusFine"/>
+ <Channel Name="Prism / Macros">
+  <Group Byte="0">Prism</Group>
+  <Capability Min="0" Max="19" Preset="PrismEffectOff">No prism</Capability>
+  <Capability Min="20" Max="79" Preset="PrismEffectOn">Prism CCW fast…slow</Capability>
+  <Capability Min="80" Max="89" Preset="PrismEffectOn">Prism stop</Capability>
+  <Capability Min="90" Max="149" Preset="PrismEffectOn">Prism CW slow…fast</Capability>
+  <Capability Min="150" Max="215" Preset="PrismEffectOff">No prism</Capability>
+  <Capability Min="216" Max="220">Prism/Gobo macro 1</Capability>
+  <Capability Min="221" Max="225">Prism/Gobo macro 2</Capability>
+  <Capability Min="226" Max="230">Prism/Gobo macro 3</Capability>
+  <Capability Min="231" Max="235">Prism/Gobo macro 4</Capability>
+  <Capability Min="236" Max="240">Prism/Gobo macro 5</Capability>
+  <Capability Min="241" Max="245">Prism/Gobo macro 6</Capability>
+  <Capability Min="246" Max="250">Prism/Gobo macro 7</Capability>
+  <Capability Min="251" Max="255">Prism/Gobo macro 8</Capability>
+ </Channel>
+ <Channel Name="Pan" Default="128" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="128" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="128" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="128" Preset="PositionTiltFine"/>
+ <Channel Name="Pan/Tilt Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="2">Pan/tilt movement fast</Capability>
+  <Capability Min="3" Max="242" Preset="FastToSlow">Pan/tilt movement fast…slow</Capability>
+  <Capability Min="243" Max="245">Pan/tilt movement fast (Override menu setting PTSP=SLOW)</Capability>
+  <Capability Min="246" Max="248">Pan/tilt movement fast (Override menu setting PTSP=NORM)</Capability>
+  <Capability Min="249" Max="251">Pan/tilt movement fast (Override menu setting PTSP=FAST)</Capability>
+  <Capability Min="252" Max="255">Blackout while moving</Capability>
+ </Channel>
+ <Channel Name="Dimmer/Focus/Color/Gobo/Prism Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="2">Speed fast</Capability>
+  <Capability Min="3" Max="245" Preset="FastToSlow">Speed fast…slow</Capability>
+  <Capability Min="246" Max="248">Speed fast (Override menu setting SCUT=OFF)</Capability>
+  <Capability Min="249" Max="251">Speed fast (Override menu setting SCUT=ON)</Capability>
+  <Capability Min="252" Max="255">Speed fast (Blackout while moving)</Capability>
+ </Channel>
+ <Mode Name="16-Bit">
+  <Channel Number="0">Shutter / Maintenance</Channel>
+  <Channel Number="1">Dimmer</Channel>
+  <Channel Number="2">Color Wheel</Channel>
+  <Channel Number="3">Gobo Wheel</Channel>
+  <Channel Number="4">Gobo Rotation Angle</Channel>
+  <Channel Number="5">Gobo Rotation Angle fine</Channel>
+  <Channel Number="6">Focus</Channel>
+  <Channel Number="7">Prism / Macros</Channel>
+  <Channel Number="8">Pan</Channel>
+  <Channel Number="9">Pan fine</Channel>
+  <Channel Number="10">Tilt</Channel>
+  <Channel Number="11">Tilt fine</Channel>
+  <Channel Number="12">Pan/Tilt Speed</Channel>
+  <Channel Number="13">Dimmer/Focus/Color/Gobo/Prism Speed</Channel>
+ </Mode>
+ <Mode Name="16-Bit Extended">
+  <Channel Number="0">Shutter / Maintenance</Channel>
+  <Channel Number="1">Dimmer</Channel>
+  <Channel Number="2">Dimmer fine</Channel>
+  <Channel Number="3">Color Wheel</Channel>
+  <Channel Number="4">Color Wheel fine</Channel>
+  <Channel Number="5">Gobo Wheel</Channel>
+  <Channel Number="6">Gobo Rotation Angle</Channel>
+  <Channel Number="7">Gobo Rotation Angle fine</Channel>
+  <Channel Number="8">Focus</Channel>
+  <Channel Number="9">Focus fine</Channel>
+  <Channel Number="10">Prism / Macros</Channel>
+  <Channel Number="11">Pan</Channel>
+  <Channel Number="12">Pan fine</Channel>
+  <Channel Number="13">Tilt</Channel>
+  <Channel Number="14">Tilt fine</Channel>
+  <Channel Number="15">Pan/Tilt Speed</Channel>
+  <Channel Number="16">Dimmer/Focus/Color/Gobo/Prism Speed</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Halogen" Lumens="5000" ColourTemperature="8500"/>
+  <Dimensions Weight="22.4" Width="393" Height="538" Depth="315"/>
+  <Lens Name="Other" DegreesMin="20.1" DegreesMax="20.1"/>
+  <Focus Type="Head" PanMax="540" TiltMax="257"/>
+  <Technical DmxConnector="3-pin and 5-pin" PowerConsumption="326"/>
+ </Physical>
+</FixtureDefinition>

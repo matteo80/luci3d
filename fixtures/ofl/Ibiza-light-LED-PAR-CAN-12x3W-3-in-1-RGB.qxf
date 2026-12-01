@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/ibiza-light/par-mini-rgb3</Name>
+  <Version>1.3.2</Version>
+  <Author>RAZAKANIRINA, Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Ibiza light</Manufacturer>
+ <Model>LED PAR CAN 12x3W 3-in-1 RGB</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="10">Manual control</Capability>
+  <Capability Min="11" Max="50">Color Macro</Capability>
+  <Capability Min="51" Max="100">Color jump</Capability>
+  <Capability Min="101" Max="150" Preset="GenericPicture" Res1="Others/rainbow.png">Color fade</Capability>
+  <Capability Min="151" Max="200">Sound control</Capability>
+  <Capability Min="201" Max="255">Strobe</Capability>
+ </Channel>
+ <Channel Name="Color Macro">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="39">7 Color Recycle</Capability>
+  <Capability Min="40" Max="59" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="60" Max="79" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="80" Max="99" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="100" Max="119" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="120" Max="139" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="140" Max="159" Preset="ColorMacro" Res1="#ff00ff">Purple</Capability>
+  <Capability Min="160" Max="179" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#00ff00">RG</Capability>
+  <Capability Min="180" Max="199" Preset="ColorDoubleMacro" Res1="#ff0000" Res2="#0000ff">RB</Capability>
+  <Capability Min="200" Max="219" Preset="ColorDoubleMacro" Res1="#00ff00" Res2="#0000ff">GB</Capability>
+  <Capability Min="220" Max="255">RGB</Capability>
+ </Channel>
+ <Channel Name="Effect Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Mode Name="PAR-MINI-RGB3">
+  <Channel Number="0">Mode</Channel>
+  <Channel Number="1">Color Macro</Channel>
+  <Channel Number="2">Effect Speed</Channel>
+  <Channel Number="3">Dimmer</Channel>
+  <Channel Number="4">Red</Channel>
+  <Channel Number="5">Green</Channel>
+  <Channel Number="6">Blue</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="12x 3W RGB LEDs" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0.6" Width="120" Height="120" Depth="90"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="Other" PowerConsumption="40"/>
+ </Physical>
+</FixtureDefinition>

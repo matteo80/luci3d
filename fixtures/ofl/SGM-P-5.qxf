@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/sgm/p-5</Name>
+  <Version>1.3.2</Version>
+  <Author>Matthias Schlecht, Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>SGM</Manufacturer>
+ <Model>P-5</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Red fine" Preset="IntensityRedFine"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Green fine" Preset="IntensityGreenFine"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Blue fine" Preset="IntensityBlueFine"/>
+ <Channel Name="Intensity" Preset="IntensityDimmer"/>
+ <Channel Name="Intensity fine" Preset="IntensityDimmerFine"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="White fine" Preset="IntensityWhiteFine"/>
+ <Channel Name="CTC">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="0">Color temperature 5600K</Capability>
+  <Capability Min="1" Max="4">Color temperature default (Raw)</Capability>
+  <Capability Min="5" Max="255">Color temperature 2000…10000K</Capability>
+ </Channel>
+ <Channel Name="Shutter">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="7" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="8" Max="15" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="16" Max="151" Preset="StrobeFastToSlow">Strobe fast…slow</Capability>
+  <Capability Min="152" Max="175" Preset="RampUpSlowToFast">Ramp up strobe slow…fast</Capability>
+  <Capability Min="176" Max="199" Preset="RampDownSlowToFast">Ramp down strobe slow…fast</Capability>
+  <Capability Min="200" Max="244" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="245" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Mode Name="3-channel (Full Color Calibrated)">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+ </Mode>
+ <Mode Name="4-channel (RAW)">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">White</Channel>
+ </Mode>
+ <Mode Name="6-channel (RAW)">
+  <Channel Number="0">Shutter</Channel>
+  <Channel Number="1">Intensity</Channel>
+  <Channel Number="2">Red</Channel>
+  <Channel Number="3">Green</Channel>
+  <Channel Number="4">Blue</Channel>
+  <Channel Number="5">White</Channel>
+ </Mode>
+ <Mode Name="6-channel (CTC)">
+  <Channel Number="0">Shutter</Channel>
+  <Channel Number="1">Intensity</Channel>
+  <Channel Number="2">CTC</Channel>
+  <Channel Number="3">Red</Channel>
+  <Channel Number="4">Green</Channel>
+  <Channel Number="5">Blue</Channel>
+ </Mode>
+ <Mode Name="8-channel (RAW) 16bit">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Red fine</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Green fine</Channel>
+  <Channel Number="4">Blue</Channel>
+  <Channel Number="5">Blue fine</Channel>
+  <Channel Number="6">White</Channel>
+  <Channel Number="7">White fine</Channel>
+ </Mode>
+ <Mode Name="9-channel (RAW) 16bit">
+  <Channel Number="0">Intensity</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Red fine</Channel>
+  <Channel Number="3">Green</Channel>
+  <Channel Number="4">Green fine</Channel>
+  <Channel Number="5">Blue</Channel>
+  <Channel Number="6">Blue fine</Channel>
+  <Channel Number="7">White</Channel>
+  <Channel Number="8">White fine</Channel>
+ </Mode>
+ <Mode Name="10-channel (RAW) 16bit">
+  <Channel Number="0">Intensity</Channel>
+  <Channel Number="1">Intensity fine</Channel>
+  <Channel Number="2">Red</Channel>
+  <Channel Number="3">Red fine</Channel>
+  <Channel Number="4">Green</Channel>
+  <Channel Number="5">Green fine</Channel>
+  <Channel Number="6">Blue</Channel>
+  <Channel Number="7">Blue fine</Channel>
+  <Channel Number="8">White</Channel>
+  <Channel Number="9">White fine</Channel>
+ </Mode>
+ <Mode Name="10-channel (CTC)">
+  <Channel Number="0">Shutter</Channel>
+  <Channel Number="1">Intensity</Channel>
+  <Channel Number="2">Intensity fine</Channel>
+  <Channel Number="3">CTC</Channel>
+  <Channel Number="4">Red</Channel>
+  <Channel Number="5">Red fine</Channel>
+  <Channel Number="6">Green</Channel>
+  <Channel Number="7">Green fine</Channel>
+  <Channel Number="8">Blue</Channel>
+  <Channel Number="9">Blue fine</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="44× 10W RGBW LEDs" Lumens="20031" ColourTemperature="0"/>
+  <Dimensions Weight="8.9" Width="497" Height="268" Depth="122"/>
+  <Lens Name="Other" DegreesMin="15" DegreesMax="43"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="450"/>
+ </Physical>
+</FixtureDefinition>

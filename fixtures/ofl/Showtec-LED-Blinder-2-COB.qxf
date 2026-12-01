@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/showtec/led-blinder-2-cob</Name>
+  <Version>1.3.2</Version>
+  <Author>Eric Bessot, Luke Nelson, Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Showtec</Manufacturer>
+ <Model>LED Blinder 2 COB</Model>
+ <Type>Dimmer</Type>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="15" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="16" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer L" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer R" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer Master" Preset="IntensityMasterDimmer"/>
+ <Mode Name="1-channel">
+  <Channel Number="0">Dimmer Master</Channel>
+  <Head>
+   <Channel>0</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="2-channel">
+  <Channel Number="0">Dimmer L</Channel>
+  <Channel Number="1">Dimmer R</Channel>
+  <Head>
+   <Channel>0</Channel>
+  </Head>
+  <Head>
+   <Channel>1</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="3-channel">
+  <Channel Number="0">Dimmer L</Channel>
+  <Channel Number="1">Dimmer R</Channel>
+  <Channel Number="2">Dimmer Master</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="4-channel">
+  <Channel Number="0">Dimmer L</Channel>
+  <Channel Number="1">Dimmer R</Channel>
+  <Channel Number="2">Strobe</Channel>
+  <Channel Number="3">Dimmer Master</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>1</Channel>
+   <Channel>3</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="3200"/>
+  <Dimensions Weight="4.14" Width="138" Height="393" Depth="185"/>
+  <Lens Name="Other" DegreesMin="35" DegreesMax="35"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="2" Height="1"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="110"/>
+ </Physical>
+</FixtureDefinition>

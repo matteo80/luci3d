@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/cameo/thunder-wash-600-w</Name>
+  <Version>1.3.2</Version>
+  <Author>Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>cameo</Manufacturer>
+ <Model>Thunder Wash 600 W</Model>
+ <Type>Strobe</Type>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="10" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="11" Max="255" Preset="StrobeFreqRange" Res1="0" Res2="30">Strobe 0…30Hz</Capability>
+ </Channel>
+ <Channel Name="Strobe 2">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="5" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="6" Max="10" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="11" Max="250" Preset="StrobeFreqRange" Res1="0" Res2="30">Strobe 0…30Hz</Capability>
+  <Capability Min="251" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Strobe 3">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="5" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="6" Max="10" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="11" Max="33" Preset="PulseSlowToFast">Random pulse strobe slow…fast</Capability>
+  <Capability Min="34" Max="56" Preset="RampUpSlowToFast">Random ramp up strobe slow…fast</Capability>
+  <Capability Min="57" Max="79" Preset="RampDownSlowToFast">Random ramp down strobe slow…fast</Capability>
+  <Capability Min="80" Max="102" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="103" Max="127">Strobe 5…1s (Break Effect)</Capability>
+  <Capability Min="128" Max="250" Preset="StrobeFreqRange" Res1="0" Res2="30">Strobe 0…30Hz</Capability>
+  <Capability Min="251" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Flash Duration">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Strobe duration 0…512ms</Capability>
+ </Channel>
+ <Channel Name="Sound Control">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="5">Sound sensitivity off</Capability>
+  <Capability Min="6" Max="255">Sound sensitivity low…high</Capability>
+ </Channel>
+ <Channel Name="Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="255">Strobe Programs (alternating segments)</Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="LED1 Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="LED2 Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="LED3 Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="LED4 Dimmer" Preset="IntensityDimmer"/>
+ <Mode Name="1-channel">
+  <Channel Number="0">Strobe</Channel>
+ </Mode>
+ <Mode Name="2-channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Strobe 2</Channel>
+ </Mode>
+ <Mode Name="3-channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Strobe 2</Channel>
+  <Channel Number="2">Flash Duration</Channel>
+ </Mode>
+ <Mode Name="5-channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Strobe 3</Channel>
+  <Channel Number="2">Programs</Channel>
+  <Channel Number="3">Program Speed</Channel>
+  <Channel Number="4">Sound Control</Channel>
+ </Mode>
+ <Mode Name="7-channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Strobe 2</Channel>
+  <Channel Number="2">Flash Duration</Channel>
+  <Channel Number="3">LED1 Dimmer</Channel>
+  <Channel Number="4">LED2 Dimmer</Channel>
+  <Channel Number="5">LED3 Dimmer</Channel>
+  <Channel Number="6">LED4 Dimmer</Channel>
+  <Head>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>5</Channel>
+  </Head>
+  <Head>
+   <Channel>6</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3.25" Width="335" Height="182" Depth="93"/>
+  <Lens Name="Other" DegreesMin="75" DegreesMax="75"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="2" Height="2"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="130"/>
+ </Physical>
+</FixtureDefinition>

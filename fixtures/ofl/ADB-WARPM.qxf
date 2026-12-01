@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/adb/warp-m</Name>
+  <Version>1.3.2</Version>
+  <Author>ameisso</Author>
+ </Creator>
+ <Manufacturer>ADB</Manufacturer>
+ <Model>WARP/M</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Control">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="20">Fire</Capability>
+  <Capability Min="21" Max="25">Park</Capability>
+  <Capability Min="26" Max="30">Online</Capability>
+  <Capability Min="31" Max="35">No function</Capability>
+  <Capability Min="36" Max="40">Stealth Mode</Capability>
+  <Capability Min="41" Max="45">Quiet Mode</Capability>
+  <Capability Min="46" Max="50">Fast mode</Capability>
+  <Capability Min="51" Max="55" Preset="ResetAll">Reset all</Capability>
+  <Capability Min="56" Max="60" Preset="ResetAll">Reset all Shutters</Capability>
+  <Capability Min="61" Max="65" Preset="ResetGobo">Reset Gobo 1</Capability>
+  <Capability Min="66" Max="70">Gobo 2/iris</Capability>
+  <Capability Min="71" Max="75" Preset="ResetZoom">Reset Zoom</Capability>
+  <Capability Min="76" Max="80" Preset="ResetZoom">Reset Focus</Capability>
+  <Capability Min="81" Max="85" Preset="ResetPan">Reset Pan</Capability>
+  <Capability Min="86" Max="90" Preset="ResetTilt">Reset Tilt</Capability>
+  <Capability Min="91" Max="95">No function</Capability>
+  <Capability Min="96" Max="100">Calibration lens</Capability>
+  <Capability Min="101" Max="105">Calibration of Shutters</Capability>
+  <Capability Min="106" Max="110">Calibration of Pan/Tilt</Capability>
+  <Capability Min="111" Max="115">Calibration of Iris/Gobo</Capability>
+  <Capability Min="116" Max="120">No function</Capability>
+  <Capability Min="121" Max="125">Pan invert On</Capability>
+  <Capability Min="126" Max="130">Pan invert Off</Capability>
+  <Capability Min="131" Max="135">Tilt invert On</Capability>
+  <Capability Min="136" Max="140">Tilt invert Off</Capability>
+  <Capability Min="141" Max="145">Pan/Tilt swap On</Capability>
+  <Capability Min="146" Max="150">Pan/Tilt swap Off</Capability>
+  <Capability Min="151" Max="155">Display On</Capability>
+  <Capability Min="156" Max="160">Display Off</Capability>
+  <Capability Min="161" Max="165">Factory default setting</Capability>
+  <Capability Min="166" Max="170">User setting 1</Capability>
+  <Capability Min="171" Max="175">User setting 2</Capability>
+  <Capability Min="176" Max="180">User setting 3</Capability>
+  <Capability Min="181" Max="185">No function</Capability>
+  <Capability Min="186" Max="190">DMX address setting</Capability>
+  <Capability Min="191" Max="195">Accessory change</Capability>
+  <Capability Min="196" Max="200">Gobo Mode indexed</Capability>
+  <Capability Min="201" Max="205">Gobo Mode indexed and Endless rotation</Capability>
+  <Capability Min="206" Max="210">No function</Capability>
+  <Capability Min="211" Max="215">No function</Capability>
+  <Capability Min="216" Max="220">No function</Capability>
+  <Capability Min="221" Max="225">No function</Capability>
+  <Capability Min="226" Max="230">No function</Capability>
+  <Capability Min="231" Max="235">No function</Capability>
+  <Capability Min="236" Max="240">No function</Capability>
+  <Capability Min="241" Max="255">Arm</Capability>
+ </Channel>
+ <Channel Name="Pan" Default="127" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Default="255" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="127" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Default="255" Preset="PositionTiltFine"/>
+ <Channel Name="Zoom" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Focus" Preset="BeamFocusNearFar"/>
+ <Channel Name="Shutter A Rotation" Default="127">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Blade 1 rotation 0…720°</Capability>
+ </Channel>
+ <Channel Name="Shutter A Rotation fine" Default="255">
+  <Group Byte="1">Shutter</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Shutter A Rotation</Capability>
+ </Channel>
+ <Channel Name="Shutter A Insertion">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255">Blade 1 insertion out…in</Capability>
+ </Channel>
+ <Channel Name="Shutter B Rotation" Default="127">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Blade 2 rotation 0…720°</Capability>
+ </Channel>
+ <Channel Name="Shutter B Rotation fine" Default="255">
+  <Group Byte="1">Shutter</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Shutter B Rotation</Capability>
+ </Channel>
+ <Channel Name="Shutter B Insertion">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255">Blade 2 insertion out…in</Capability>
+ </Channel>
+ <Channel Name="Shutter C Rotation" Default="127">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Blade 3 rotation 0…720°</Capability>
+ </Channel>
+ <Channel Name="Shutter C Rotation fine" Default="255">
+  <Group Byte="1">Shutter</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Shutter C Rotation</Capability>
+ </Channel>
+ <Channel Name="Shutter C Insertion">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255">Blade 3 insertion out…in</Capability>
+ </Channel>
+ <Channel Name="Shutter D Rotation" Default="127">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Blade 4 rotation 0…720°</Capability>
+ </Channel>
+ <Channel Name="Shutter D Rotation fine" Default="255">
+  <Group Byte="1">Shutter</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Shutter D Rotation</Capability>
+ </Channel>
+ <Channel Name="Shutter D Insertion">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255">Blade 4 insertion out…in</Capability>
+ </Channel>
+ <Channel Name="Shutters all rotation offset" Default="127">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Blade system rotation 0…720°</Capability>
+ </Channel>
+ <Channel Name="Shutters all rotation offset fine" Default="255">
+  <Group Byte="1">Shutter</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Shutters all rotation offset</Capability>
+ </Channel>
+ <Channel Name="Gobo 1 rotation" Default="127">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Gobo 1 rotation fine" Default="255">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Gobo 1 rotation</Capability>
+ </Channel>
+ <Channel Name="Iris" Preset="ShutterIrisMaxToMin"/>
+ <Channel Name="Iris fine" Preset="ShutterIrisFine"/>
+ <Channel Name="External dimmer (optional)" Preset="IntensityDimmer"/>
+ <Channel Name="External DMX output 1">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 2">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 3">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 4">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 5">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 6">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 7">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Channel Name="External DMX output 8">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Maintenance</Capability>
+ </Channel>
+ <Mode Name="12-30">
+  <Physical>
+   <Bulb Type="halogen" Lumens="0" ColourTemperature="3200"/>
+   <Dimensions Weight="32" Width="549" Height="695" Depth="448"/>
+   <Lens Name="WARP/M/12-30" DegreesMin="12" DegreesMax="30"/>
+   <Focus Type="Head" PanMax="400" TiltMax="275"/>
+   <Technical DmxConnector="5-pin" PowerConsumption="900"/>
+  </Physical>
+  <Channel Number="0">Control</Channel>
+  <Channel Number="1">Pan</Channel>
+  <Channel Number="2">Pan fine</Channel>
+  <Channel Number="3">Tilt</Channel>
+  <Channel Number="4">Tilt fine</Channel>
+  <Channel Number="5">Zoom</Channel>
+  <Channel Number="6">Focus</Channel>
+  <Channel Number="7">Shutter A Rotation</Channel>
+  <Channel Number="8">Shutter A Rotation fine</Channel>
+  <Channel Number="9">Shutter A Insertion</Channel>
+  <Channel Number="10">Shutter B Rotation</Channel>
+  <Channel Number="11">Shutter B Rotation fine</Channel>
+  <Channel Number="12">Shutter B Insertion</Channel>
+  <Channel Number="13">Shutter C Rotation</Channel>
+  <Channel Number="14">Shutter C Rotation fine</Channel>
+  <Channel Number="15">Shutter C Insertion</Channel>
+  <Channel Number="16">Shutter D Rotation</Channel>
+  <Channel Number="17">Shutter D Rotation fine</Channel>
+  <Channel Number="18">Shutter D Insertion</Channel>
+  <Channel Number="19">Shutters all rotation offset</Channel>
+  <Channel Number="20">Shutters all rotation offset fine</Channel>
+  <Channel Number="21">Gobo 1 rotation</Channel>
+  <Channel Number="22">Gobo 1 rotation fine</Channel>
+  <Channel Number="23">Iris</Channel>
+  <Channel Number="24">Iris fine</Channel>
+  <Channel Number="25">External dimmer (optional)</Channel>
+  <Channel Number="26">External DMX output 1</Channel>
+  <Channel Number="27">External DMX output 2</Channel>
+  <Channel Number="28">External DMX output 3</Channel>
+  <Channel Number="29">External DMX output 4</Channel>
+  <Channel Number="30">External DMX output 5</Channel>
+  <Channel Number="31">External DMX output 6</Channel>
+  <Channel Number="32">External DMX output 7</Channel>
+  <Channel Number="33">External DMX output 8</Channel>
+ </Mode>
+ <Mode Name="22-50">
+  <Physical>
+   <Bulb Type="halogen" Lumens="0" ColourTemperature="3200"/>
+   <Dimensions Weight="32" Width="549" Height="695" Depth="448"/>
+   <Lens Name="WARP/M/22-50" DegreesMin="22" DegreesMax="50"/>
+   <Focus Type="Head" PanMax="400" TiltMax="275"/>
+   <Technical DmxConnector="5-pin" PowerConsumption="900"/>
+  </Physical>
+  <Channel Number="0">Control</Channel>
+  <Channel Number="1">Pan</Channel>
+  <Channel Number="2">Pan fine</Channel>
+  <Channel Number="3">Tilt</Channel>
+  <Channel Number="4">Tilt fine</Channel>
+  <Channel Number="5">Zoom</Channel>
+  <Channel Number="6">Focus</Channel>
+  <Channel Number="7">Shutter A Rotation</Channel>
+  <Channel Number="8">Shutter A Rotation fine</Channel>
+  <Channel Number="9">Shutter A Insertion</Channel>
+  <Channel Number="10">Shutter B Rotation</Channel>
+  <Channel Number="11">Shutter B Rotation fine</Channel>
+  <Channel Number="12">Shutter B Insertion</Channel>
+  <Channel Number="13">Shutter C Rotation</Channel>
+  <Channel Number="14">Shutter C Rotation fine</Channel>
+  <Channel Number="15">Shutter C Insertion</Channel>
+  <Channel Number="16">Shutter D Rotation</Channel>
+  <Channel Number="17">Shutter D Rotation fine</Channel>
+  <Channel Number="18">Shutter D Insertion</Channel>
+  <Channel Number="19">Shutters all rotation offset</Channel>
+  <Channel Number="20">Shutters all rotation offset fine</Channel>
+  <Channel Number="21">Gobo 1 rotation</Channel>
+  <Channel Number="22">Gobo 1 rotation fine</Channel>
+  <Channel Number="23">Iris</Channel>
+  <Channel Number="24">Iris fine</Channel>
+  <Channel Number="25">External dimmer (optional)</Channel>
+  <Channel Number="26">External DMX output 1</Channel>
+  <Channel Number="27">External DMX output 2</Channel>
+  <Channel Number="28">External DMX output 3</Channel>
+  <Channel Number="29">External DMX output 4</Channel>
+  <Channel Number="30">External DMX output 5</Channel>
+  <Channel Number="31">External DMX output 6</Channel>
+  <Channel Number="32">External DMX output 7</Channel>
+  <Channel Number="33">External DMX output 8</Channel>
+ </Mode>
+</FixtureDefinition>

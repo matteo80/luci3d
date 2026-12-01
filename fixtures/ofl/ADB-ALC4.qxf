@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/adb/alc4</Name>
+  <Version>1.3.2</Version>
+  <Author>ameisso</Author>
+ </Creator>
+ <Manufacturer>ADB</Manufacturer>
+ <Model>ALC4</Model>
+ <Type>LED Bar (Beams)</Type>
+ <Channel Name="Master" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Dimmer 1" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer 2" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer 3" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer 4" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer Master" Preset="IntensityDimmer"/>
+ <Channel Name="Color Temperature 1">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="50">RGB Mode</Capability>
+  <Capability Min="51" Max="255">Color temperature 2700…6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 2">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="50">RGB Mode</Capability>
+  <Capability Min="51" Max="255">Color temperature 2700…6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 3">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="50">RGB Mode</Capability>
+  <Capability Min="51" Max="255">Color temperature 2700…6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 4">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="50">RGB Mode</Capability>
+  <Capability Min="51" Max="255">Color temperature 2700…6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature Master">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="50">RGB Mode</Capability>
+  <Capability Min="51" Max="255">Color temperature 2700…6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 1 2">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="76">RGB Mode</Capability>
+  <Capability Min="77" Max="101">Color temperature 2700K</Capability>
+  <Capability Min="102" Max="127">Color temperature 3000K</Capability>
+  <Capability Min="128" Max="152">Color temperature 3200K</Capability>
+  <Capability Min="153" Max="178">Color temperature 4200K</Capability>
+  <Capability Min="179" Max="203">Color temperature 5600K</Capability>
+  <Capability Min="204" Max="229">Color temperature 6000K</Capability>
+  <Capability Min="230" Max="255">Color temperature 6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 2 2">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="76">RGB Mode</Capability>
+  <Capability Min="77" Max="101">Color temperature 2700K</Capability>
+  <Capability Min="102" Max="127">Color temperature 3000K</Capability>
+  <Capability Min="128" Max="152">Color temperature 3200K</Capability>
+  <Capability Min="153" Max="178">Color temperature 4200K</Capability>
+  <Capability Min="179" Max="203">Color temperature 5600K</Capability>
+  <Capability Min="204" Max="229">Color temperature 6000K</Capability>
+  <Capability Min="230" Max="255">Color temperature 6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 3 2">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="76">RGB Mode</Capability>
+  <Capability Min="77" Max="101">Color temperature 2700K</Capability>
+  <Capability Min="102" Max="127">Color temperature 3000K</Capability>
+  <Capability Min="128" Max="152">Color temperature 3200K</Capability>
+  <Capability Min="153" Max="178">Color temperature 4200K</Capability>
+  <Capability Min="179" Max="203">Color temperature 5600K</Capability>
+  <Capability Min="204" Max="229">Color temperature 6000K</Capability>
+  <Capability Min="230" Max="255">Color temperature 6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature 4 2">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="76">RGB Mode</Capability>
+  <Capability Min="77" Max="101">Color temperature 2700K</Capability>
+  <Capability Min="102" Max="127">Color temperature 3000K</Capability>
+  <Capability Min="128" Max="152">Color temperature 3200K</Capability>
+  <Capability Min="153" Max="178">Color temperature 4200K</Capability>
+  <Capability Min="179" Max="203">Color temperature 5600K</Capability>
+  <Capability Min="204" Max="229">Color temperature 6000K</Capability>
+  <Capability Min="230" Max="255">Color temperature 6500K</Capability>
+ </Channel>
+ <Channel Name="Color Temperature Master 2">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="76">RGB Mode</Capability>
+  <Capability Min="77" Max="101">Color temperature 2700K</Capability>
+  <Capability Min="102" Max="127">Color temperature 3000K</Capability>
+  <Capability Min="128" Max="152">Color temperature 3200K</Capability>
+  <Capability Min="153" Max="178">Color temperature 4200K</Capability>
+  <Capability Min="179" Max="203">Color temperature 5600K</Capability>
+  <Capability Min="204" Max="229">Color temperature 6000K</Capability>
+  <Capability Min="230" Max="255">Color temperature 6500K</Capability>
+ </Channel>
+ <Channel Name="Red 1" Preset="IntensityRed"/>
+ <Channel Name="Red 2" Preset="IntensityRed"/>
+ <Channel Name="Red 3" Preset="IntensityRed"/>
+ <Channel Name="Red 4" Preset="IntensityRed"/>
+ <Channel Name="Red Master" Preset="IntensityRed"/>
+ <Channel Name="Green 1" Preset="IntensityGreen"/>
+ <Channel Name="Green 2" Preset="IntensityGreen"/>
+ <Channel Name="Green 3" Preset="IntensityGreen"/>
+ <Channel Name="Green 4" Preset="IntensityGreen"/>
+ <Channel Name="Green Master" Preset="IntensityGreen"/>
+ <Channel Name="Blue 1" Preset="IntensityBlue"/>
+ <Channel Name="Blue 2" Preset="IntensityBlue"/>
+ <Channel Name="Blue 3" Preset="IntensityBlue"/>
+ <Channel Name="Blue 4" Preset="IntensityBlue"/>
+ <Channel Name="Blue Master" Preset="IntensityBlue"/>
+ <Mode Name="Standard Linear">
+  <Channel Number="0">Dimmer Master</Channel>
+  <Channel Number="1">Color Temperature Master</Channel>
+  <Channel Number="2">Red Master</Channel>
+  <Channel Number="3">Green Master</Channel>
+  <Channel Number="4">Blue Master</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Matrix Linear">
+  <Channel Number="0">Dimmer 1</Channel>
+  <Channel Number="1">Color Temperature 1</Channel>
+  <Channel Number="2">Red 1</Channel>
+  <Channel Number="3">Green 1</Channel>
+  <Channel Number="4">Blue 1</Channel>
+  <Channel Number="5">Dimmer 2</Channel>
+  <Channel Number="6">Color Temperature 2</Channel>
+  <Channel Number="7">Red 2</Channel>
+  <Channel Number="8">Green 2</Channel>
+  <Channel Number="9">Blue 2</Channel>
+  <Channel Number="10">Dimmer 3</Channel>
+  <Channel Number="11">Color Temperature 3</Channel>
+  <Channel Number="12">Red 3</Channel>
+  <Channel Number="13">Green 3</Channel>
+  <Channel Number="14">Blue 3</Channel>
+  <Channel Number="15">Dimmer 4</Channel>
+  <Channel Number="16">Color Temperature 4</Channel>
+  <Channel Number="17">Red 4</Channel>
+  <Channel Number="18">Green 4</Channel>
+  <Channel Number="19">Blue 4</Channel>
+  <Head>
+   <Channel>15</Channel>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+  </Head>
+  <Head>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+  </Head>
+  <Head>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Extended Linear">
+  <Channel Number="0">Master</Channel>
+  <Channel Number="1">Dimmer 1</Channel>
+  <Channel Number="2">Color Temperature 1</Channel>
+  <Channel Number="3">Red 1</Channel>
+  <Channel Number="4">Green 1</Channel>
+  <Channel Number="5">Blue 1</Channel>
+  <Channel Number="6">Dimmer 2</Channel>
+  <Channel Number="7">Color Temperature 2</Channel>
+  <Channel Number="8">Red 2</Channel>
+  <Channel Number="9">Green 2</Channel>
+  <Channel Number="10">Blue 2</Channel>
+  <Channel Number="11">Dimmer 3</Channel>
+  <Channel Number="12">Color Temperature 3</Channel>
+  <Channel Number="13">Red 3</Channel>
+  <Channel Number="14">Green 3</Channel>
+  <Channel Number="15">Blue 3</Channel>
+  <Channel Number="16">Dimmer 4</Channel>
+  <Channel Number="17">Color Temperature 4</Channel>
+  <Channel Number="18">Red 4</Channel>
+  <Channel Number="19">Green 4</Channel>
+  <Channel Number="20">Blue 4</Channel>
+  <Head>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+   <Channel>20</Channel>
+  </Head>
+  <Head>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+  </Head>
+  <Head>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Standard 7 Presets">
+  <Channel Number="0">Dimmer Master</Channel>
+  <Channel Number="1">Color Temperature Master 2</Channel>
+  <Channel Number="2">Red Master</Channel>
+  <Channel Number="3">Green Master</Channel>
+  <Channel Number="4">Blue Master</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Matrix 7 Presets">
+  <Channel Number="0">Dimmer 1</Channel>
+  <Channel Number="1">Color Temperature 1 2</Channel>
+  <Channel Number="2">Red 1</Channel>
+  <Channel Number="3">Green 1</Channel>
+  <Channel Number="4">Blue 1</Channel>
+  <Channel Number="5">Dimmer 2</Channel>
+  <Channel Number="6">Color Temperature 2 2</Channel>
+  <Channel Number="7">Red 2</Channel>
+  <Channel Number="8">Green 2</Channel>
+  <Channel Number="9">Blue 2</Channel>
+  <Channel Number="10">Dimmer 3</Channel>
+  <Channel Number="11">Color Temperature 3 2</Channel>
+  <Channel Number="12">Red 3</Channel>
+  <Channel Number="13">Green 3</Channel>
+  <Channel Number="14">Blue 3</Channel>
+  <Channel Number="15">Dimmer 4</Channel>
+  <Channel Number="16">Color Temperature 4 2</Channel>
+  <Channel Number="17">Red 4</Channel>
+  <Channel Number="18">Green 4</Channel>
+  <Channel Number="19">Blue 4</Channel>
+  <Head>
+   <Channel>15</Channel>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+  </Head>
+  <Head>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+  </Head>
+  <Head>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Extended 7 Presets">
+  <Channel Number="0">Master</Channel>
+  <Channel Number="1">Dimmer 1</Channel>
+  <Channel Number="2">Color Temperature 1 2</Channel>
+  <Channel Number="3">Red 1</Channel>
+  <Channel Number="4">Green 1</Channel>
+  <Channel Number="5">Blue 1</Channel>
+  <Channel Number="6">Dimmer 2</Channel>
+  <Channel Number="7">Color Temperature 2 2</Channel>
+  <Channel Number="8">Red 2</Channel>
+  <Channel Number="9">Green 2</Channel>
+  <Channel Number="10">Blue 2</Channel>
+  <Channel Number="11">Dimmer 3</Channel>
+  <Channel Number="12">Color Temperature 3 2</Channel>
+  <Channel Number="13">Red 3</Channel>
+  <Channel Number="14">Green 3</Channel>
+  <Channel Number="15">Blue 3</Channel>
+  <Channel Number="16">Dimmer 4</Channel>
+  <Channel Number="17">Color Temperature 4 2</Channel>
+  <Channel Number="18">Red 4</Channel>
+  <Channel Number="19">Green 4</Channel>
+  <Channel Number="20">Blue 4</Channel>
+  <Head>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+   <Channel>20</Channel>
+  </Head>
+  <Head>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+  </Head>
+  <Head>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="4000" ColourTemperature="0"/>
+  <Dimensions Weight="10" Width="496" Height="268" Depth="182"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="4" Height="1"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="200"/>
+ </Physical>
+</FixtureDefinition>

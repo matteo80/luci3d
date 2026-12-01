@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/laserworld/ds-1000rgb</Name>
+  <Version>1.3.2</Version>
+  <Author>finnTE</Author>
+ </Creator>
+ <Manufacturer>Laserworld</Manufacturer>
+ <Model>DS-1000RGB</Model>
+ <Type>Laser</Type>
+ <Channel Name="Mode Select">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="63">Laser Off</Capability>
+  <Capability Min="64" Max="127">Sound mode</Capability>
+  <Capability Min="128" Max="159">Auto mode (beam patterns)</Capability>
+  <Capability Min="160" Max="191">Auto mode (graphics)</Capability>
+  <Capability Min="192" Max="255">DMX Mode</Capability>
+ </Channel>
+ <Channel Name="Pattern Selection">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="87">Graphics patterns</Capability>
+  <Capability Min="88" Max="253">Beam patterns</Capability>
+  <Capability Min="254" Max="255">Laser Off</Capability>
+ </Channel>
+ <Channel Name="Strobe Effect">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="255" Preset="StrobeFastToSlow">Strobe fast…slow</Capability>
+ </Channel>
+ <Channel Name="Horizontal Movement">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">Horizontal beam position center</Capability>
+  <Capability Min="1" Max="167">Beam position left…right</Capability>
+  <Capability Min="168" Max="188" Preset="SlowToFast">Movement rightwards slow…fast</Capability>
+  <Capability Min="189" Max="209" Preset="SlowToFast">Movement leftwards slow…fast</Capability>
+  <Capability Min="210" Max="254" Preset="SlowToFast">Movement rightwards/leftwards alternating slow…fast</Capability>
+  <Capability Min="255" Max="255">Horizontal beam position center</Capability>
+ </Channel>
+ <Channel Name="Vertical Movement">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">Vertical beam position center</Capability>
+  <Capability Min="1" Max="167">Beam position top…bottom</Capability>
+  <Capability Min="168" Max="188" Preset="SlowToFast">Movement downwards slow…fast</Capability>
+  <Capability Min="189" Max="209" Preset="SlowToFast">Movement upwards slow…fast</Capability>
+  <Capability Min="210" Max="254" Preset="SlowToFast">Movement downwards/upwards alternating slow…fast</Capability>
+  <Capability Min="255" Max="255">Vertical beam position center</Capability>
+ </Channel>
+ <Channel Name="Zoom">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="167" Preset="SmallToBig">Zoom narrow…wide</Capability>
+  <Capability Min="168" Max="188" Preset="SlowToFast">Increasing angle slow…fast</Capability>
+  <Capability Min="189" Max="209" Preset="SlowToFast">Decreasing angle slow…fast</Capability>
+  <Capability Min="210" Max="254" Preset="SlowToFast">Alternate decreasing/increasing angle slow…fast</Capability>
+  <Capability Min="255" Max="255">Opposite zoom of X- and Y-axis</Capability>
+ </Channel>
+ <Channel Name="Rotation Y-axis">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="150" Preset="RotationIndexed">Rotation 0…360°</Capability>
+  <Capability Min="151" Max="255" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Rotation X-axis">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="150" Preset="RotationIndexed">Rotation 0…360°</Capability>
+  <Capability Min="151" Max="255" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Rotation Z-axis">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="180" Preset="RotationIndexed">Rotation 0…360°</Capability>
+  <Capability Min="181" Max="217" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+  <Capability Min="218" Max="255" Preset="RotationCounterClockwiseSlowToFast">Rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Blanking">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="70">No function</Capability>
+  <Capability Min="71" Max="139" Preset="FastToSlow">Dot visibility fast…slow</Capability>
+  <Capability Min="140" Max="209">Dashed Lines</Capability>
+  <Capability Min="210" Max="255">Point selection</Capability>
+ </Channel>
+ <Channel Name="Wave Movement">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="127">Wave positioning 0…100%</Capability>
+  <Capability Min="128" Max="191" Preset="SlowToFast">Wave movement slow…fast</Capability>
+  <Capability Min="192" Max="255" Preset="SlowToFast">Wave movement reverse slow…fast</Capability>
+ </Channel>
+ <Channel Name="Color Selection">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="19" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="20" Max="39" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="40" Max="59" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="60" Max="79" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="80" Max="99" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="100" Max="119" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="120" Max="138" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="139" Max="164">Multi-color</Capability>
+  <Capability Min="165" Max="248" Preset="FastToSlow">Color jump fast…slow</Capability>
+  <Capability Min="249" Max="254" Preset="FastToSlow">Changing multi-color fast…slow</Capability>
+  <Capability Min="255" Max="255">Multi-color without red</Capability>
+ </Channel>
+ <Mode Name="12-channel">
+  <Channel Number="0">Mode Select</Channel>
+  <Channel Number="1">Pattern Selection</Channel>
+  <Channel Number="2">Strobe Effect</Channel>
+  <Channel Number="3">Horizontal Movement</Channel>
+  <Channel Number="4">Vertical Movement</Channel>
+  <Channel Number="5">Zoom</Channel>
+  <Channel Number="6">Rotation Y-axis</Channel>
+  <Channel Number="7">Rotation X-axis</Channel>
+  <Channel Number="8">Rotation Z-axis</Channel>
+  <Channel Number="9">Blanking</Channel>
+  <Channel Number="10">Wave Movement</Channel>
+  <Channel Number="11">Color Selection</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="2.8" Width="200" Height="110" Depth="140"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="40"/>
+ </Physical>
+</FixtureDefinition>

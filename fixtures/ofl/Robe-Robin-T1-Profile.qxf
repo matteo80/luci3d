@@ -1,0 +1,821 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/robe/robin-t1-profile</Name>
+  <Version>1.3.2</Version>
+  <Author>Dyami Caliri</Author>
+ </Creator>
+ <Manufacturer>Robe</Manufacturer>
+ <Model>Robin T1 Profile</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Default="128" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="128" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Pan/Tilt Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0">Pan/tilt movement fast</Capability>
+  <Capability Min="1" Max="255" Preset="FastToSlow">Pan/tilt movement fast…slow</Capability>
+ </Channel>
+ <Channel Name="Power/Special Functions">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="9">Reserved</Capability>
+  <Capability Min="10" Max="14">DMX input: Wired DMX (hold 3s)</Capability>
+  <Capability Min="15" Max="19">DMX input: Wireless DMX (hold 3s)</Capability>
+  <Capability Min="20" Max="24">Graphic display: On (hold 3s)</Capability>
+  <Capability Min="25" Max="29">Graphic display: Off (hold 3s)</Capability>
+  <Capability Min="30" Max="39">Reserved</Capability>
+  <Capability Min="40" Max="44">Pan/tilt speed mode (shutter must be closed) (hold 3s)</Capability>
+  <Capability Min="45" Max="49">Pan/tilt time mode (shutter must be closed) (hold 3s)</Capability>
+  <Capability Min="50" Max="54">Blackout while pan/tilt moving (shutter must be closed) (hold 3s)</Capability>
+  <Capability Min="55" Max="59">Disabled blackout while pan/tilt moving (shutter must be closed) (hold 3s)</Capability>
+  <Capability Min="60" Max="64">Blackout while color wheel moving (shutter must be closed) (hold 3s)</Capability>
+  <Capability Min="65" Max="69">Disabled blackout while color wheel moving (shutter must be closed) (hold 3s)</Capability>
+  <Capability Min="70" Max="74">Fans mode: Auto (hold 3s)</Capability>
+  <Capability Min="75" Max="79">Fans mode: High (hold 3s)</Capability>
+  <Capability Min="80" Max="119">Reserved</Capability>
+  <Capability Min="120" Max="124">Parking position: On (hold 3s)</Capability>
+  <Capability Min="125" Max="129">Parking position: Off (hold 3s)</Capability>
+  <Capability Min="130" Max="139" Preset="ResetPanTilt">Lamp on + total reset except pan/tilt (hold 3s)</Capability>
+  <Capability Min="140" Max="149" Preset="ResetPanTilt">Pan/tilt reset (hold 3s)</Capability>
+  <Capability Min="150" Max="159">Reserved</Capability>
+  <Capability Min="160" Max="169" Preset="ResetEffects">Gobo wheel/effect wheel reset (hold 3s)</Capability>
+  <Capability Min="170" Max="179">Reserved</Capability>
+  <Capability Min="180" Max="189" Preset="ResetPrism">Zoom/focus/frost/prism reset (hold 3s)</Capability>
+  <Capability Min="190" Max="199" Preset="ResetIris">Iris/framing shutters reset (hold 3s)</Capability>
+  <Capability Min="200" Max="209" Preset="ResetAll">Total fixture reset (hold 3s)</Capability>
+  <Capability Min="210" Max="211">Green correction calibration (hold 3s)</Capability>
+  <Capability Min="212" Max="218">Reserved</Capability>
+  <Capability Min="219" Max="220">Maximum speed and shortcut (hold 3s)</Capability>
+  <Capability Min="221" Max="222">Follow speed and direction (hold 3s)</Capability>
+  <Capability Min="223" Max="224">Maximum speed and follow direction (hold 3s)</Capability>
+  <Capability Min="225" Max="229">RoboSpot enabled (hold 3s)</Capability>
+  <Capability Min="230" Max="234">RoboSpot disabled - except handle faders and pan/tilt (hold 3s)</Capability>
+  <Capability Min="235" Max="239">RoboSpot fully disabled (hold 3s)</Capability>
+  <Capability Min="240" Max="240">Disabled Quiet mode (hold 3s)</Capability>
+  <Capability Min="241" Max="255">Quiet mode - fan noise control from min. to max.</Capability>
+ </Channel>
+ <Channel Name="LED Frequency" Default="10">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="4">PWM frequency</Capability>
+  <Capability Min="5" Max="9">300 Hz</Capability>
+  <Capability Min="10" Max="14">600 Hz</Capability>
+  <Capability Min="15" Max="19">1200 Hz</Capability>
+  <Capability Min="20" Max="24">2400 Hz</Capability>
+  <Capability Min="25" Max="255">Reserved</Capability>
+ </Channel>
+ <Channel Name="LED Frequency Adjustment" Default="128">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="1">Selected frequency</Capability>
+  <Capability Min="2" Max="254">Freq -126 to +126</Capability>
+  <Capability Min="255" Max="255">Selected frequency</Capability>
+ </Channel>
+ <Channel Name="Color Functions">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="39">No function</Capability>
+  <Capability Min="40" Max="44">CMY color mixing mode (hold 3s)</Capability>
+  <Capability Min="45" Max="49">RGB color mixing mode (hold 3s)</Capability>
+  <Capability Min="50" Max="54">Dimmer curve: Square law (hold 3s)</Capability>
+  <Capability Min="55" Max="59">Dimmer curve: Linear (hold 3s)</Capability>
+  <Capability Min="60" Max="79">Raw DMX (hold 3s)</Capability>
+  <Capability Min="80" Max="84">Tungsten effect simulation (750W) (hold 3s)</Capability>
+  <Capability Min="85" Max="89">Tungsten effect simulation (1000W) (hold 3s)</Capability>
+  <Capability Min="90" Max="94">Tungsten effect simulation (1200W) (hold 3s)</Capability>
+  <Capability Min="95" Max="99">Tungsten effect simulation (2000W) (hold 3s)</Capability>
+  <Capability Min="100" Max="104">Tungsten effect simulation (2500W) (hold 3s)</Capability>
+  <Capability Min="105" Max="109">Tungsten effect simulation OFF (hold 3s)</Capability>
+  <Capability Min="110" Max="114">Save user color (hold 3s)</Capability>
+  <Capability Min="115" Max="119">Chromatic white: On (hold 3s)</Capability>
+  <Capability Min="120" Max="124">Chromatic white: Off (hold 3s)</Capability>
+  <Capability Min="125" Max="129">Light output stability On (hold 3s)</Capability>
+  <Capability Min="130" Max="134">Light output stability Off (hold 3s)</Capability>
+  <Capability Min="135" Max="139">Uniformity On (hold 3s)</Capability>
+  <Capability Min="140" Max="144">Uniformity Off (hold 3s)</Capability>
+  <Capability Min="145" Max="149">Green correction - 2700K/CRI 70 (hold 3s)</Capability>
+  <Capability Min="150" Max="154">Green correction - 3200K/CRI 70 (hold 3s)</Capability>
+  <Capability Min="155" Max="159">Green correction - 4200K/CRI 70 (hold 3s)</Capability>
+  <Capability Min="160" Max="164">Green correction - 5600K/CRI 70 (hold 3s)</Capability>
+  <Capability Min="165" Max="169">Green correction - 8000K/CRI 70 (hold 3s)</Capability>
+  <Capability Min="170" Max="174">Green correction - 2700K/CRI 90 (hold 3s)</Capability>
+  <Capability Min="175" Max="179">Green correction - 3200K/CRI 90 (hold 3s)</Capability>
+  <Capability Min="180" Max="184">Green correction - 4200K/CRI 90 (hold 3s)</Capability>
+  <Capability Min="185" Max="189">Green correction - 5600K/CRI 90 (hold 3s)</Capability>
+  <Capability Min="190" Max="194">Green correction - 8000K/CRI 70 (hold 3s)</Capability>
+  <Capability Min="195" Max="199">Save Green correction (hold 3s)</Capability>
+  <Capability Min="200" Max="255">Reserved</Capability>
+ </Channel>
+ <Channel Name="CRI Selection">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Standard…High</Capability>
+ </Channel>
+ <Channel Name="Virtual Color wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="2" Preset="ColorMacro" Res1="#ff9f4c">Filter 4 (Medium Bastard Amber)</Capability>
+  <Capability Min="3" Max="4" Preset="ColorMacro" Res1="#ffff00">Filter 10 (Medium Yellow)</Capability>
+  <Capability Min="5" Max="6" Preset="ColorMacro" Res1="#ff0d00">Filter 19 (Fire)</Capability>
+  <Capability Min="7" Max="8" Preset="ColorMacro" Res1="#ff0000">Filter 26 (Bright Red)</Capability>
+  <Capability Min="9" Max="10" Preset="ColorMacro" Res1="#ff91ec">Filter 58 (Lavender)</Capability>
+  <Capability Min="11" Max="12" Preset="ColorMacro" Res1="#25e16f">Filter 68 (Sky Blue)</Capability>
+  <Capability Min="13" Max="14" Preset="ColorMacro" Res1="#0000b4">Filter 71 (Tokyo Blue)</Capability>
+  <Capability Min="15" Max="16" Preset="ColorMacro" Res1="#3c8cd2">Filter 79 (Just Blue)</Capability>
+  <Capability Min="17" Max="18" Preset="ColorMacro" Res1="#bbe200">Filter 88 (Lime Green)</Capability>
+  <Capability Min="19" Max="20" Preset="ColorMacro" Res1="#02ff00">Filter 90 (Dark Yellow Green)</Capability>
+  <Capability Min="21" Max="22" Preset="ColorMacro" Res1="#f5ff00">Filter 100 (Spring Yellow)</Capability>
+  <Capability Min="23" Max="24" Preset="ColorMacro" Res1="#fff500">Filter 101 (Yellow)</Capability>
+  <Capability Min="25" Max="26" Preset="ColorMacro" Res1="#ffdc5f">Filter 102 (Light Amber)</Capability>
+  <Capability Min="27" Max="28" Preset="ColorMacro" Res1="#fceacc">Filter 103 (Straw)</Capability>
+  <Capability Min="29" Max="30" Preset="ColorMacro" Res1="#ffdc00">Filter 104 (Deep Amber)</Capability>
+  <Capability Min="31" Max="32" Preset="ColorMacro" Res1="#ffa000">Filter 105 (Orange)</Capability>
+  <Capability Min="33" Max="34" Preset="ColorMacro" Res1="#f20101">Filter 106 (Primary Red)</Capability>
+  <Capability Min="35" Max="36" Preset="ColorMacro" Res1="#ff6132">Filter 111 (Dark Pink)</Capability>
+  <Capability Min="37" Max="38" Preset="ColorMacro" Res1="#25ff3e">Filter 115 (Peacock Blue)</Capability>
+  <Capability Min="39" Max="40" Preset="ColorMacro" Res1="#ff0027">Filter 116 (Medium Blue-Green)</Capability>
+  <Capability Min="41" Max="42" Preset="ColorMacro" Res1="#d4ff77">Filter 117 (Steel Blue)</Capability>
+  <Capability Min="43" Max="44" Preset="ColorMacro" Res1="#1bff5f">Filter 118 (Light Blue)</Capability>
+  <Capability Min="45" Max="46" Preset="ColorMacro" Res1="#5c41fd">Filter 119 (Dark Blue)</Capability>
+  <Capability Min="47" Max="48" Preset="ColorMacro" Res1="#5c41fd">Filter 120 (Deep Blue)</Capability>
+  <Capability Min="49" Max="50" Preset="ColorMacro" Res1="#a5ff00">Filter 121 (Filter Green)</Capability>
+  <Capability Min="51" Max="52" Preset="ColorMacro" Res1="#ff1c28">Filter 128 (Bright Pink)</Capability>
+  <Capability Min="53" Max="54" Preset="ColorMacro" Res1="#60ff35">Filter 131 (Marine Blue)</Capability>
+  <Capability Min="55" Max="56" Preset="ColorMacro" Res1="#00e678">Filter 132 (Medium Blue)</Capability>
+  <Capability Min="57" Max="58" Preset="ColorMacro" Res1="#a65300">Filter 134 (Golden Amber)</Capability>
+  <Capability Min="59" Max="60" Preset="ColorMacro" Res1="#ff3200">Filter 135 (Deep Golden Amber)</Capability>
+  <Capability Min="61" Max="62" Preset="ColorMacro" Res1="#b48d41">Filter 136 (Pale Lavender)</Capability>
+  <Capability Min="63" Max="64" Preset="ColorMacro" Res1="#d4a293">Filter 137 (Special Lavender)</Capability>
+  <Capability Min="65" Max="66" Preset="ColorMacro" Res1="#f3ff2c">Filter 138 (Pale Green)</Capability>
+  <Capability Min="67" Max="68" Preset="ColorMacro" Res1="#00ff00">Filter 139 (Primary Green)</Capability>
+  <Capability Min="69" Max="70" Preset="ColorMacro" Res1="#05e643">Filter 141 (Bright Blue)</Capability>
+  <Capability Min="71" Max="72" Preset="ColorMacro" Res1="#cd7a0f">Filter 147 (Apricot)</Capability>
+  <Capability Min="73" Max="74" Preset="ColorMacro" Res1="#ff2320">Filter 148 (Bright Rose)</Capability>
+  <Capability Min="75" Max="76" Preset="ColorMacro" Res1="#da9e27">Filter 152 (Pale Gold)</Capability>
+  <Capability Min="77" Max="78" Preset="ColorMacro" Res1="#ffa22f">Filter 154 (Pale Rose)</Capability>
+  <Capability Min="79" Max="80" Preset="ColorMacro" Res1="#ff5529">Filter 157 (Pink)</Capability>
+  <Capability Min="81" Max="82" Preset="ColorMacro" Res1="#ff8700">Filter 158 (Deep Orange)</Capability>
+  <Capability Min="83" Max="84" Preset="ColorMacro" Res1="#f7bd2a">Filter 162 (Bastard Amber)</Capability>
+  <Capability Min="85" Max="86" Preset="ColorMacro" Res1="#ff1f04">Filter 164 (Flame Red)</Capability>
+  <Capability Min="87" Max="88" Preset="ColorMacro" Res1="#54ff8c">Filter 165 (Daylight Blue)</Capability>
+  <Capability Min="89" Max="90" Preset="ColorMacro" Res1="#ffc95f">Filter 169 (Lilac Tint)</Capability>
+  <Capability Min="91" Max="92" Preset="ColorMacro" Res1="#ff9649">Filter 170 (Deep Lavender)</Capability>
+  <Capability Min="93" Max="94" Preset="ColorMacro" Res1="#05ff43">Filter 172 (Lagoon Blue)</Capability>
+  <Capability Min="95" Max="96" Preset="ColorMacro" Res1="#ffbe00">Filter 179 (Chrome Orange)</Capability>
+  <Capability Min="97" Max="98" Preset="ColorMacro" Res1="#d98aff">Filter 180 (Dark Lavender)</Capability>
+  <Capability Min="99" Max="100" Preset="ColorMacro" Res1="#2009ff">Filter 181 (Congo Blue)</Capability>
+  <Capability Min="101" Max="102" Preset="ColorMacro" Res1="#73e5be">Filter 197 (Alice Blue)</Capability>
+  <Capability Min="103" Max="104" Preset="ColorMacro" Res1="#d0ff95">Filter 201 (Full CT Blue)</Capability>
+  <Capability Min="105" Max="106" Preset="ColorMacro" Res1="#fffa67">Filter 202 (Half CT Blue)</Capability>
+  <Capability Min="107" Max="108" Preset="ColorMacro" Res1="#ffea69">Filter 203 (Quarter CT Blue)</Capability>
+  <Capability Min="109" Max="110" Preset="ColorMacro" Res1="#e98606">Filter 204 (Full CT Orange)</Capability>
+  <Capability Min="111" Max="112" Preset="ColorMacro" Res1="#fcd9b1">Filter 205 (Half CT Orange)</Capability>
+  <Capability Min="113" Max="114" Preset="ColorMacro" Res1="#ffd13b">Filter 206 (Quarter CT Orange)</Capability>
+  <Capability Min="115" Max="116" Preset="ColorMacro" Res1="#ff996c">Filter 247 (Filter Minus Green)</Capability>
+  <Capability Min="117" Max="118" Preset="ColorMacro" Res1="#ffae4e">Filter 248 (Half Minus Green)</Capability>
+  <Capability Min="119" Max="120" Preset="ColorMacro" Res1="#eeffa5">Filter 281 (Three Quarter CT Blue)</Capability>
+  <Capability Min="121" Max="122" Preset="ColorMacro" Res1="#c4880f">Filter 285 (Three Quarter CT Orange)</Capability>
+  <Capability Min="123" Max="124" Preset="ColorMacro" Res1="#5afb8b">Filter 352 (Glacier Blue)</Capability>
+  <Capability Min="125" Max="126" Preset="ColorMacro" Res1="#61d476">Filter 353 (Lighter Blue)</Capability>
+  <Capability Min="127" Max="128" Preset="ColorMacro" Res1="#3c6edc">Filter 715 (Cabana Blue)</Capability>
+  <Capability Min="129" Max="130" Preset="ColorMacro" Res1="#ff4100">Filter 778 (Millennium Gold)</Capability>
+  <Capability Min="131" Max="132" Preset="ColorMacro" Res1="#ff0f1b">Filter 793 (Vanity Fair)</Capability>
+  <Capability Min="133" Max="202">Multicolor</Capability>
+  <Capability Min="203" Max="215">Reserved</Capability>
+  <Capability Min="216" Max="217">User color 1</Capability>
+  <Capability Min="218" Max="219">User color 2</Capability>
+  <Capability Min="220" Max="221">User color 3</Capability>
+  <Capability Min="222" Max="223">User color 4</Capability>
+  <Capability Min="224" Max="225">User color 5</Capability>
+  <Capability Min="226" Max="227">User color 6</Capability>
+  <Capability Min="228" Max="229">User color 7</Capability>
+  <Capability Min="230" Max="231">User color 8</Capability>
+  <Capability Min="232" Max="233">User color 9</Capability>
+  <Capability Min="234" Max="235">User color 10</Capability>
+  <Capability Min="236" Max="245">Rainbow effect (with fade time)</Capability>
+  <Capability Min="246" Max="255">Rainbow effect (without fade time)</Capability>
+ </Channel>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Red fine" Preset="IntensityRedFine"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Green fine" Preset="IntensityGreenFine"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Blue fine" Preset="IntensityBlueFine"/>
+ <Channel Name="Cyan" Preset="IntensityCyan"/>
+ <Channel Name="Cyan fine" Preset="IntensityCyanFine"/>
+ <Channel Name="Magenta" Preset="IntensityMagenta"/>
+ <Channel Name="Magenta fine" Preset="IntensityMagentaFine"/>
+ <Channel Name="Yellow" Preset="IntensityYellow"/>
+ <Channel Name="Yellow fine" Preset="IntensityYellowFine"/>
+ <Channel Name="Amber" Preset="IntensityAmber"/>
+ <Channel Name="Amber fine" Preset="IntensityAmberFine"/>
+ <Channel Name="Light Green" Preset="IntensityLime"/>
+ <Channel Name="Light Green fine" Preset="IntensityLimeFine"/>
+ <Channel Name="CTC" Preset="ColorCTCMixer"/>
+ <Channel Name="Color Mix Mode" Default="45">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="9">Virtual colors (Virtual has priority)</Capability>
+  <Capability Min="10" Max="19">Maximum mode (highest values have priority)</Capability>
+  <Capability Min="20" Max="29">Minimum mode (lowest values have priority)</Capability>
+  <Capability Min="30" Max="39">Multiply mode (multiply Virtual and Color Mix)</Capability>
+  <Capability Min="40" Max="49">Addition mode (Virtual + Color mix)</Capability>
+  <Capability Min="50" Max="59">Subtraction mode (Virtual - Color mix)</Capability>
+  <Capability Min="60" Max="69">Inverted Subtraction mode (Color mix - Virtual)</Capability>
+  <Capability Min="70" Max="79">White Point Off</Capability>
+  <Capability Min="80" Max="128">Reserved</Capability>
+  <Capability Min="129" Max="129">Virtual colors (virtual has priority)</Capability>
+  <Capability Min="130" Max="254">Crossfade (crossfade between Virtual and Color mix)</Capability>
+  <Capability Min="255" Max="255">Color channels (Color mix has priority)</Capability>
+ </Channel>
+ <Channel Name="Green Correction">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="0">Neutral</Capability>
+  <Capability Min="1" Max="127">-99%…-1%</Capability>
+  <Capability Min="128" Max="128">Neutral</Capability>
+  <Capability Min="129" Max="254">1%…99%</Capability>
+  <Capability Min="255" Max="255">Neutral</Capability>
+ </Channel>
+ <Channel Name="Gobo Selection Rotation Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="FastToSlow">Speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="Rot. Gobo carousel/Framing shutters/Zoom/Focus/Iris/Frost/Prism time">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0">Speed stop</Capability>
+  <Capability Min="1" Max="255" Preset="FastToSlow">Speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="Effect wheel positioning">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="19">No function</Capability>
+  <Capability Min="20" Max="127">Proportional indexing</Capability>
+  <Capability Min="128" Max="170" Preset="FastToSlow">Speed fast…slow (Ramping from open to full position)</Capability>
+  <Capability Min="171" Max="213" Preset="FastToSlow">Speed fast…slow (Ramping from open to half position)</Capability>
+  <Capability Min="214" Max="255" Preset="FastToSlow">Speed fast…slow (Ramping from half to full position)</Capability>
+ </Channel>
+ <Channel Name="Effect wheel rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0">Speed stop</Capability>
+  <Capability Min="1" Max="127" Preset="FastToSlow">Speed fast…slow (Forwards rotation from fast to slow)</Capability>
+  <Capability Min="128" Max="128">Speed stop</Capability>
+  <Capability Min="129" Max="255" Preset="SlowToFast">Speed slow…fast (Backwards rotation from slow to fast)</Capability>
+ </Channel>
+ <Channel Name="Effect wheel animations">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="7">No animation</Capability>
+  <Capability Min="8" Max="9">Macro 1 (Focus=94)</Capability>
+  <Capability Min="10" Max="11">Macro 2 (Focus=84)</Capability>
+  <Capability Min="12" Max="13">Macro 3 (Focus=87)</Capability>
+  <Capability Min="14" Max="15">Macro 4 (Focus=69)</Capability>
+  <Capability Min="16" Max="17">Macro 5 (Focus=82)</Capability>
+  <Capability Min="18" Max="19">Macro 6 (Focus=82)</Capability>
+  <Capability Min="20" Max="21">Macro 7 (Focus=72)</Capability>
+  <Capability Min="22" Max="23">Macro 8 (Focus=86)</Capability>
+  <Capability Min="24" Max="25">Macro 9 (Focus=78)</Capability>
+  <Capability Min="26" Max="27">Macro 10 (Focus=102)</Capability>
+  <Capability Min="28" Max="255">Reserved</Capability>
+ </Channel>
+ <Channel Name="Rotating Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="3" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="4" Max="7" Preset="GoboMacro">Gobo 1 (indexing)</Capability>
+  <Capability Min="8" Max="11" Preset="GoboMacro">Gobo 2 (indexing)</Capability>
+  <Capability Min="12" Max="15" Preset="GoboMacro">Gobo 3 (indexing)</Capability>
+  <Capability Min="16" Max="19" Preset="GoboMacro">Gobo 4 (indexing)</Capability>
+  <Capability Min="20" Max="23" Preset="GoboMacro">Gobo 5 (indexing)</Capability>
+  <Capability Min="24" Max="27" Preset="GoboMacro">Gobo 6 (indexing)</Capability>
+  <Capability Min="28" Max="31" Preset="GoboMacro">Gobo 7 (indexing)</Capability>
+  <Capability Min="32" Max="35" Preset="Alias">
+   Gobo 1 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="36" Max="39" Preset="Alias">
+   Gobo 2 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="40" Max="43" Preset="Alias">
+   Gobo 3 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="44" Max="47" Preset="Alias">
+   Gobo 4 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="48" Max="51" Preset="Alias">
+   Gobo 5 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="52" Max="55" Preset="Alias">
+   Gobo 6 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="56" Max="59" Preset="Alias">
+   Gobo 7 (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="60" Max="69" Preset="GoboShakeMacro">Gobo 1 shake (indexing)</Capability>
+  <Capability Min="70" Max="79" Preset="GoboShakeMacro">Gobo 2 shake (indexing)</Capability>
+  <Capability Min="80" Max="89" Preset="GoboShakeMacro">Gobo 3 shake (indexing)</Capability>
+  <Capability Min="90" Max="99" Preset="GoboShakeMacro">Gobo 4 shake (indexing)</Capability>
+  <Capability Min="100" Max="109" Preset="GoboShakeMacro">Gobo 5 shake (indexing)</Capability>
+  <Capability Min="110" Max="119" Preset="GoboShakeMacro">Gobo 6 shake (indexing)</Capability>
+  <Capability Min="120" Max="129" Preset="GoboShakeMacro">Gobo 7 shake (indexing)</Capability>
+  <Capability Min="130" Max="139" Preset="Alias">
+   Gobo 1 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="140" Max="149" Preset="Alias">
+   Gobo 2 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="150" Max="159" Preset="Alias">
+   Gobo 3 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="160" Max="169" Preset="Alias">
+   Gobo 4 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="170" Max="179" Preset="Alias">
+   Gobo 5 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="180" Max="189" Preset="Alias">
+   Gobo 6 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="190" Max="199" Preset="Alias">
+   Gobo 7 shake (rotation)
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced CMY" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="Reduced RGB" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing" With="Rotating Gobo Rotation"/>
+   <Alias Mode="CMY" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGB" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+   <Alias Mode="RGBA + Light Green" Channel="Rotating Gobo Indexing fine" With="Rotating Gobo Rotation fine"/>
+  </Capability>
+  <Capability Min="200" Max="201" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="202" Max="222" Preset="RotationClockwiseFastToSlow">Rotating Gobo Wheel rotation CW fast…slow</Capability>
+  <Capability Min="223" Max="243" Preset="RotationCounterClockwiseSlowToFast">Rotating Gobo Wheel rotation CCW slow…fast</Capability>
+  <Capability Min="244" Max="249">Random Gobo selection by audio control</Capability>
+  <Capability Min="250" Max="255" Preset="FastToSlow">Auto Random Gobo selection fast…slow</Capability>
+ </Channel>
+ <Channel Name="Rotating Gobo Indexing" Preset="GoboIndex"/>
+ <Channel Name="Rotating Gobo Indexing fine" Preset="GoboIndexFine"/>
+ <Channel Name="Rotating Gobo Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="1" Max="127" Preset="RotationClockwiseFastToSlow">Gobo stencil rotation CW fast…slow</Capability>
+  <Capability Min="128" Max="129" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="130" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo stencil rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Rotating Gobo Rotation fine" Preset="GoboIndexFine"/>
+ <Channel Name="Prism">
+  <Group Byte="0">Prism</Group>
+  <Capability Min="0" Max="19" Preset="PrismEffectOff">No function</Capability>
+  <Capability Min="20" Max="127" Preset="PrismEffectOn">Prism (3-facet rotating)</Capability>
+  <Capability Min="128" Max="135" Preset="PrismEffectOn">Prism (Macro 1)</Capability>
+  <Capability Min="136" Max="143" Preset="PrismEffectOn">Prism (Macro 2)</Capability>
+  <Capability Min="144" Max="151" Preset="PrismEffectOn">Prism (Macro 3)</Capability>
+  <Capability Min="152" Max="159" Preset="PrismEffectOn">Prism (Macro 4)</Capability>
+  <Capability Min="160" Max="167" Preset="PrismEffectOn">Prism (Macro 5)</Capability>
+  <Capability Min="168" Max="175" Preset="PrismEffectOn">Prism (Macro 6)</Capability>
+  <Capability Min="176" Max="183" Preset="PrismEffectOn">Prism (Macro 7)</Capability>
+  <Capability Min="184" Max="191" Preset="PrismEffectOn">Prism (Macro 8)</Capability>
+  <Capability Min="192" Max="199" Preset="PrismEffectOn">Prism (Macro 9)</Capability>
+  <Capability Min="200" Max="207" Preset="PrismEffectOn">Prism (Macro 10)</Capability>
+  <Capability Min="208" Max="215" Preset="PrismEffectOn">Prism (Macro 11)</Capability>
+  <Capability Min="216" Max="223" Preset="PrismEffectOn">Prism (Macro 12)</Capability>
+  <Capability Min="224" Max="231" Preset="PrismEffectOn">Prism (Macro 13)</Capability>
+  <Capability Min="232" Max="239" Preset="PrismEffectOn">Prism (Macro 14)</Capability>
+  <Capability Min="240" Max="247" Preset="PrismEffectOn">Prism (Macro 15)</Capability>
+  <Capability Min="248" Max="255" Preset="PrismEffectOn">Prism (Macro 16)</Capability>
+ </Channel>
+ <Channel Name="Prism Rotation" Default="128">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="0" Preset="RotationIndexed">Prism rotation 0°</Capability>
+  <Capability Min="1" Max="127" Preset="RotationClockwiseFastToSlow">Prism rotation CW fast…slow</Capability>
+  <Capability Min="128" Max="128" Preset="RotationStop">Prism rotation stop</Capability>
+  <Capability Min="129" Max="255" Preset="RotationCounterClockwiseSlowToFast">Prism rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Frost">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">Frost off</Capability>
+  <Capability Min="1" Max="179">Frost off…high</Capability>
+  <Capability Min="180" Max="189">Frost high</Capability>
+  <Capability Min="190" Max="211" Preset="SlowToFast">Frost Pulse closing slow…fast</Capability>
+  <Capability Min="212" Max="233" Preset="SlowToFast">Frost Pulse opening slow…fast</Capability>
+  <Capability Min="234" Max="255" Preset="SlowToFast">Frost Ramping slow…fast</Capability>
+ </Channel>
+ <Channel Name="Iris">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="0">Iris open</Capability>
+  <Capability Min="1" Max="179">Iris open…closed</Capability>
+  <Capability Min="180" Max="191">Iris closed</Capability>
+  <Capability Min="192" Max="219" Preset="SlowToFast">Iris RampUp slow…fast</Capability>
+  <Capability Min="220" Max="247" Preset="SlowToFast">Iris RampDown slow…fast</Capability>
+  <Capability Min="248" Max="249">Iris Random pulse opening fast</Capability>
+  <Capability Min="250" Max="251">Iris Random pulse opening slow</Capability>
+  <Capability Min="252" Max="253">Iris Random pulse closing fast</Capability>
+  <Capability Min="254" Max="255">Iris Random pulse closing slow</Capability>
+ </Channel>
+ <Channel Name="Iris fine" Preset="ShutterIrisFine"/>
+ <Channel Name="Zoom" Default="128" Preset="BeamZoomBigSmall"/>
+ <Channel Name="Zoom fine" Default="128" Preset="BeamZoomFine"/>
+ <Channel Name="Focus" Default="128" Preset="BeamFocusFarNear"/>
+ <Channel Name="Focus fine" Default="128" Preset="BeamFocusFine"/>
+ <Channel Name="Framing shutters module rotation">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="127">Rotation from right (0°) to 60°</Capability>
+  <Capability Min="128" Max="128">Center</Capability>
+  <Capability Min="129" Max="255">Rotation from 60° to left (120°)</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 1-movement">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Movement from Outward to Inward</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 1-swivelling">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="127">Swivelling from -30° towards 0°</Capability>
+  <Capability Min="128" Max="128">0°</Capability>
+  <Capability Min="129" Max="255">Swivelling from 0° to +30°</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 2-movement">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Movement from Outward to Inward</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 2-swivelling">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="127">Swivelling from -30° towards 0°</Capability>
+  <Capability Min="128" Max="128">0°</Capability>
+  <Capability Min="129" Max="255">Swivelling from 0° to +30°</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 3-movement">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Movement from Outward to Inward</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 3-swivelling">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="127">Swivelling from -30° towards 0°</Capability>
+  <Capability Min="128" Max="128">0°</Capability>
+  <Capability Min="129" Max="255">Swivelling from 0° to +30°</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 4-movement">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Movement from Outward to Inward</Capability>
+ </Channel>
+ <Channel Name="Framing shutter 4-swivelling">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="127">Swivelling from -30° towards 0°</Capability>
+  <Capability Min="128" Max="128">0°</Capability>
+  <Capability Min="129" Max="255">Swivelling from 0° to +30°</Capability>
+ </Channel>
+ <Channel Name="Shutter / Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="31" Preset="ShutterClose">Shutter closed (Lamp power = 180W)</Capability>
+  <Capability Min="32" Max="63" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="64" Max="95" Preset="StrobeFreqRange" Res1="0" Res2="15">Strobe 0…15Hz</Capability>
+  <Capability Min="96" Max="127" Preset="ShutterOpen">Shutter open (Lamp power = 180W)</Capability>
+  <Capability Min="128" Max="143" Preset="RampUpSlowToFast">Ramp up strobe slow…fast</Capability>
+  <Capability Min="144" Max="159" Preset="RampDownFastToSlow">Ramp down strobe fast…slow</Capability>
+  <Capability Min="160" Max="191" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="192" Max="223" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="224" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer fine" Preset="IntensityDimmerFine"/>
+ <Mode Name="CMY">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Power/Special Functions</Channel>
+  <Channel Number="6">LED Frequency</Channel>
+  <Channel Number="7">LED Frequency Adjustment</Channel>
+  <Channel Number="8">Color Functions</Channel>
+  <Channel Number="9">CRI Selection</Channel>
+  <Channel Number="10">Virtual Color wheel</Channel>
+  <Channel Number="11">Cyan</Channel>
+  <Channel Number="12">Cyan fine</Channel>
+  <Channel Number="13">Magenta</Channel>
+  <Channel Number="14">Magenta fine</Channel>
+  <Channel Number="15">Yellow</Channel>
+  <Channel Number="16">Yellow fine</Channel>
+  <Channel Number="17">CTC</Channel>
+  <Channel Number="18">Green Correction</Channel>
+  <Channel Number="19">Color Mix Mode</Channel>
+  <Channel Number="20">Gobo Selection Rotation Speed</Channel>
+  <Channel Number="21">Rot. Gobo carousel/Framing shutters/Zoom/Focus/Iris/Frost/Prism time</Channel>
+  <Channel Number="22">Effect wheel positioning</Channel>
+  <Channel Number="23">Effect wheel rotation</Channel>
+  <Channel Number="24">Effect wheel animations</Channel>
+  <Channel Number="25">Rotating Gobo Wheel</Channel>
+  <Channel Number="26">Rotating Gobo Indexing</Channel>
+  <Channel Number="27">Rotating Gobo Indexing fine</Channel>
+  <Channel Number="28">Prism</Channel>
+  <Channel Number="29">Prism Rotation</Channel>
+  <Channel Number="30">Frost</Channel>
+  <Channel Number="31">Iris</Channel>
+  <Channel Number="32">Iris fine</Channel>
+  <Channel Number="33">Zoom</Channel>
+  <Channel Number="34">Zoom fine</Channel>
+  <Channel Number="35">Focus</Channel>
+  <Channel Number="36">Focus fine</Channel>
+  <Channel Number="37">Framing shutters module rotation</Channel>
+  <Channel Number="38">Framing shutter 1-movement</Channel>
+  <Channel Number="39">Framing shutter 1-swivelling</Channel>
+  <Channel Number="40">Framing shutter 2-movement</Channel>
+  <Channel Number="41">Framing shutter 2-swivelling</Channel>
+  <Channel Number="42">Framing shutter 3-movement</Channel>
+  <Channel Number="43">Framing shutter 3-swivelling</Channel>
+  <Channel Number="44">Framing shutter 4-movement</Channel>
+  <Channel Number="45">Framing shutter 4-swivelling</Channel>
+  <Channel Number="46">Shutter / Strobe</Channel>
+  <Channel Number="47">Dimmer</Channel>
+  <Channel Number="48">Dimmer fine</Channel>
+ </Mode>
+ <Mode Name="RGB">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Power/Special Functions</Channel>
+  <Channel Number="6">LED Frequency</Channel>
+  <Channel Number="7">LED Frequency Adjustment</Channel>
+  <Channel Number="8">Color Functions</Channel>
+  <Channel Number="9">CRI Selection</Channel>
+  <Channel Number="10">Virtual Color wheel</Channel>
+  <Channel Number="11">Red</Channel>
+  <Channel Number="12">Red fine</Channel>
+  <Channel Number="13">Green</Channel>
+  <Channel Number="14">Green fine</Channel>
+  <Channel Number="15">Blue</Channel>
+  <Channel Number="16">Blue fine</Channel>
+  <Channel Number="17">CTC</Channel>
+  <Channel Number="18">Green Correction</Channel>
+  <Channel Number="19">Color Mix Mode</Channel>
+  <Channel Number="20">Gobo Selection Rotation Speed</Channel>
+  <Channel Number="21">Rot. Gobo carousel/Framing shutters/Zoom/Focus/Iris/Frost/Prism time</Channel>
+  <Channel Number="22">Effect wheel positioning</Channel>
+  <Channel Number="23">Effect wheel rotation</Channel>
+  <Channel Number="24">Effect wheel animations</Channel>
+  <Channel Number="25">Rotating Gobo Wheel</Channel>
+  <Channel Number="26">Rotating Gobo Indexing</Channel>
+  <Channel Number="27">Rotating Gobo Indexing fine</Channel>
+  <Channel Number="28">Prism</Channel>
+  <Channel Number="29">Prism Rotation</Channel>
+  <Channel Number="30">Frost</Channel>
+  <Channel Number="31">Iris</Channel>
+  <Channel Number="32">Iris fine</Channel>
+  <Channel Number="33">Zoom</Channel>
+  <Channel Number="34">Zoom fine</Channel>
+  <Channel Number="35">Focus</Channel>
+  <Channel Number="36">Focus fine</Channel>
+  <Channel Number="37">Framing shutters module rotation</Channel>
+  <Channel Number="38">Framing shutter 1-movement</Channel>
+  <Channel Number="39">Framing shutter 1-swivelling</Channel>
+  <Channel Number="40">Framing shutter 2-movement</Channel>
+  <Channel Number="41">Framing shutter 2-swivelling</Channel>
+  <Channel Number="42">Framing shutter 3-movement</Channel>
+  <Channel Number="43">Framing shutter 3-swivelling</Channel>
+  <Channel Number="44">Framing shutter 4-movement</Channel>
+  <Channel Number="45">Framing shutter 4-swivelling</Channel>
+  <Channel Number="46">Shutter / Strobe</Channel>
+  <Channel Number="47">Dimmer</Channel>
+  <Channel Number="48">Dimmer fine</Channel>
+ </Mode>
+ <Mode Name="Reduced CMY">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Power/Special Functions</Channel>
+  <Channel Number="6">Color Functions</Channel>
+  <Channel Number="7">CRI Selection</Channel>
+  <Channel Number="8">Cyan</Channel>
+  <Channel Number="9">Magenta</Channel>
+  <Channel Number="10">Yellow</Channel>
+  <Channel Number="11">CTC</Channel>
+  <Channel Number="12">Effect wheel positioning</Channel>
+  <Channel Number="13">Effect wheel rotation</Channel>
+  <Channel Number="14">Rotating Gobo Wheel</Channel>
+  <Channel Number="15">Rotating Gobo Indexing</Channel>
+  <Channel Number="16">Prism</Channel>
+  <Channel Number="17">Prism Rotation</Channel>
+  <Channel Number="18">Frost</Channel>
+  <Channel Number="19">Iris</Channel>
+  <Channel Number="20">Zoom</Channel>
+  <Channel Number="21">Focus</Channel>
+  <Channel Number="22">Framing shutters module rotation</Channel>
+  <Channel Number="23">Framing shutter 1-movement</Channel>
+  <Channel Number="24">Framing shutter 1-swivelling</Channel>
+  <Channel Number="25">Framing shutter 2-movement</Channel>
+  <Channel Number="26">Framing shutter 2-swivelling</Channel>
+  <Channel Number="27">Framing shutter 3-movement</Channel>
+  <Channel Number="28">Framing shutter 3-swivelling</Channel>
+  <Channel Number="29">Framing shutter 4-movement</Channel>
+  <Channel Number="30">Framing shutter 4-swivelling</Channel>
+  <Channel Number="31">Shutter / Strobe</Channel>
+  <Channel Number="32">Dimmer</Channel>
+ </Mode>
+ <Mode Name="Reduced RGB">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Power/Special Functions</Channel>
+  <Channel Number="6">Color Functions</Channel>
+  <Channel Number="7">CRI Selection</Channel>
+  <Channel Number="8">Red</Channel>
+  <Channel Number="9">Green</Channel>
+  <Channel Number="10">Blue</Channel>
+  <Channel Number="11">CTC</Channel>
+  <Channel Number="12">Effect wheel positioning</Channel>
+  <Channel Number="13">Effect wheel rotation</Channel>
+  <Channel Number="14">Rotating Gobo Wheel</Channel>
+  <Channel Number="15">Rotating Gobo Indexing</Channel>
+  <Channel Number="16">Prism</Channel>
+  <Channel Number="17">Prism Rotation</Channel>
+  <Channel Number="18">Frost</Channel>
+  <Channel Number="19">Iris</Channel>
+  <Channel Number="20">Zoom</Channel>
+  <Channel Number="21">Focus</Channel>
+  <Channel Number="22">Framing shutters module rotation</Channel>
+  <Channel Number="23">Framing shutter 1-movement</Channel>
+  <Channel Number="24">Framing shutter 1-swivelling</Channel>
+  <Channel Number="25">Framing shutter 2-movement</Channel>
+  <Channel Number="26">Framing shutter 2-swivelling</Channel>
+  <Channel Number="27">Framing shutter 3-movement</Channel>
+  <Channel Number="28">Framing shutter 3-swivelling</Channel>
+  <Channel Number="29">Framing shutter 4-movement</Channel>
+  <Channel Number="30">Framing shutter 4-swivelling</Channel>
+  <Channel Number="31">Shutter / Strobe</Channel>
+  <Channel Number="32">Dimmer</Channel>
+ </Mode>
+ <Mode Name="RGBA + Light Green">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Power/Special Functions</Channel>
+  <Channel Number="6">LED Frequency</Channel>
+  <Channel Number="7">LED Frequency Adjustment</Channel>
+  <Channel Number="8">Color Functions</Channel>
+  <Channel Number="9">CRI Selection</Channel>
+  <Channel Number="10">Virtual Color wheel</Channel>
+  <Channel Number="11">Red</Channel>
+  <Channel Number="12">Red fine</Channel>
+  <Channel Number="13">Green</Channel>
+  <Channel Number="14">Green fine</Channel>
+  <Channel Number="15">Blue</Channel>
+  <Channel Number="16">Blue fine</Channel>
+  <Channel Number="17">Amber</Channel>
+  <Channel Number="18">Amber fine</Channel>
+  <Channel Number="19">Light Green</Channel>
+  <Channel Number="20">Light Green fine</Channel>
+  <Channel Number="21">CTC</Channel>
+  <Channel Number="22">Green Correction</Channel>
+  <Channel Number="23">Color Mix Mode</Channel>
+  <Channel Number="24">Gobo Selection Rotation Speed</Channel>
+  <Channel Number="25">Rot. Gobo carousel/Framing shutters/Zoom/Focus/Iris/Frost/Prism time</Channel>
+  <Channel Number="26">Effect wheel positioning</Channel>
+  <Channel Number="27">Effect wheel rotation</Channel>
+  <Channel Number="28">Effect wheel animations</Channel>
+  <Channel Number="29">Rotating Gobo Wheel</Channel>
+  <Channel Number="30">Rotating Gobo Indexing</Channel>
+  <Channel Number="31">Rotating Gobo Indexing fine</Channel>
+  <Channel Number="32">Prism</Channel>
+  <Channel Number="33">Prism Rotation</Channel>
+  <Channel Number="34">Frost</Channel>
+  <Channel Number="35">Iris</Channel>
+  <Channel Number="36">Iris fine</Channel>
+  <Channel Number="37">Zoom</Channel>
+  <Channel Number="38">Zoom fine</Channel>
+  <Channel Number="39">Focus</Channel>
+  <Channel Number="40">Focus fine</Channel>
+  <Channel Number="41">Framing shutters module rotation</Channel>
+  <Channel Number="42">Framing shutter 1-movement</Channel>
+  <Channel Number="43">Framing shutter 1-swivelling</Channel>
+  <Channel Number="44">Framing shutter 2-movement</Channel>
+  <Channel Number="45">Framing shutter 2-swivelling</Channel>
+  <Channel Number="46">Framing shutter 3-movement</Channel>
+  <Channel Number="47">Framing shutter 3-swivelling</Channel>
+  <Channel Number="48">Framing shutter 4-movement</Channel>
+  <Channel Number="49">Framing shutter 4-swivelling</Channel>
+  <Channel Number="50">Shutter / Strobe</Channel>
+  <Channel Number="51">Dimmer</Channel>
+  <Channel Number="52">Dimmer fine</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="12600" ColourTemperature="0"/>
+  <Dimensions Weight="24.3" Width="726" Height="400" Depth="258"/>
+  <Lens Name="Other" DegreesMin="7" DegreesMax="49"/>
+  <Focus Type="Head" PanMax="540" TiltMax="265"/>
+  <Technical DmxConnector="3-pin and 5-pin" PowerConsumption="440"/>
+ </Physical>
+</FixtureDefinition>

@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/showlite/lb-4390</Name>
+  <Version>1.3.2</Version>
+  <Author>Hannes Rüger</Author>
+ </Creator>
+ <Manufacturer>Showlite</Manufacturer>
+ <Model>LB-4390</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Mode" Default="10">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">Intensity off (Blackout)</Capability>
+  <Capability Min="10" Max="50">Auto PAR Show</Capability>
+  <Capability Min="51" Max="90" Preset="Alias">
+   Auto LED Flash Show
+   <Alias Mode="3ch" Channel="Auto PAR Show" With="Auto LED Flash Show"/>
+  </Capability>
+  <Capability Min="91" Max="130" Preset="Alias">
+   Mix Auto Show
+   <Alias Mode="3ch" Channel="Auto PAR Show" With="Mix Auto Show"/>
+  </Capability>
+  <Capability Min="131" Max="170" Preset="Alias">
+   Sound PAR Show
+   <Alias Mode="3ch" Channel="Auto PAR Show" With="Sound PAR Show"/>
+  </Capability>
+  <Capability Min="171" Max="210" Preset="Alias">
+   Sound LED Flash Show
+   <Alias Mode="3ch" Channel="Auto PAR Show" With="Sound LED Flash Show"/>
+  </Capability>
+  <Capability Min="211" Max="255" Preset="Alias">
+   Mix Sound Show
+   <Alias Mode="3ch" Channel="Auto PAR Show" With="Mix Sound Show"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Auto PAR Show">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="14">Auto PAR Show 1</Capability>
+  <Capability Min="15" Max="29">Auto PAR Show 2</Capability>
+  <Capability Min="30" Max="44">Auto PAR Show 3</Capability>
+  <Capability Min="45" Max="59">Auto PAR Show 4</Capability>
+  <Capability Min="60" Max="74">Auto PAR Show 5</Capability>
+  <Capability Min="75" Max="89">Auto PAR Show 6</Capability>
+  <Capability Min="90" Max="104">Auto PAR Show 7</Capability>
+  <Capability Min="105" Max="119">Auto PAR Show 8</Capability>
+  <Capability Min="120" Max="134">Auto PAR Show 9</Capability>
+  <Capability Min="135" Max="149">Auto PAR Show 10</Capability>
+  <Capability Min="150" Max="164">Auto PAR Show 11</Capability>
+  <Capability Min="165" Max="179">Auto PAR Show 12</Capability>
+  <Capability Min="180" Max="194">Auto PAR Show 13</Capability>
+  <Capability Min="195" Max="209">Auto PAR Show 14</Capability>
+  <Capability Min="210" Max="224">Auto PAR Show 15</Capability>
+  <Capability Min="225" Max="239">Auto PAR Show 16</Capability>
+  <Capability Min="240" Max="255">Auto PAR Show 17</Capability>
+ </Channel>
+ <Channel Name="Auto LED Flash Show">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="24">Auto LED Flash Show 1</Capability>
+  <Capability Min="25" Max="49">Auto LED Flash Show 2</Capability>
+  <Capability Min="50" Max="74">Auto LED Flash Show 3</Capability>
+  <Capability Min="75" Max="99">Auto LED Flash Show 4</Capability>
+  <Capability Min="100" Max="124">Auto LED Flash Show 5</Capability>
+  <Capability Min="125" Max="149">Auto LED Flash Show 6</Capability>
+  <Capability Min="150" Max="174">Auto LED Flash Show 7</Capability>
+  <Capability Min="175" Max="199">Auto LED Flash Show 8</Capability>
+  <Capability Min="200" Max="224">Auto LED Flash Show 9</Capability>
+  <Capability Min="225" Max="255">Auto LED Flash Show 10</Capability>
+ </Channel>
+ <Channel Name="Mix Auto Show">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="99">Mix Auto Show 1</Capability>
+  <Capability Min="100" Max="199">Mix Auto Show 2</Capability>
+  <Capability Min="200" Max="255">Mix Auto Show 3</Capability>
+ </Channel>
+ <Channel Name="Sound PAR Show">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="19">Sound PAR Show 1</Capability>
+  <Capability Min="20" Max="39">Sound PAR Show 2</Capability>
+  <Capability Min="40" Max="59">Sound PAR Show 3</Capability>
+  <Capability Min="60" Max="79">Sound PAR Show 4</Capability>
+  <Capability Min="80" Max="99">Sound PAR Show 5</Capability>
+  <Capability Min="100" Max="119">Sound PAR Show 6</Capability>
+  <Capability Min="120" Max="139">Sound PAR Show 7</Capability>
+  <Capability Min="140" Max="159">Sound PAR Show 8</Capability>
+  <Capability Min="160" Max="179">Sound PAR Show 9</Capability>
+  <Capability Min="180" Max="199">Sound PAR Show 10</Capability>
+  <Capability Min="200" Max="219">Sound PAR Show 11</Capability>
+  <Capability Min="220" Max="255">Sound PAR Show 12</Capability>
+ </Channel>
+ <Channel Name="Sound LED Flash Show">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="24">Sound LED Flash Show 1</Capability>
+  <Capability Min="25" Max="49">Sound LED Flash Show 2</Capability>
+  <Capability Min="50" Max="74">Sound LED Flash Show 3</Capability>
+  <Capability Min="75" Max="99">Sound LED Flash Show 4</Capability>
+  <Capability Min="100" Max="124">Sound LED Flash Show 5</Capability>
+  <Capability Min="125" Max="149">Sound LED Flash Show 6</Capability>
+  <Capability Min="150" Max="174">Sound LED Flash Show 7</Capability>
+  <Capability Min="175" Max="199">Sound LED Flash Show 8</Capability>
+  <Capability Min="200" Max="224">Sound LED Flash Show 9</Capability>
+  <Capability Min="225" Max="255">Sound LED Flash Show 10</Capability>
+ </Channel>
+ <Channel Name="Mix Sound Show">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="99">Mix Sound Show 1</Capability>
+  <Capability Min="100" Max="199">Mix Sound Show 2</Capability>
+  <Capability Min="200" Max="255">Mix Sound Show 3</Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Dimmer / Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="191">Intensity off…bright</Capability>
+  <Capability Min="192" Max="200">Strobe sound-controlled (PAR LEDs)</Capability>
+  <Capability Min="201" Max="249" Preset="StrobeSlowToFast">Strobe slow…fast (PAR LEDs)</Capability>
+  <Capability Min="250" Max="255">Intensity bright (All on)</Capability>
+ </Channel>
+ <Channel Name="Red PAR 1" Preset="IntensityRed"/>
+ <Channel Name="Red PAR 2" Preset="IntensityRed"/>
+ <Channel Name="Red PAR 3" Preset="IntensityRed"/>
+ <Channel Name="Red PAR 4" Preset="IntensityRed"/>
+ <Channel Name="Red PAR LEDs" Preset="IntensityRed"/>
+ <Channel Name="Green PAR 1" Preset="IntensityGreen"/>
+ <Channel Name="Green PAR 2" Preset="IntensityGreen"/>
+ <Channel Name="Green PAR 3" Preset="IntensityGreen"/>
+ <Channel Name="Green PAR 4" Preset="IntensityGreen"/>
+ <Channel Name="Green PAR LEDs" Preset="IntensityGreen"/>
+ <Channel Name="Blue PAR 1" Preset="IntensityBlue"/>
+ <Channel Name="Blue PAR 2" Preset="IntensityBlue"/>
+ <Channel Name="Blue PAR 3" Preset="IntensityBlue"/>
+ <Channel Name="Blue PAR 4" Preset="IntensityBlue"/>
+ <Channel Name="Blue PAR LEDs" Preset="IntensityBlue"/>
+ <Channel Name="Dimmer PAR 1" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer PAR 2" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer PAR 3" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer PAR 4" Preset="IntensityDimmer"/>
+ <Channel Name="Strobe PAR 1">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Strobe PAR 2">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Strobe PAR 3">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Strobe PAR 4">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Flash 1 Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Flash 2 Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Flash 3 Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Flash 4 Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="3" Max="255" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+ </Channel>
+ <Channel Name="Flash LEDs Sound Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="2" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="3" Max="255">Strobe sound-controlled</Capability>
+ </Channel>
+ <Mode Name="3ch">
+  <Channel Number="0">Mode</Channel>
+  <Channel Number="1">Auto PAR Show</Channel>
+  <Channel Number="2">Program Speed</Channel>
+ </Mode>
+ <Mode Name="5ch">
+  <Channel Number="0">Red PAR LEDs</Channel>
+  <Channel Number="1">Green PAR LEDs</Channel>
+  <Channel Number="2">Blue PAR LEDs</Channel>
+  <Channel Number="3">Dimmer / Strobe</Channel>
+  <Channel Number="4">Flash LEDs Sound Strobe</Channel>
+  <Head>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="12ch">
+  <Channel Number="0">Red PAR 1</Channel>
+  <Channel Number="1">Green PAR 1</Channel>
+  <Channel Number="2">Blue PAR 1</Channel>
+  <Channel Number="3">Red PAR 2</Channel>
+  <Channel Number="4">Green PAR 2</Channel>
+  <Channel Number="5">Blue PAR 2</Channel>
+  <Channel Number="6">Red PAR 3</Channel>
+  <Channel Number="7">Green PAR 3</Channel>
+  <Channel Number="8">Blue PAR 3</Channel>
+  <Channel Number="9">Red PAR 4</Channel>
+  <Channel Number="10">Green PAR 4</Channel>
+  <Channel Number="11">Blue PAR 4</Channel>
+  <Head/>
+  <Head/>
+  <Head/>
+  <Head/>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+  </Head>
+  <Head>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+  </Head>
+  <Head>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="12ch (LED on)">
+  <Channel Number="0">Red PAR 1</Channel>
+  <Channel Number="1">Green PAR 1</Channel>
+  <Channel Number="2">Blue PAR 1</Channel>
+  <Channel Number="3">Red PAR 2</Channel>
+  <Channel Number="4">Green PAR 2</Channel>
+  <Channel Number="5">Blue PAR 2</Channel>
+  <Channel Number="6">Red PAR 3</Channel>
+  <Channel Number="7">Green PAR 3</Channel>
+  <Channel Number="8">Blue PAR 3</Channel>
+  <Channel Number="9">Red PAR 4</Channel>
+  <Channel Number="10">Green PAR 4</Channel>
+  <Channel Number="11">Blue PAR 4</Channel>
+  <Head/>
+  <Head/>
+  <Head/>
+  <Head/>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+  </Head>
+  <Head>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+  </Head>
+  <Head>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="24ch">
+  <Channel Number="0">Red PAR 1</Channel>
+  <Channel Number="1">Green PAR 1</Channel>
+  <Channel Number="2">Blue PAR 1</Channel>
+  <Channel Number="3">Dimmer PAR 1</Channel>
+  <Channel Number="4">Strobe PAR 1</Channel>
+  <Channel Number="5">Red PAR 2</Channel>
+  <Channel Number="6">Green PAR 2</Channel>
+  <Channel Number="7">Blue PAR 2</Channel>
+  <Channel Number="8">Dimmer PAR 2</Channel>
+  <Channel Number="9">Strobe PAR 2</Channel>
+  <Channel Number="10">Red PAR 3</Channel>
+  <Channel Number="11">Green PAR 3</Channel>
+  <Channel Number="12">Blue PAR 3</Channel>
+  <Channel Number="13">Dimmer PAR 3</Channel>
+  <Channel Number="14">Strobe PAR 3</Channel>
+  <Channel Number="15">Red PAR 4</Channel>
+  <Channel Number="16">Green PAR 4</Channel>
+  <Channel Number="17">Blue PAR 4</Channel>
+  <Channel Number="18">Dimmer PAR 4</Channel>
+  <Channel Number="19">Strobe PAR 4</Channel>
+  <Channel Number="20">Flash 1 Strobe</Channel>
+  <Channel Number="21">Flash 2 Strobe</Channel>
+  <Channel Number="22">Flash 3 Strobe</Channel>
+  <Channel Number="23">Flash 4 Strobe</Channel>
+  <Head>
+   <Channel>20</Channel>
+  </Head>
+  <Head>
+   <Channel>21</Channel>
+  </Head>
+  <Head>
+   <Channel>22</Channel>
+  </Head>
+  <Head>
+   <Channel>23</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+  </Head>
+  <Head>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+  </Head>
+  <Head>
+   <Channel>15</Channel>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="12× 9W RGB LEDs, 4× 1W white LEDs" Lumens="100" ColourTemperature="0"/>
+  <Dimensions Weight="10.2" Width="1032" Height="235" Depth="71"/>
+  <Lens Name="Other" DegreesMin="15" DegreesMax="15"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="4" Height="2"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="84"/>
+ </Physical>
+</FixtureDefinition>

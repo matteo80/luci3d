@@ -1,0 +1,1299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/gruft/pixel-tube</Name>
+  <Version>1.3.2</Version>
+  <Author>Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Gruft</Manufacturer>
+ <Model>Pixel Tube</Model>
+ <Type>LED Bar (Pixels)</Type>
+ <Channel Name="Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Color Temperature">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="29">Color temperature default</Capability>
+  <Capability Min="30" Max="54">Color temperature 1900K (Candle)</Capability>
+  <Capability Min="55" Max="79">Color temperature 2600K (Tungsten 40W)</Capability>
+  <Capability Min="80" Max="104">Color temperature 2850K (Tungsten 100W)</Capability>
+  <Capability Min="105" Max="129">Color temperature 3200K (Halogen)</Capability>
+  <Capability Min="130" Max="154">Color temperature 5200K (Carbon Arc)</Capability>
+  <Capability Min="155" Max="179">Color temperature 5400K (High Noon Sun)</Capability>
+  <Capability Min="180" Max="204">Color temperature 6000K (Direct Sunlight)</Capability>
+  <Capability Min="205" Max="229">Color temperature 7000K (Overcast Sky)</Capability>
+  <Capability Min="230" Max="255">Color temperature 20000K (Clear Blue Sky)</Capability>
+ </Channel>
+ <Channel Name="Pixel Control">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="63">RGB (default orientation)</Capability>
+  <Capability Min="64" Max="127">HSV (default orientation)</Capability>
+  <Capability Min="128" Max="191">RGB (reverse orientation)</Capability>
+  <Capability Min="192" Max="255">HSV (reverse orientation)</Capability>
+ </Channel>
+ <Channel Name="Auto Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="19" Preset="Alias">
+   Static
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="20" Max="22" Preset="Alias">
+   Blink
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="23" Max="25" Preset="Alias">
+   Breath
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="26" Max="28" Preset="Alias">
+   Color Wipe
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="29" Max="31" Preset="Alias">
+   Color Wipe Inverse
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="32" Max="34" Preset="Alias">
+   Color Wipe Reverse
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="35" Max="37" Preset="Alias">
+   Color Wipe Reverse Inverse
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="38" Max="40" Preset="Alias">
+   Color Wipe Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="41" Max="43" Preset="Alias">
+   Random Color
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="44" Max="46" Preset="Alias">
+   Single Dynamic
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="47" Max="49" Preset="Alias">
+   Multi Dynamic
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="50" Max="52" Preset="Alias">
+   Rainbow
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="53" Max="55" Preset="Alias">
+   Rainbow Cycle
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="56" Max="58" Preset="Alias">
+   Scan
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="59" Max="61" Preset="Alias">
+   Dual Scan
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="62" Max="64" Preset="Alias">
+   Fade
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="65" Max="67" Preset="Alias">
+   Theater Chase
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="68" Max="70" Preset="Alias">
+   Theater Chase Rainbow
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="71" Max="73" Preset="Alias">
+   Running Lights
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="74" Max="76" Preset="Alias">
+   Twinkle
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="77" Max="79" Preset="Alias">
+   Twinkle Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="80" Max="82" Preset="Alias">
+   Twinkle Fade
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="83" Max="85" Preset="Alias">
+   Twinkle Fade Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="86" Max="88" Preset="Alias">
+   Sparkle
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="89" Max="91" Preset="Alias">
+   Flash Sparkle
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="92" Max="94" Preset="Alias">
+   Hyper Sparkle
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="95" Max="97" Preset="Alias">
+   Strobe
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="98" Max="100" Preset="Alias">
+   Strobe Rainbow
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="101" Max="103" Preset="Alias">
+   Multi Strobe
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="104" Max="106" Preset="Alias">
+   Blink Rainbow
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="107" Max="109" Preset="Alias">
+   Chase White
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="110" Max="112" Preset="Alias">
+   Chase Color
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="113" Max="115" Preset="Alias">
+   Chase Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="116" Max="118" Preset="Alias">
+   Chase Rainbow
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="119" Max="121" Preset="Alias">
+   Chase Flash
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="122" Max="124" Preset="Alias">
+   Chase Flash Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="125" Max="127" Preset="Alias">
+   Chase Rainbow White
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="128" Max="130" Preset="Alias">
+   Chase Blackout
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="131" Max="133" Preset="Alias">
+   Chase Blackout Rainbow
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="134" Max="136" Preset="Alias">
+   Color Sweep Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="137" Max="139" Preset="Alias">
+   Running Color
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="140" Max="142" Preset="Alias">
+   Running Red Blue
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="143" Max="145" Preset="Alias">
+   Running Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="146" Max="148" Preset="Alias">
+   Larson Scanner
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="149" Max="151" Preset="Alias">
+   Comet
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="152" Max="154" Preset="Alias">
+   Fireworks
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="155" Max="157" Preset="Alias">
+   Fireworks Random
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="158" Max="160" Preset="Alias">
+   Merry Christmas
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="161" Max="163" Preset="Alias">
+   Fire Flicker
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="164" Max="166" Preset="Alias">
+   Fire Flicker (soft)
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="167" Max="169" Preset="Alias">
+   Fire Flicker (intense)
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="170" Max="172" Preset="Alias">
+   Circus Combustus
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="173" Max="175" Preset="Alias">
+   Halloween
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="176" Max="178" Preset="Alias">
+   Bicolor Chase
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="Effect Color 3 Red"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="Effect Color 3 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="Effect Color 3 Blue"/>
+  </Capability>
+  <Capability Min="179" Max="181" Preset="Alias">
+   Tricolor Chase
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="Effect Color 2 Red"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="Effect Color 2 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="Effect Color 2 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="Effect Color 3 Red"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="Effect Color 3 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="Effect Color 3 Blue"/>
+  </Capability>
+  <Capability Min="182" Max="184" Preset="Alias">
+   ICU
+   <Alias Mode="Pixel" Channel="Red 1" With="Effect Color 1 Red"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="Effect Color 1 Green"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="Effect Color 1 Blue"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+  <Capability Min="185" Max="255" Preset="Alias">
+   Reserved
+   <Alias Mode="Pixel" Channel="Red 1" With="No Function 7"/>
+   <Alias Mode="Pixel" Channel="Green 1" With="No Function 8"/>
+   <Alias Mode="Pixel" Channel="Blue 1" With="No Function 9"/>
+   <Alias Mode="Pixel" Channel="Red 2" With="No Function"/>
+   <Alias Mode="Pixel" Channel="Green 2" With="No Function 2"/>
+   <Alias Mode="Pixel" Channel="Blue 2" With="No Function 3"/>
+   <Alias Mode="Pixel" Channel="Red 3" With="No Function 4"/>
+   <Alias Mode="Pixel" Channel="Green 3" With="No Function 5"/>
+   <Alias Mode="Pixel" Channel="Blue 3" With="No Function 6"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="245" Preset="FastToSlow">Effect speed fast…slow</Capability>
+  <Capability Min="246" Max="255">Effect speed stop</Capability>
+ </Channel>
+ <Channel Name="Effect Color 1 Red" Preset="IntensityRed"/>
+ <Channel Name="Effect Color 1 Green" Preset="IntensityGreen"/>
+ <Channel Name="Effect Color 1 Blue" Preset="IntensityBlue"/>
+ <Channel Name="Effect Color 2 Red" Preset="IntensityRed"/>
+ <Channel Name="Effect Color 2 Green" Preset="IntensityGreen"/>
+ <Channel Name="Effect Color 2 Blue" Preset="IntensityBlue"/>
+ <Channel Name="Effect Color 3 Red" Preset="IntensityRed"/>
+ <Channel Name="Effect Color 3 Green" Preset="IntensityGreen"/>
+ <Channel Name="Effect Color 3 Blue" Preset="IntensityBlue"/>
+ <Channel Name="No Function" Preset="NoFunction"/>
+ <Channel Name="No Function 2" Preset="NoFunction"/>
+ <Channel Name="No Function 3" Preset="NoFunction"/>
+ <Channel Name="No Function 4" Preset="NoFunction"/>
+ <Channel Name="No Function 5" Preset="NoFunction"/>
+ <Channel Name="No Function 6" Preset="NoFunction"/>
+ <Channel Name="No Function 7" Preset="NoFunction"/>
+ <Channel Name="No Function 8" Preset="NoFunction"/>
+ <Channel Name="No Function 9" Preset="NoFunction"/>
+ <Channel Name="Intensity 1">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 2">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 3">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 4">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 5">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 6">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 7">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 8">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 9">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 10">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 11">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 12">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 13">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 14">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 15">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 16">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 17">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 18">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 19">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 20">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 21">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 22">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 23">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 24">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 25">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 26">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 27">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 28">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 29">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Intensity 30">
+  <Group Byte="0">Intensity</Group>
+  <Colour>Generic</Colour>
+  <Capability Min="0" Max="255">Intensity bright…off</Capability>
+ </Channel>
+ <Channel Name="Red 1" Preset="IntensityRed"/>
+ <Channel Name="Red 2" Preset="IntensityRed"/>
+ <Channel Name="Red 3" Preset="IntensityRed"/>
+ <Channel Name="Red 4" Preset="IntensityRed"/>
+ <Channel Name="Red 5" Preset="IntensityRed"/>
+ <Channel Name="Red 6" Preset="IntensityRed"/>
+ <Channel Name="Red 7" Preset="IntensityRed"/>
+ <Channel Name="Red 8" Preset="IntensityRed"/>
+ <Channel Name="Red 9" Preset="IntensityRed"/>
+ <Channel Name="Red 10" Preset="IntensityRed"/>
+ <Channel Name="Red 11" Preset="IntensityRed"/>
+ <Channel Name="Red 12" Preset="IntensityRed"/>
+ <Channel Name="Red 13" Preset="IntensityRed"/>
+ <Channel Name="Red 14" Preset="IntensityRed"/>
+ <Channel Name="Red 15" Preset="IntensityRed"/>
+ <Channel Name="Red 16" Preset="IntensityRed"/>
+ <Channel Name="Red 17" Preset="IntensityRed"/>
+ <Channel Name="Red 18" Preset="IntensityRed"/>
+ <Channel Name="Red 19" Preset="IntensityRed"/>
+ <Channel Name="Red 20" Preset="IntensityRed"/>
+ <Channel Name="Red 21" Preset="IntensityRed"/>
+ <Channel Name="Red 22" Preset="IntensityRed"/>
+ <Channel Name="Red 23" Preset="IntensityRed"/>
+ <Channel Name="Red 24" Preset="IntensityRed"/>
+ <Channel Name="Red 25" Preset="IntensityRed"/>
+ <Channel Name="Red 26" Preset="IntensityRed"/>
+ <Channel Name="Red 27" Preset="IntensityRed"/>
+ <Channel Name="Red 28" Preset="IntensityRed"/>
+ <Channel Name="Red 29" Preset="IntensityRed"/>
+ <Channel Name="Red 30" Preset="IntensityRed"/>
+ <Channel Name="Green 1" Preset="IntensityGreen"/>
+ <Channel Name="Green 2" Preset="IntensityGreen"/>
+ <Channel Name="Green 3" Preset="IntensityGreen"/>
+ <Channel Name="Green 4" Preset="IntensityGreen"/>
+ <Channel Name="Green 5" Preset="IntensityGreen"/>
+ <Channel Name="Green 6" Preset="IntensityGreen"/>
+ <Channel Name="Green 7" Preset="IntensityGreen"/>
+ <Channel Name="Green 8" Preset="IntensityGreen"/>
+ <Channel Name="Green 9" Preset="IntensityGreen"/>
+ <Channel Name="Green 10" Preset="IntensityGreen"/>
+ <Channel Name="Green 11" Preset="IntensityGreen"/>
+ <Channel Name="Green 12" Preset="IntensityGreen"/>
+ <Channel Name="Green 13" Preset="IntensityGreen"/>
+ <Channel Name="Green 14" Preset="IntensityGreen"/>
+ <Channel Name="Green 15" Preset="IntensityGreen"/>
+ <Channel Name="Green 16" Preset="IntensityGreen"/>
+ <Channel Name="Green 17" Preset="IntensityGreen"/>
+ <Channel Name="Green 18" Preset="IntensityGreen"/>
+ <Channel Name="Green 19" Preset="IntensityGreen"/>
+ <Channel Name="Green 20" Preset="IntensityGreen"/>
+ <Channel Name="Green 21" Preset="IntensityGreen"/>
+ <Channel Name="Green 22" Preset="IntensityGreen"/>
+ <Channel Name="Green 23" Preset="IntensityGreen"/>
+ <Channel Name="Green 24" Preset="IntensityGreen"/>
+ <Channel Name="Green 25" Preset="IntensityGreen"/>
+ <Channel Name="Green 26" Preset="IntensityGreen"/>
+ <Channel Name="Green 27" Preset="IntensityGreen"/>
+ <Channel Name="Green 28" Preset="IntensityGreen"/>
+ <Channel Name="Green 29" Preset="IntensityGreen"/>
+ <Channel Name="Green 30" Preset="IntensityGreen"/>
+ <Channel Name="Blue 1" Preset="IntensityBlue"/>
+ <Channel Name="Blue 2" Preset="IntensityBlue"/>
+ <Channel Name="Blue 3" Preset="IntensityBlue"/>
+ <Channel Name="Blue 4" Preset="IntensityBlue"/>
+ <Channel Name="Blue 5" Preset="IntensityBlue"/>
+ <Channel Name="Blue 6" Preset="IntensityBlue"/>
+ <Channel Name="Blue 7" Preset="IntensityBlue"/>
+ <Channel Name="Blue 8" Preset="IntensityBlue"/>
+ <Channel Name="Blue 9" Preset="IntensityBlue"/>
+ <Channel Name="Blue 10" Preset="IntensityBlue"/>
+ <Channel Name="Blue 11" Preset="IntensityBlue"/>
+ <Channel Name="Blue 12" Preset="IntensityBlue"/>
+ <Channel Name="Blue 13" Preset="IntensityBlue"/>
+ <Channel Name="Blue 14" Preset="IntensityBlue"/>
+ <Channel Name="Blue 15" Preset="IntensityBlue"/>
+ <Channel Name="Blue 16" Preset="IntensityBlue"/>
+ <Channel Name="Blue 17" Preset="IntensityBlue"/>
+ <Channel Name="Blue 18" Preset="IntensityBlue"/>
+ <Channel Name="Blue 19" Preset="IntensityBlue"/>
+ <Channel Name="Blue 20" Preset="IntensityBlue"/>
+ <Channel Name="Blue 21" Preset="IntensityBlue"/>
+ <Channel Name="Blue 22" Preset="IntensityBlue"/>
+ <Channel Name="Blue 23" Preset="IntensityBlue"/>
+ <Channel Name="Blue 24" Preset="IntensityBlue"/>
+ <Channel Name="Blue 25" Preset="IntensityBlue"/>
+ <Channel Name="Blue 26" Preset="IntensityBlue"/>
+ <Channel Name="Blue 27" Preset="IntensityBlue"/>
+ <Channel Name="Blue 28" Preset="IntensityBlue"/>
+ <Channel Name="Blue 29" Preset="IntensityBlue"/>
+ <Channel Name="Blue 30" Preset="IntensityBlue"/>
+ <Mode Name="Pixel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Color Temperature</Channel>
+  <Channel Number="2">Pixel Control</Channel>
+  <Channel Number="3">Auto Programs</Channel>
+  <Channel Number="4">Program Speed</Channel>
+  <Channel Number="5">Intensity 1</Channel>
+  <Channel Number="6">Red 1</Channel>
+  <Channel Number="7">Green 1</Channel>
+  <Channel Number="8">Blue 1</Channel>
+  <Channel Number="9">Intensity 2</Channel>
+  <Channel Number="10">Red 2</Channel>
+  <Channel Number="11">Green 2</Channel>
+  <Channel Number="12">Blue 2</Channel>
+  <Channel Number="13">Intensity 3</Channel>
+  <Channel Number="14">Red 3</Channel>
+  <Channel Number="15">Green 3</Channel>
+  <Channel Number="16">Blue 3</Channel>
+  <Channel Number="17">Intensity 4</Channel>
+  <Channel Number="18">Red 4</Channel>
+  <Channel Number="19">Green 4</Channel>
+  <Channel Number="20">Blue 4</Channel>
+  <Channel Number="21">Intensity 5</Channel>
+  <Channel Number="22">Red 5</Channel>
+  <Channel Number="23">Green 5</Channel>
+  <Channel Number="24">Blue 5</Channel>
+  <Channel Number="25">Intensity 6</Channel>
+  <Channel Number="26">Red 6</Channel>
+  <Channel Number="27">Green 6</Channel>
+  <Channel Number="28">Blue 6</Channel>
+  <Channel Number="29">Intensity 7</Channel>
+  <Channel Number="30">Red 7</Channel>
+  <Channel Number="31">Green 7</Channel>
+  <Channel Number="32">Blue 7</Channel>
+  <Channel Number="33">Intensity 8</Channel>
+  <Channel Number="34">Red 8</Channel>
+  <Channel Number="35">Green 8</Channel>
+  <Channel Number="36">Blue 8</Channel>
+  <Channel Number="37">Intensity 9</Channel>
+  <Channel Number="38">Red 9</Channel>
+  <Channel Number="39">Green 9</Channel>
+  <Channel Number="40">Blue 9</Channel>
+  <Channel Number="41">Intensity 10</Channel>
+  <Channel Number="42">Red 10</Channel>
+  <Channel Number="43">Green 10</Channel>
+  <Channel Number="44">Blue 10</Channel>
+  <Channel Number="45">Intensity 11</Channel>
+  <Channel Number="46">Red 11</Channel>
+  <Channel Number="47">Green 11</Channel>
+  <Channel Number="48">Blue 11</Channel>
+  <Channel Number="49">Intensity 12</Channel>
+  <Channel Number="50">Red 12</Channel>
+  <Channel Number="51">Green 12</Channel>
+  <Channel Number="52">Blue 12</Channel>
+  <Channel Number="53">Intensity 13</Channel>
+  <Channel Number="54">Red 13</Channel>
+  <Channel Number="55">Green 13</Channel>
+  <Channel Number="56">Blue 13</Channel>
+  <Channel Number="57">Intensity 14</Channel>
+  <Channel Number="58">Red 14</Channel>
+  <Channel Number="59">Green 14</Channel>
+  <Channel Number="60">Blue 14</Channel>
+  <Channel Number="61">Intensity 15</Channel>
+  <Channel Number="62">Red 15</Channel>
+  <Channel Number="63">Green 15</Channel>
+  <Channel Number="64">Blue 15</Channel>
+  <Channel Number="65">Intensity 16</Channel>
+  <Channel Number="66">Red 16</Channel>
+  <Channel Number="67">Green 16</Channel>
+  <Channel Number="68">Blue 16</Channel>
+  <Channel Number="69">Intensity 17</Channel>
+  <Channel Number="70">Red 17</Channel>
+  <Channel Number="71">Green 17</Channel>
+  <Channel Number="72">Blue 17</Channel>
+  <Channel Number="73">Intensity 18</Channel>
+  <Channel Number="74">Red 18</Channel>
+  <Channel Number="75">Green 18</Channel>
+  <Channel Number="76">Blue 18</Channel>
+  <Channel Number="77">Intensity 19</Channel>
+  <Channel Number="78">Red 19</Channel>
+  <Channel Number="79">Green 19</Channel>
+  <Channel Number="80">Blue 19</Channel>
+  <Channel Number="81">Intensity 20</Channel>
+  <Channel Number="82">Red 20</Channel>
+  <Channel Number="83">Green 20</Channel>
+  <Channel Number="84">Blue 20</Channel>
+  <Channel Number="85">Intensity 21</Channel>
+  <Channel Number="86">Red 21</Channel>
+  <Channel Number="87">Green 21</Channel>
+  <Channel Number="88">Blue 21</Channel>
+  <Channel Number="89">Intensity 22</Channel>
+  <Channel Number="90">Red 22</Channel>
+  <Channel Number="91">Green 22</Channel>
+  <Channel Number="92">Blue 22</Channel>
+  <Channel Number="93">Intensity 23</Channel>
+  <Channel Number="94">Red 23</Channel>
+  <Channel Number="95">Green 23</Channel>
+  <Channel Number="96">Blue 23</Channel>
+  <Channel Number="97">Intensity 24</Channel>
+  <Channel Number="98">Red 24</Channel>
+  <Channel Number="99">Green 24</Channel>
+  <Channel Number="100">Blue 24</Channel>
+  <Channel Number="101">Intensity 25</Channel>
+  <Channel Number="102">Red 25</Channel>
+  <Channel Number="103">Green 25</Channel>
+  <Channel Number="104">Blue 25</Channel>
+  <Channel Number="105">Intensity 26</Channel>
+  <Channel Number="106">Red 26</Channel>
+  <Channel Number="107">Green 26</Channel>
+  <Channel Number="108">Blue 26</Channel>
+  <Channel Number="109">Intensity 27</Channel>
+  <Channel Number="110">Red 27</Channel>
+  <Channel Number="111">Green 27</Channel>
+  <Channel Number="112">Blue 27</Channel>
+  <Channel Number="113">Intensity 28</Channel>
+  <Channel Number="114">Red 28</Channel>
+  <Channel Number="115">Green 28</Channel>
+  <Channel Number="116">Blue 28</Channel>
+  <Channel Number="117">Intensity 29</Channel>
+  <Channel Number="118">Red 29</Channel>
+  <Channel Number="119">Green 29</Channel>
+  <Channel Number="120">Blue 29</Channel>
+  <Channel Number="121">Intensity 30</Channel>
+  <Channel Number="122">Red 30</Channel>
+  <Channel Number="123">Green 30</Channel>
+  <Channel Number="124">Blue 30</Channel>
+  <Head>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+  </Head>
+  <Head>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+   <Channel>16</Channel>
+  </Head>
+  <Head>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+   <Channel>20</Channel>
+  </Head>
+  <Head>
+   <Channel>21</Channel>
+   <Channel>22</Channel>
+   <Channel>23</Channel>
+   <Channel>24</Channel>
+  </Head>
+  <Head>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+  </Head>
+  <Head>
+   <Channel>29</Channel>
+   <Channel>30</Channel>
+   <Channel>31</Channel>
+   <Channel>32</Channel>
+  </Head>
+  <Head>
+   <Channel>33</Channel>
+   <Channel>34</Channel>
+   <Channel>35</Channel>
+   <Channel>36</Channel>
+  </Head>
+  <Head>
+   <Channel>37</Channel>
+   <Channel>38</Channel>
+   <Channel>39</Channel>
+   <Channel>40</Channel>
+  </Head>
+  <Head>
+   <Channel>41</Channel>
+   <Channel>42</Channel>
+   <Channel>43</Channel>
+   <Channel>44</Channel>
+  </Head>
+  <Head>
+   <Channel>45</Channel>
+   <Channel>46</Channel>
+   <Channel>47</Channel>
+   <Channel>48</Channel>
+  </Head>
+  <Head>
+   <Channel>49</Channel>
+   <Channel>50</Channel>
+   <Channel>51</Channel>
+   <Channel>52</Channel>
+  </Head>
+  <Head>
+   <Channel>53</Channel>
+   <Channel>54</Channel>
+   <Channel>55</Channel>
+   <Channel>56</Channel>
+  </Head>
+  <Head>
+   <Channel>57</Channel>
+   <Channel>58</Channel>
+   <Channel>59</Channel>
+   <Channel>60</Channel>
+  </Head>
+  <Head>
+   <Channel>61</Channel>
+   <Channel>62</Channel>
+   <Channel>63</Channel>
+   <Channel>64</Channel>
+  </Head>
+  <Head>
+   <Channel>65</Channel>
+   <Channel>66</Channel>
+   <Channel>67</Channel>
+   <Channel>68</Channel>
+  </Head>
+  <Head>
+   <Channel>69</Channel>
+   <Channel>70</Channel>
+   <Channel>71</Channel>
+   <Channel>72</Channel>
+  </Head>
+  <Head>
+   <Channel>73</Channel>
+   <Channel>74</Channel>
+   <Channel>75</Channel>
+   <Channel>76</Channel>
+  </Head>
+  <Head>
+   <Channel>77</Channel>
+   <Channel>78</Channel>
+   <Channel>79</Channel>
+   <Channel>80</Channel>
+  </Head>
+  <Head>
+   <Channel>81</Channel>
+   <Channel>82</Channel>
+   <Channel>83</Channel>
+   <Channel>84</Channel>
+  </Head>
+  <Head>
+   <Channel>85</Channel>
+   <Channel>86</Channel>
+   <Channel>87</Channel>
+   <Channel>88</Channel>
+  </Head>
+  <Head>
+   <Channel>89</Channel>
+   <Channel>90</Channel>
+   <Channel>91</Channel>
+   <Channel>92</Channel>
+  </Head>
+  <Head>
+   <Channel>93</Channel>
+   <Channel>94</Channel>
+   <Channel>95</Channel>
+   <Channel>96</Channel>
+  </Head>
+  <Head>
+   <Channel>97</Channel>
+   <Channel>98</Channel>
+   <Channel>99</Channel>
+   <Channel>100</Channel>
+  </Head>
+  <Head>
+   <Channel>101</Channel>
+   <Channel>102</Channel>
+   <Channel>103</Channel>
+   <Channel>104</Channel>
+  </Head>
+  <Head>
+   <Channel>105</Channel>
+   <Channel>106</Channel>
+   <Channel>107</Channel>
+   <Channel>108</Channel>
+  </Head>
+  <Head>
+   <Channel>109</Channel>
+   <Channel>110</Channel>
+   <Channel>111</Channel>
+   <Channel>112</Channel>
+  </Head>
+  <Head>
+   <Channel>113</Channel>
+   <Channel>114</Channel>
+   <Channel>115</Channel>
+   <Channel>116</Channel>
+  </Head>
+  <Head>
+   <Channel>117</Channel>
+   <Channel>118</Channel>
+   <Channel>119</Channel>
+   <Channel>120</Channel>
+  </Head>
+  <Head>
+   <Channel>121</Channel>
+   <Channel>122</Channel>
+   <Channel>123</Channel>
+   <Channel>124</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="30x WS2812B RGB LEDs" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="0" Width="1000" Height="30" Depth="37"/>
+  <Lens Name="Other" DegreesMin="270" DegreesMax="270"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Layout Width="30" Height="1"/>
+  <Technical DmxConnector="Other" PowerConsumption="10"/>
+ </Physical>
+</FixtureDefinition>

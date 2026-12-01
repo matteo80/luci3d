@@ -1,0 +1,2 @@
+Open Fixture Library (https://open-fixture-library.org), esportazione QLC+ di tutti i modelli.
+Licenza MIT, Copyright (c) 2017 Florian & Felix Edelmann.

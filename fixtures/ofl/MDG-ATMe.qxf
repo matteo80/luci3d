@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/mdg/atme</Name>
+  <Version>1.3.2</Version>
+  <Author>Manu</Author>
+ </Creator>
+ <Manufacturer>MDG</Manufacturer>
+ <Model>ATMe</Model>
+ <Type>Hazer</Type>
+ <Channel Name="Unit control">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="128">Unit OFF</Capability>
+  <Capability Min="129" Max="255">Unit ON</Capability>
+ </Channel>
+ <Channel Name="Haze output">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Fog output weak…strong</Capability>
+ </Channel>
+ <Channel Name="Haze control">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="128">Haze off (Haze OFF)</Capability>
+  <Capability Min="129" Max="255">Haze (Haze ON)</Capability>
+ </Channel>
+ <Mode Name="3-channel">
+  <Channel Number="0">Unit control</Channel>
+  <Channel Number="1">Haze output</Channel>
+  <Channel Number="2">Haze control</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="16.8" Width="180" Height="300" Depth="685"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="1400"/>
+ </Physical>
+</FixtureDefinition>

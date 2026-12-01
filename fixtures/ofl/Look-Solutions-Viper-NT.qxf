@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/look/viper-nt</Name>
+  <Version>1.3.2</Version>
+  <Author>Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Look Solutions</Manufacturer>
+ <Model>Viper NT</Model>
+ <Type>Smoke</Type>
+ <Channel Name="Pump">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Fog off…strong</Capability>
+ </Channel>
+ <Channel Name="Heat">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="255">Heat low…high</Capability>
+ </Channel>
+ <Mode Name="2-channel">
+  <Channel Number="0">Pump</Channel>
+  <Channel Number="1">Heat</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Other" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="8.6" Width="230" Height="240" Depth="470"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="1300"/>
+ </Physical>
+</FixtureDefinition>

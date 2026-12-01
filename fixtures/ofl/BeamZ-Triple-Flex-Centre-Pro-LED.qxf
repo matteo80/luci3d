@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/beamz/triple-flex-centre-pro-led</Name>
+  <Version>1.3.2</Version>
+  <Author>Serge Michiels</Author>
+ </Creator>
+ <Manufacturer>BeamZ</Manufacturer>
+ <Model>Triple Flex Centre Pro LED</Model>
+ <Type>Flower</Type>
+ <Channel Name="Mode">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="10">No function</Capability>
+  <Capability Min="11" Max="200" Preset="SlowToFast">Auto mode slow…fast</Capability>
+  <Capability Min="201" Max="255" Preset="SlowToFast">Sound mode slow…fast</Capability>
+ </Channel>
+ <Channel Name="Motor Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="FastToSlow">Effect speed fast…slow</Capability>
+ </Channel>
+ <Channel Name="Tilt 1" Preset="PositionTilt"/>
+ <Channel Name="Tilt 2" Preset="PositionTilt"/>
+ <Channel Name="Tilt 3" Preset="PositionTilt"/>
+ <Channel Name="Color Program 1">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="11">Prog.1</Capability>
+  <Capability Min="12" Max="23">Prog.2</Capability>
+  <Capability Min="24" Max="35">Prog.3</Capability>
+  <Capability Min="36" Max="47">Prog.4</Capability>
+  <Capability Min="48" Max="59">Prog.5</Capability>
+  <Capability Min="60" Max="71">Prog.6</Capability>
+  <Capability Min="72" Max="83">Prog.7</Capability>
+  <Capability Min="84" Max="95">Prog.8</Capability>
+  <Capability Min="96" Max="107">Prog.9</Capability>
+  <Capability Min="108" Max="119">Prog.10</Capability>
+  <Capability Min="120" Max="131">Prog.11</Capability>
+  <Capability Min="132" Max="143">Prog.12</Capability>
+  <Capability Min="144" Max="155">Prog.13</Capability>
+  <Capability Min="156" Max="167">Prog.14</Capability>
+  <Capability Min="168" Max="179">Prog.15</Capability>
+  <Capability Min="180" Max="191">Prog.16</Capability>
+  <Capability Min="192" Max="203">Prog.17</Capability>
+  <Capability Min="204" Max="215">Prog.18</Capability>
+  <Capability Min="216" Max="227">Prog.19</Capability>
+  <Capability Min="228" Max="239">Prog.20</Capability>
+  <Capability Min="240" Max="251">Prog.21</Capability>
+  <Capability Min="252" Max="255">Prog.22</Capability>
+ </Channel>
+ <Channel Name="Color Program 2">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="11">Prog.1</Capability>
+  <Capability Min="12" Max="23">Prog.2</Capability>
+  <Capability Min="24" Max="35">Prog.3</Capability>
+  <Capability Min="36" Max="47">Prog.4</Capability>
+  <Capability Min="48" Max="59">Prog.5</Capability>
+  <Capability Min="60" Max="71">Prog.6</Capability>
+  <Capability Min="72" Max="83">Prog.7</Capability>
+  <Capability Min="84" Max="95">Prog.8</Capability>
+  <Capability Min="96" Max="107">Prog.9</Capability>
+  <Capability Min="108" Max="119">Prog.10</Capability>
+  <Capability Min="120" Max="131">Prog.11</Capability>
+  <Capability Min="132" Max="143">Prog.12</Capability>
+  <Capability Min="144" Max="155">Prog.13</Capability>
+  <Capability Min="156" Max="167">Prog.14</Capability>
+  <Capability Min="168" Max="179">Prog.15</Capability>
+  <Capability Min="180" Max="191">Prog.16</Capability>
+  <Capability Min="192" Max="203">Prog.17</Capability>
+  <Capability Min="204" Max="215">Prog.18</Capability>
+  <Capability Min="216" Max="227">Prog.19</Capability>
+  <Capability Min="228" Max="239">Prog.20</Capability>
+  <Capability Min="240" Max="251">Prog.21</Capability>
+  <Capability Min="252" Max="255">Prog.22</Capability>
+ </Channel>
+ <Channel Name="Color Program 3">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="11">Prog.1</Capability>
+  <Capability Min="12" Max="23">Prog.2</Capability>
+  <Capability Min="24" Max="35">Prog.3</Capability>
+  <Capability Min="36" Max="47">Prog.4</Capability>
+  <Capability Min="48" Max="59">Prog.5</Capability>
+  <Capability Min="60" Max="71">Prog.6</Capability>
+  <Capability Min="72" Max="83">Prog.7</Capability>
+  <Capability Min="84" Max="95">Prog.8</Capability>
+  <Capability Min="96" Max="107">Prog.9</Capability>
+  <Capability Min="108" Max="119">Prog.10</Capability>
+  <Capability Min="120" Max="131">Prog.11</Capability>
+  <Capability Min="132" Max="143">Prog.12</Capability>
+  <Capability Min="144" Max="155">Prog.13</Capability>
+  <Capability Min="156" Max="167">Prog.14</Capability>
+  <Capability Min="168" Max="179">Prog.15</Capability>
+  <Capability Min="180" Max="191">Prog.16</Capability>
+  <Capability Min="192" Max="203">Prog.17</Capability>
+  <Capability Min="204" Max="215">Prog.18</Capability>
+  <Capability Min="216" Max="227">Prog.19</Capability>
+  <Capability Min="228" Max="239">Prog.20</Capability>
+  <Capability Min="240" Max="251">Prog.21</Capability>
+  <Capability Min="252" Max="255">Prog.22</Capability>
+ </Channel>
+ <Mode Name="7-channel">
+  <Channel Number="0">Mode</Channel>
+  <Channel Number="1">Color Program 1</Channel>
+  <Channel Number="2">Color Program 2</Channel>
+  <Channel Number="3">Color Program 3</Channel>
+  <Channel Number="4">Tilt 1</Channel>
+  <Channel Number="5">Tilt 2</Channel>
+  <Channel Number="6">Tilt 3</Channel>
+  <Head>
+   <Channel>1</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>2</Channel>
+   <Channel>5</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>6</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="8-channel">
+  <Channel Number="0">Tilt 1</Channel>
+  <Channel Number="1">Tilt 2</Channel>
+  <Channel Number="2">Tilt 3</Channel>
+  <Channel Number="3">Motor Speed</Channel>
+  <Channel Number="4">Color Program 1</Channel>
+  <Channel Number="5">Color Program 2</Channel>
+  <Channel Number="6">Color Program 3</Channel>
+  <Channel Number="7">Program Speed</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>4</Channel>
+  </Head>
+  <Head>
+   <Channel>1</Channel>
+   <Channel>5</Channel>
+  </Head>
+  <Head>
+   <Channel>2</Channel>
+   <Channel>6</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="72 LEDs (24× red, 24× green, 24× blue)" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="1" Width="320" Height="320" Depth="160"/>
+  <Lens Name="Other" DegreesMin="20" DegreesMax="20"/>
+  <Focus Type="Mirror" PanMax="0" TiltMax="0"/>
+  <Layout Width="3" Height="3"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="40"/>
+ </Physical>
+</FixtureDefinition>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/varytec/hero-spot-230</Name>
+  <Version>1.3.2</Version>
+  <Author>Leon Dietrich, Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Varytec</Manufacturer>
+ <Model>Hero Spot 230</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Shutter / Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="10" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="11" Max="80" Preset="RampUpSlowToFast">Ramp up strobe slow…fast</Capability>
+  <Capability Min="81" Max="140" Preset="RampDownSlowToFast">Ramp down strobe slow…fast</Capability>
+  <Capability Min="141" Max="200" Preset="PulseSlowToFast">Pulse strobe slow…fast</Capability>
+  <Capability Min="201" Max="250" Preset="StrobeFreqRange" Res1="0.5" Res2="20">Strobe 0.5…20Hz</Capability>
+  <Capability Min="251" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Automatic Effects">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="7">No function</Capability>
+  <Capability Min="8" Max="47" Preset="SlowToFast">Automatic Program 1 slow…fast</Capability>
+  <Capability Min="48" Max="87" Preset="SlowToFast">Automatic Program 2 slow…fast</Capability>
+  <Capability Min="88" Max="127" Preset="SlowToFast">Automatic Program 3 slow…fast</Capability>
+  <Capability Min="128" Max="167" Preset="SlowToFast">Automatic Program 4 slow…fast</Capability>
+  <Capability Min="168" Max="207" Preset="SlowToFast">Automatic Program 5 slow…fast</Capability>
+  <Capability Min="208" Max="247" Preset="SlowToFast">Automatic Program 6 slow…fast</Capability>
+  <Capability Min="248" Max="255">Music Control</Capability>
+ </Channel>
+ <Channel Name="Pan/Tilt Automatics">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="7">Use Channel 1 &amp; 2</Capability>
+  <Capability Min="8" Max="32" Preset="SlowToFast">Pan/Tilt Automatic Program 1 slow…fast</Capability>
+  <Capability Min="33" Max="58" Preset="SlowToFast">Pan/Tilt Automatic Program 2 slow…fast</Capability>
+  <Capability Min="59" Max="84" Preset="SlowToFast">Pan/Tilt Automatic Program 3 slow…fast</Capability>
+  <Capability Min="85" Max="110" Preset="SlowToFast">Pan/Tilt Automatic Program 4 slow…fast</Capability>
+  <Capability Min="111" Max="136" Preset="SlowToFast">Pan/Tilt Automatic Program 5 slow…fast</Capability>
+  <Capability Min="137" Max="162" Preset="SlowToFast">Pan/Tilt Automatic Program 6 slow…fast</Capability>
+  <Capability Min="163" Max="188" Preset="SlowToFast">Pan/Tilt Automatic Program 7 slow…fast</Capability>
+  <Capability Min="189" Max="214" Preset="SlowToFast">Pan/Tilt Automatic Program 8 slow…fast</Capability>
+  <Capability Min="215" Max="255">Music based Pan/Tilt automatic mode</Capability>
+ </Channel>
+ <Channel Name="Pan/Tilt Speed" Preset="SpeedPanTiltFastSlow"/>
+ <Channel Name="Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="4" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="5" Max="13">Split Open / Red</Capability>
+  <Capability Min="14" Max="22">Red</Capability>
+  <Capability Min="23" Max="31">Split Red / 3000K (3000K)</Capability>
+  <Capability Min="32" Max="40">3000K (3000K)</Capability>
+  <Capability Min="41" Max="49">Split 3000K (3000K) / Green</Capability>
+  <Capability Min="50" Max="58">Green</Capability>
+  <Capability Min="59" Max="67">Split Green / Dark Blue</Capability>
+  <Capability Min="68" Max="76">Dark Blue</Capability>
+  <Capability Min="77" Max="85">Split Dark Blue / Yellow</Capability>
+  <Capability Min="86" Max="94">Yellow</Capability>
+  <Capability Min="95" Max="103">Split Yellow / Light Blue</Capability>
+  <Capability Min="104" Max="112">Light Blue</Capability>
+  <Capability Min="113" Max="121">Split Light Blue / Magenta</Capability>
+  <Capability Min="122" Max="130">Magenta</Capability>
+  <Capability Min="131" Max="139" Preset="ColorMacro" Res1="#ffffff">Open</Capability>
+  <Capability Min="140" Max="195" Preset="RotationClockwiseFastToSlow">Color Wheel rotation CW fast…slow</Capability>
+  <Capability Min="196" Max="199" Preset="RotationStop">Color Wheel rotation stop</Capability>
+  <Capability Min="200" Max="255" Preset="RotationCounterClockwiseSlowToFast">Color Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="7" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="8" Max="17" Preset="GoboMacro" Res1="ofl/5-fold-swirl-inverted.png">Gobo 5-fold swirl (inverted)</Capability>
+  <Capability Min="18" Max="27" Preset="GoboMacro" Res1="ofl/rays.png">Gobo rays</Capability>
+  <Capability Min="28" Max="37" Preset="GoboMacro" Res1="ofl/tiny-stars.png">Gobo tiny stars</Capability>
+  <Capability Min="38" Max="47" Preset="GoboMacro" Res1="ofl/shards.png">Gobo shards</Capability>
+  <Capability Min="48" Max="57" Preset="GoboMacro" Res1="ofl/rose-petal-abstract.png">Gobo Rose petal abstract</Capability>
+  <Capability Min="58" Max="67" Preset="GoboMacro" Res1="ofl/pointed-grid.png">Gobo pointed grid</Capability>
+  <Capability Min="68" Max="77" Preset="GoboMacro" Res1="ofl/comets.png">Gobo comets</Capability>
+  <Capability Min="78" Max="87" Preset="GoboShakeMacro" Res1="ofl/5-fold-swirl-inverted.png">Gobo 5-fold swirl (inverted) shake slow…fast</Capability>
+  <Capability Min="88" Max="97" Preset="GoboShakeMacro" Res1="ofl/rays.png">Gobo rays shake slow…fast</Capability>
+  <Capability Min="98" Max="107" Preset="GoboShakeMacro" Res1="ofl/tiny-stars.png">Gobo tiny stars shake slow…fast</Capability>
+  <Capability Min="108" Max="117" Preset="GoboShakeMacro" Res1="ofl/shards.png">Gobo shards shake slow…fast</Capability>
+  <Capability Min="118" Max="127" Preset="GoboShakeMacro" Res1="ofl/rose-petal-abstract.png">Gobo Rose petal abstract shake slow…fast</Capability>
+  <Capability Min="128" Max="137" Preset="GoboShakeMacro" Res1="ofl/pointed-grid.png">Gobo pointed grid shake slow…fast</Capability>
+  <Capability Min="138" Max="147" Preset="GoboShakeMacro" Res1="ofl/comets.png">Gobo comets shake slow…fast</Capability>
+  <Capability Min="148" Max="199" Preset="RotationClockwiseFastToSlow">Gobo Wheel rotation CW fast…slow</Capability>
+  <Capability Min="200" Max="203" Preset="RotationStop">Gobo Wheel rotation stop</Capability>
+  <Capability Min="204" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Rotatable Gobo Wheel">
+  <Group Byte="0">Gobo</Group>
+  <Capability Min="0" Max="7" Preset="GoboMacro" Res1="Others/open.svg">Open</Capability>
+  <Capability Min="8" Max="17" Preset="GoboMacro" Res1="ofl/quarter-mark.png">Gobo quarter mark</Capability>
+  <Capability Min="18" Max="27" Preset="GoboMacro" Res1="ofl/edge-touching-circles.png">Gobo Edge-touching Circles</Capability>
+  <Capability Min="28" Max="37" Preset="GoboMacro" Res1="ofl/4-line-arranged-dots.png">Gobo 2 lines with 4 dots each</Capability>
+  <Capability Min="38" Max="47" Preset="GoboMacro" Res1="ofl/triangle-outline.png">Gobo Triangle Outline</Capability>
+  <Capability Min="48" Max="57" Preset="GoboMacro" Res1="ofl/1-vertical-bar.png">Gobo 1 vertical bars</Capability>
+  <Capability Min="58" Max="67" Preset="GoboMacro" Res1="ofl/32-circles.png">Gobo 32 circles</Capability>
+  <Capability Min="68" Max="77" Preset="GoboMacro" Res1="ofl/circle-outline.png">Gobo Circle Outline</Capability>
+  <Capability Min="78" Max="87" Preset="GoboShakeMacro" Res1="ofl/quarter-mark.png">Gobo quarter mark shake slow…fast</Capability>
+  <Capability Min="88" Max="97" Preset="GoboShakeMacro" Res1="ofl/edge-touching-circles.png">Gobo Edge-touching Circles shake slow…fast</Capability>
+  <Capability Min="98" Max="107" Preset="GoboShakeMacro" Res1="ofl/4-line-arranged-dots.png">Gobo 2 lines with 4 dots each shake slow…fast</Capability>
+  <Capability Min="108" Max="117" Preset="GoboShakeMacro" Res1="ofl/triangle-outline.png">Gobo Triangle Outline shake slow…fast</Capability>
+  <Capability Min="118" Max="127" Preset="GoboShakeMacro" Res1="ofl/1-vertical-bar.png">Gobo 1 vertical bars shake slow…fast</Capability>
+  <Capability Min="128" Max="137" Preset="GoboShakeMacro" Res1="ofl/32-circles.png">Gobo 32 circles shake slow…fast</Capability>
+  <Capability Min="138" Max="147" Preset="GoboShakeMacro" Res1="ofl/circle-outline.png">Gobo Circle Outline shake slow…fast</Capability>
+  <Capability Min="148" Max="199" Preset="RotationClockwiseFastToSlow">Rotatable Gobo Wheel rotation CW fast…slow</Capability>
+  <Capability Min="200" Max="203" Preset="RotationStop">Rotatable Gobo Wheel rotation stop</Capability>
+  <Capability Min="204" Max="255" Preset="RotationCounterClockwiseSlowToFast">Rotatable Gobo Wheel rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Gobo Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="7" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="8" Max="47" Preset="RotationIndexed">Gobo stencil rotation 0…359°</Capability>
+  <Capability Min="48" Max="127" Preset="RotationClockwiseFastToSlow">Gobo stencil rotation CW fast…slow</Capability>
+  <Capability Min="128" Max="137" Preset="RotationStop">Gobo stencil rotation stop</Capability>
+  <Capability Min="138" Max="255" Preset="RotationCounterClockwiseSlowToFast">Gobo stencil rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Focus" Preset="BeamFocusNearFar"/>
+ <Channel Name="Zoom" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Prism">
+  <Group Byte="0">Prism</Group>
+  <Capability Min="0" Max="7" Preset="PrismEffectOff">Open</Capability>
+  <Capability Min="8" Max="99" Preset="PrismEffectOn">Prism (Circular)</Capability>
+  <Capability Min="100" Max="130" Preset="PrismEffectOff">Open</Capability>
+  <Capability Min="131" Max="255" Preset="PrismEffectOn">Prism (Linear)</Capability>
+ </Channel>
+ <Channel Name="Prism Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="7" Preset="RotationStop">Prism rotation stop</Capability>
+  <Capability Min="8" Max="129" Preset="RotationClockwiseFastToSlow">Prism rotation CW fast…slow</Capability>
+  <Capability Min="130" Max="133" Preset="RotationStop">Prism rotation stop</Capability>
+  <Capability Min="134" Max="255" Preset="RotationCounterClockwiseSlowToFast">Prism rotation CCW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Reset">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="189">No function</Capability>
+  <Capability Min="190" Max="210" Preset="ResetAll">Reset (hold 10s)</Capability>
+  <Capability Min="211" Max="255">No function</Capability>
+ </Channel>
+ <Mode Name="6-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Tilt</Channel>
+  <Channel Number="2">Dimmer</Channel>
+  <Channel Number="3">Shutter / Strobe</Channel>
+  <Channel Number="4">Automatic Effects</Channel>
+  <Channel Number="5">Pan/Tilt Automatics</Channel>
+ </Mode>
+ <Mode Name="18-channel">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Dimmer</Channel>
+  <Channel Number="6">Shutter / Strobe</Channel>
+  <Channel Number="7">Color Wheel</Channel>
+  <Channel Number="8">Gobo Wheel</Channel>
+  <Channel Number="9">Rotatable Gobo Wheel</Channel>
+  <Channel Number="10">Gobo Rotation</Channel>
+  <Channel Number="11">Focus</Channel>
+  <Channel Number="12">Zoom</Channel>
+  <Channel Number="13">Prism</Channel>
+  <Channel Number="14">Prism Rotation</Channel>
+  <Channel Number="15">Automatic Effects</Channel>
+  <Channel Number="16">Pan/Tilt Automatics</Channel>
+  <Channel Number="17">Reset</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="12.7" Width="303" Height="457" Depth="188"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Head" PanMax="540" TiltMax="260"/>
+  <Technical DmxConnector="3-pin and 5-pin" PowerConsumption="250"/>
+ </Physical>
+</FixtureDefinition>

@@ -13,6 +13,12 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::time::Instant;
 
+/// Esito dei lavori sulla libreria in background
+enum LibJob {
+    Checked(Result<crate::library::CheckResult, String>),
+    Updated(Result<String, String>),
+}
+
 pub struct LuciApp {
     project: Project,
     path: Option<PathBuf>,
@@ -50,6 +56,10 @@ pub struct LuciApp {
     lib_open: bool,
     lib_query: String,
     lib_focus: bool,
+    lib_job: Option<mpsc::Receiver<LibJob>>,
+    lib_progress: std::sync::Arc<std::sync::Mutex<String>>,
+    lib_check: Option<crate::library::CheckResult>,
+    lib_msg: String,
     capture: Option<crate::capture::Capture>,
     capture_port: String,
     /// Il palco mostra quello che arriva dalla centralina
@@ -95,6 +105,10 @@ impl LuciApp {
             lib_open: false,
             lib_query: String::new(),
             lib_focus: false,
+            lib_job: None,
+            lib_progress: Default::default(),
+            lib_check: None,
+            lib_msg: String::new(),
             capture: None,
             capture_port: String::new(),
             live_preview: true,
@@ -824,39 +838,126 @@ impl LuciApp {
         self.dirty = true;
     }
 
-    /// Cartelle dove di solito sta la libreria di QLC+
+    /// Cartella da cui parte la finestra "Da file…"
     fn qxf_start_dir() -> Option<PathBuf> {
-        let mut cands = vec![
-            PathBuf::from("fixtures"),
-            PathBuf::from(r"C:\QLC+\Fixtures"),
-            PathBuf::from("/Applications/QLC+.app/Contents/Resources/Fixtures"),
-        ];
-        if let Ok(exe) = std::env::current_exe() {
-            if let Some(d) = exe.parent() {
-                cands.insert(0, d.join("fixtures"));
-                // App per Mac: Luci3D.app/Contents/MacOS/luci3d → Contents/Resources/fixtures
-                cands.insert(1, d.join("../Resources/fixtures"));
-            }
-        }
-        // Cartella del progetto (quando si avvia da sorgente)
-        cands.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures"));
-        cands.into_iter().find(|p| p.is_dir())
+        crate::library::bundled_dir()
+            .or_else(|| [r"C:\QLC+\Fixtures", "/Applications/QLC+.app/Contents/Resources/Fixtures"].iter().map(PathBuf::from).find(|p| p.is_dir()))
     }
 
     /// Apre la ricerca nella libreria; al primo uso indicizza i file in un thread
     fn open_library(&mut self) {
         self.lib_open = true;
         if self.lib.is_none() && self.lib_rx.is_none() {
-            let Some(dir) = Self::qxf_start_dir() else {
+            let roots = crate::library::roots();
+            if roots.is_empty() {
                 self.status = "Cartella fixtures non trovata: copiala accanto al programma".into();
                 return;
-            };
+            }
             let (tx, rx) = mpsc::channel();
             std::thread::spawn(move || {
-                let _ = tx.send(crate::model::qlc::scan_library(&dir));
+                let _ = tx.send(crate::model::qlc::scan_library(&roots));
             });
             self.lib_rx = Some(rx);
         }
+    }
+
+    /// Controllo aggiornamenti della libreria (in un thread: usa internet)
+    fn library_check(&mut self) {
+        let (tx, rx) = mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = tx.send(LibJob::Checked(crate::library::check()));
+        });
+        self.lib_job = Some(rx);
+        *self.lib_progress.lock().unwrap() = "Controllo in corso…".into();
+    }
+
+    fn library_update(&mut self, c: crate::library::CheckResult) {
+        let (tx, rx) = mpsc::channel();
+        let prog = self.lib_progress.clone();
+        std::thread::spawn(move || {
+            let report = |m: String| *prog.lock().unwrap() = m;
+            let mut parts = Vec::new();
+            let mut res: Result<(), String> = Ok(());
+            if c.qlc_new() {
+                match crate::library::update_qlcplus(&c.remote.qlcplus, &report) {
+                    Ok(n) => parts.push(format!("QLC+: {n} file nuovi o cambiati")),
+                    Err(e) => res = Err(e),
+                }
+            }
+            if res.is_ok() && c.ofl_new() {
+                match crate::library::update_ofl(&c.remote.ofl, &report) {
+                    Ok(n) => parts.push(format!("OFL: {n} modelli")),
+                    Err(e) => res = Err(e),
+                }
+            }
+            let _ = tx.send(LibJob::Updated(res.map(|_| parts.join(" · "))));
+        });
+        self.lib_job = Some(rx);
+    }
+
+    fn poll_library_job(&mut self, ctx: &egui::Context) {
+        let Some(rx) = &self.lib_job else { return };
+        let Ok(job) = rx.try_recv() else {
+            ctx.request_repaint_after(std::time::Duration::from_millis(200));
+            return;
+        };
+        self.lib_job = None;
+        match job {
+            LibJob::Checked(Ok(c)) => {
+                self.lib_msg = if c.qlc_new() || c.ofl_new() {
+                    let mut v = Vec::new();
+                    if c.qlc_new() {
+                        v.push(format!("QLC+ del {}", crate::library::short_date(&c.remote.qlcplus.date)));
+                    }
+                    if c.ofl_new() {
+                        v.push(format!("OFL del {}", crate::library::short_date(&c.remote.ofl.date)));
+                    }
+                    format!("Aggiornamenti disponibili: {}", v.join(", "))
+                } else {
+                    "La libreria è aggiornata".into()
+                };
+                self.lib_check = Some(c);
+            }
+            LibJob::Checked(Err(e)) => self.lib_msg = format!("Controllo non riuscito (serve internet): {e}"),
+            LibJob::Updated(Ok(m)) => {
+                self.lib_msg = format!("Libreria aggiornata. {m}");
+                self.lib_check = None;
+                // Rilegge la libreria con i file nuovi
+                self.lib = None;
+                self.open_library();
+            }
+            LibJob::Updated(Err(e)) => self.lib_msg = format!("Aggiornamento non riuscito: {e}"),
+        }
+    }
+
+    /// Riga con le versioni e i pulsanti di aggiornamento
+    fn library_sources_ui(&mut self, ui: &mut egui::Ui) {
+        let v = crate::library::installed();
+        ui.horizontal_wrapped(|ui| {
+            ui.weak(format!(
+                "Fonti: QLC+ al {} · Open Fixture Library al {}",
+                crate::library::short_date(&v.qlcplus.date),
+                crate::library::short_date(&v.ofl.date)
+            ));
+        });
+        ui.horizontal(|ui| {
+            if self.lib_job.is_some() {
+                ui.spinner();
+                ui.label(self.lib_progress.lock().unwrap().clone());
+                return;
+            }
+            if ui.button("Controlla aggiornamenti").clicked() {
+                self.library_check();
+            }
+            if let Some(c) = self.lib_check.clone() {
+                if (c.qlc_new() || c.ofl_new()) && ui.button(RichText::new("Aggiorna").strong()).clicked() {
+                    self.library_update(c);
+                }
+            }
+            if !self.lib_msg.is_empty() {
+                ui.label(&self.lib_msg);
+            }
+        });
     }
 
     fn load_qxf(&mut self, path: &Path) {
@@ -886,7 +987,10 @@ impl LuciApp {
         let mut open = true;
         let mut chosen: Option<PathBuf> = None;
         let mut from_file = false;
-        egui::Window::new("Libreria luci (QLC+)").default_size([520.0, 480.0]).open(&mut open).show(ctx, |ui| {
+        self.poll_library_job(ctx);
+        egui::Window::new("Libreria luci").default_size([560.0, 500.0]).open(&mut open).show(ctx, |ui| {
+            self.library_sources_ui(ui);
+            ui.separator();
             let Some(lib) = &self.lib else {
                 ui.horizontal(|ui| {
                     ui.spinner();
@@ -915,7 +1019,7 @@ impl LuciApp {
                         if ui.selectable_label(false, format!("{} — {}", e.manufacturer, e.model)).clicked() {
                             chosen = Some(e.path.clone());
                         }
-                        ui.weak(&e.kind);
+                        ui.weak(format!("{} · {}", e.kind, e.source));
                     });
                 }
             });
@@ -1004,7 +1108,7 @@ impl LuciApp {
                 });
                 if ui
                     .button("Cerca modello nella libreria…")
-                    .on_hover_text("1.781 modelli di QLC+: canali e valori esatti di ogni luce")
+                    .on_hover_text("Librerie QLC+ e Open Fixture Library: canali e valori esatti di ogni luce")
                     .clicked()
                 {
                     self.lib_focus = true;
@@ -1253,7 +1357,8 @@ impl LuciApp {
     }
 
     fn shortcuts(&mut self, ctx: &egui::Context) {
-        if ctx.wants_keyboard_input() {
+        // Con un campo di testo attivo o una finestra di dialogo aperta i tasti non sono scorciatoie
+        if ctx.wants_keyboard_input() || self.lib_open || self.pending_qxf.is_some() {
             return;
         }
         let (space, home, del, enter, b, t, save, left, right, num, cap) = ctx.input(|i| {

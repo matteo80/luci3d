@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/minuit-une/ivl-carre</Name>
+  <Version>1.3.2</Version>
+  <Author>ameisso</Author>
+ </Creator>
+ <Manufacturer>Minuit Une</Manufacturer>
+ <Model>IVL Carré</Model>
+ <Type>Laser</Type>
+ <Channel Name="Control" Default="191">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="23">Off</Capability>
+  <Capability Min="24" Max="49" Preset="ResetAll">Reset</Capability>
+  <Capability Min="50" Max="255">On</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Blade">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Blade 1 rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Blade fine">
+  <Group Byte="1">Shutter</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Blade</Capability>
+ </Channel>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Shutter">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="14" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="15" Max="27" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="28" Max="227" Preset="StrobeFreqRange" Res1="0.5" Res2="24">Strobe 0.5…24Hz</Capability>
+  <Capability Min="228" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Tilt All">
+  <Group Byte="0">Tilt</Group>
+  <Capability Min="0" Max="12">No function</Capability>
+  <Capability Min="13" Max="255" Preset="RotationIndexed">Tilt 0…360°</Capability>
+ </Channel>
+ <Channel Name="Tilt All fine">
+  <Group Byte="1">Tilt</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Tilt All</Capability>
+ </Channel>
+ <Channel Name="Tilt 1" Preset="PositionTilt"/>
+ <Channel Name="Tilt 1 fine" Preset="PositionTiltFine"/>
+ <Channel Name="Tilt 2" Preset="PositionTilt"/>
+ <Channel Name="Tilt 2 fine" Preset="PositionTiltFine"/>
+ <Channel Name="Tilt 3" Preset="PositionTilt"/>
+ <Channel Name="Tilt 3 fine" Preset="PositionTiltFine"/>
+ <Channel Name="Tilt 4" Preset="PositionTilt"/>
+ <Channel Name="Tilt 4 fine" Preset="PositionTiltFine"/>
+ <Channel Name="Gobo All">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="36">1 Beam</Capability>
+  <Capability Min="37" Max="73">2 Beams</Capability>
+  <Capability Min="74" Max="110">3 Beams</Capability>
+  <Capability Min="111" Max="147">8 Beams</Capability>
+  <Capability Min="148" Max="184">16 Beams</Capability>
+  <Capability Min="185" Max="255">32 Beams</Capability>
+ </Channel>
+ <Channel Name="Index" Default="127">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Index fine" Default="255">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Index</Capability>
+ </Channel>
+ <Channel Name="Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="12">No function</Capability>
+  <Capability Min="13" Max="122" Preset="RotationCounterClockwise">Rotation fast CCW</Capability>
+  <Capability Min="123" Max="133" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="134" Max="242" Preset="RotationClockwise">Rotation fast CW</Capability>
+  <Capability Min="243" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Gobo Beam Angle all">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SmallToBig">Beam 0…360°</Capability>
+ </Channel>
+ <Channel Name="Gobo Beam Angle all fine">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Gobo Beam Angle all</Capability>
+ </Channel>
+ <Channel Name="Red Gobo">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="36">1 Beam</Capability>
+  <Capability Min="37" Max="73">2 Beams</Capability>
+  <Capability Min="74" Max="110">4 Beams</Capability>
+  <Capability Min="111" Max="147">8 Beams</Capability>
+  <Capability Min="148" Max="184">16 Beams</Capability>
+  <Capability Min="185" Max="221">32 Beams</Capability>
+  <Capability Min="222" Max="255">64 Beams</Capability>
+ </Channel>
+ <Channel Name="Index Red" Default="127">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Index Red fine" Default="255">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Index Red</Capability>
+ </Channel>
+ <Channel Name="Green Gobo">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="36">1 Beam</Capability>
+  <Capability Min="37" Max="73">2 Beams</Capability>
+  <Capability Min="74" Max="110">3 Beams</Capability>
+  <Capability Min="111" Max="147">8 Beams</Capability>
+  <Capability Min="148" Max="184">16 Beams</Capability>
+  <Capability Min="185" Max="221">32 Beams</Capability>
+  <Capability Min="222" Max="255">64 Beams</Capability>
+ </Channel>
+ <Channel Name="Rotation Red">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="12">No function</Capability>
+  <Capability Min="13" Max="122" Preset="RotationCounterClockwise">Rotation fast CCW</Capability>
+  <Capability Min="123" Max="133" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="134" Max="242" Preset="RotationClockwise">Rotation fast CW</Capability>
+  <Capability Min="243" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Rotation Red fine">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Rotation Red</Capability>
+ </Channel>
+ <Channel Name="Index Green" Default="127">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Index Green fine" Default="255">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Index Green</Capability>
+ </Channel>
+ <Channel Name="Rotation Green">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="12">No function</Capability>
+  <Capability Min="13" Max="122" Preset="RotationCounterClockwise">Rotation fast CCW</Capability>
+  <Capability Min="123" Max="133" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="134" Max="242" Preset="RotationClockwise">Rotation fast CW</Capability>
+  <Capability Min="243" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Rotation Green fine">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Rotation Green</Capability>
+ </Channel>
+ <Channel Name="Blue Gobo">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="36">1 Beam</Capability>
+  <Capability Min="37" Max="73">2 Beams</Capability>
+  <Capability Min="74" Max="110">3 Beams</Capability>
+  <Capability Min="111" Max="147">8 Beams</Capability>
+  <Capability Min="148" Max="184">16 Beams</Capability>
+  <Capability Min="185" Max="221">32 Beams</Capability>
+  <Capability Min="222" Max="255">64 Beams</Capability>
+ </Channel>
+ <Channel Name="Index Blue" Default="127">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Index Blue fine" Default="255">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Index Blue</Capability>
+ </Channel>
+ <Channel Name="Rotation Blue">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="12">No function</Capability>
+  <Capability Min="13" Max="122" Preset="RotationCounterClockwise">Rotation fast CCW</Capability>
+  <Capability Min="123" Max="133" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="134" Max="242" Preset="RotationClockwise">Rotation fast CW</Capability>
+  <Capability Min="243" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Rotation Blue fine">
+  <Group Byte="1">Speed</Group>
+  <Capability Min="0" Max="255">Fine adjustment for Rotation Blue</Capability>
+ </Channel>
+ <Channel Name="Gobo Beam Angle Red" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Gobo Beam Angle Red fine" Preset="BeamZoomFine"/>
+ <Channel Name="Gobo Beam Angle Green" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Gobo Beam Angle Green fine" Preset="BeamZoomFine"/>
+ <Channel Name="Gobo Beam Angle Blue" Preset="BeamZoomSmallBig"/>
+ <Channel Name="Gobo Beam Angle Blue fine" Preset="BeamZoomFine"/>
+ <Channel Name="No Function" Preset="NoFunction"/>
+ <Channel Name="No Function 2" Preset="NoFunction"/>
+ <Channel Name="No Function 3" Preset="NoFunction"/>
+ <Channel Name="No Function 4" Preset="NoFunction"/>
+ <Channel Name="No Function 5" Preset="NoFunction"/>
+ <Channel Name="No Function 6" Preset="NoFunction"/>
+ <Mode Name="25 channel">
+  <Channel Number="0">Control</Channel>
+  <Channel Number="1">Dimmer</Channel>
+  <Channel Number="2">Blade</Channel>
+  <Channel Number="3">Blade fine</Channel>
+  <Channel Number="4">Red</Channel>
+  <Channel Number="5">Green</Channel>
+  <Channel Number="6">Blue</Channel>
+  <Channel Number="7">Shutter</Channel>
+  <Channel Number="8">Tilt All</Channel>
+  <Channel Number="9">Tilt All fine</Channel>
+  <Channel Number="10">Tilt 1</Channel>
+  <Channel Number="11">Tilt 1 fine</Channel>
+  <Channel Number="12">Tilt 2</Channel>
+  <Channel Number="13">Tilt 2 fine</Channel>
+  <Channel Number="14">Tilt 3</Channel>
+  <Channel Number="15">Tilt 3 fine</Channel>
+  <Channel Number="16">Tilt 4</Channel>
+  <Channel Number="17">Tilt 4 fine</Channel>
+  <Channel Number="18">Gobo All</Channel>
+  <Channel Number="19">Index</Channel>
+  <Channel Number="20">Index fine</Channel>
+  <Channel Number="21">Rotation</Channel>
+  <Channel Number="22">Gobo Beam Angle all</Channel>
+  <Channel Number="23">Gobo Beam Angle all fine</Channel>
+  <Channel Number="24">No Function</Channel>
+ </Mode>
+ <Mode Name="45 channel">
+  <Channel Number="0">Control</Channel>
+  <Channel Number="1">Dimmer</Channel>
+  <Channel Number="2">Blade</Channel>
+  <Channel Number="3">Blade fine</Channel>
+  <Channel Number="4">Red</Channel>
+  <Channel Number="5">Green</Channel>
+  <Channel Number="6">Blue</Channel>
+  <Channel Number="7">Shutter</Channel>
+  <Channel Number="8">Tilt All</Channel>
+  <Channel Number="9">Tilt All fine</Channel>
+  <Channel Number="10">Tilt 1</Channel>
+  <Channel Number="11">Tilt 1 fine</Channel>
+  <Channel Number="12">Tilt 2</Channel>
+  <Channel Number="13">Tilt 2 fine</Channel>
+  <Channel Number="14">Tilt 3</Channel>
+  <Channel Number="15">Tilt 3 fine</Channel>
+  <Channel Number="16">Tilt 4</Channel>
+  <Channel Number="17">Tilt 4 fine</Channel>
+  <Channel Number="18">Red Gobo</Channel>
+  <Channel Number="19">Index Red</Channel>
+  <Channel Number="20">Index Red fine</Channel>
+  <Channel Number="21">Rotation Red</Channel>
+  <Channel Number="22">Rotation Red fine</Channel>
+  <Channel Number="23">Gobo Beam Angle Red</Channel>
+  <Channel Number="24">Gobo Beam Angle Red fine</Channel>
+  <Channel Number="25">Green Gobo</Channel>
+  <Channel Number="26">Index Green</Channel>
+  <Channel Number="27">Index Green fine</Channel>
+  <Channel Number="28">Rotation Green</Channel>
+  <Channel Number="29">Rotation Green fine</Channel>
+  <Channel Number="30">Gobo Beam Angle Green</Channel>
+  <Channel Number="31">Gobo Beam Angle Green fine</Channel>
+  <Channel Number="32">Blue Gobo</Channel>
+  <Channel Number="33">Index Blue</Channel>
+  <Channel Number="34">Index Blue fine</Channel>
+  <Channel Number="35">Rotation Blue</Channel>
+  <Channel Number="36">Rotation Blue fine</Channel>
+  <Channel Number="37">Gobo Beam Angle Blue</Channel>
+  <Channel Number="38">Gobo Beam Angle Blue fine</Channel>
+  <Channel Number="39">No Function</Channel>
+  <Channel Number="40">No Function 2</Channel>
+  <Channel Number="41">No Function 3</Channel>
+  <Channel Number="42">No Function 4</Channel>
+  <Channel Number="43">No Function 5</Channel>
+  <Channel Number="44">No Function 6</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="Laser" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="13" Width="594" Height="200" Depth="552"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
+  <Focus Type="Head" PanMax="0" TiltMax="360"/>
+  <Technical DmxConnector="5-pin" PowerConsumption="125"/>
+ </Physical>
+</FixtureDefinition>

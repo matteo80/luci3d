@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/showtec/compact-par-18</Name>
+  <Version>1.3.2</Version>
+  <Author>aHa Friedberg</Author>
+ </Creator>
+ <Manufacturer>Showtec</Manufacturer>
+ <Model>Compact Par 18</Model>
+ <Type>Dimmer</Type>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="RGB Macros">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="8" Preset="ColorMacro" Res1="#ff0000">RGB macro 1</Capability>
+  <Capability Min="9" Max="17" Preset="ColorMacro" Res1="#ff3200">RGB macro 2</Capability>
+  <Capability Min="18" Max="26" Preset="ColorMacro" Res1="#ff9600">RGB macro 3</Capability>
+  <Capability Min="27" Max="35" Preset="ColorMacro" Res1="#ffff00">RGB macro 4</Capability>
+  <Capability Min="36" Max="44" Preset="ColorMacro" Res1="#c8ff00">RGB macro 5</Capability>
+  <Capability Min="45" Max="53" Preset="ColorMacro" Res1="#64ff00">RGB macro 6</Capability>
+  <Capability Min="54" Max="62" Preset="ColorMacro" Res1="#28ff00">RGB macro 7</Capability>
+  <Capability Min="63" Max="71" Preset="ColorMacro" Res1="#00ff00">RGB macro 8</Capability>
+  <Capability Min="72" Max="80" Preset="ColorMacro" Res1="#00ff32">RGB macro 9</Capability>
+  <Capability Min="81" Max="89" Preset="ColorMacro" Res1="#00ff96">RGB macro 10</Capability>
+  <Capability Min="90" Max="98" Preset="ColorMacro" Res1="#00ffff">RGB macro 11</Capability>
+  <Capability Min="99" Max="107" Preset="ColorMacro" Res1="#0096ff">RGB macro 12</Capability>
+  <Capability Min="108" Max="116" Preset="ColorMacro" Res1="#0032ff">RGB macro 13</Capability>
+  <Capability Min="117" Max="125" Preset="ColorMacro" Res1="#0000ff">RGB macro 14</Capability>
+  <Capability Min="126" Max="134" Preset="ColorMacro" Res1="#3200ff">RGB macro 15</Capability>
+  <Capability Min="135" Max="143" Preset="ColorMacro" Res1="#9600fa">RGB macro 16</Capability>
+  <Capability Min="144" Max="152" Preset="ColorMacro" Res1="#ff00ff">RGB macro 17</Capability>
+  <Capability Min="153" Max="161" Preset="ColorMacro" Res1="#dc0032">RGB macro 18</Capability>
+  <Capability Min="162" Max="170" Preset="ColorMacro" Res1="#963264">RGB macro 19</Capability>
+  <Capability Min="171" Max="179" Preset="ColorMacro" Res1="#32b4dc">RGB macro 20</Capability>
+  <Capability Min="180" Max="188" Preset="ColorMacro" Res1="#32dc64">RGB macro 21</Capability>
+  <Capability Min="189" Max="197" Preset="ColorMacro" Res1="#96dc00">RGB macro 22</Capability>
+  <Capability Min="198" Max="206" Preset="ColorMacro" Res1="#9600dc">RGB macro 23</Capability>
+  <Capability Min="207" Max="215" Preset="ColorMacro" Res1="#00b4dc">RGB macro 24</Capability>
+  <Capability Min="216" Max="224" Preset="ColorMacro" Res1="#00dc32">RGB macro 25</Capability>
+  <Capability Min="225" Max="233" Preset="ColorMacro" Res1="#dc6432">RGB macro 26</Capability>
+  <Capability Min="234" Max="242" Preset="ColorMacro" Res1="#dcc864">RGB macro 27</Capability>
+  <Capability Min="243" Max="251" Preset="ColorMacro" Res1="#ffc896">RGB macro 28</Capability>
+  <Capability Min="252" Max="255" Preset="ColorMacro" Res1="#ffffff">RGB macro 29</Capability>
+ </Channel>
+ <Channel Name="Program Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Sound Sensitivity">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Sound sensitivity low…high</Capability>
+ </Channel>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Color Macros">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="22" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="23" Max="45" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="46" Max="68" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="69" Max="91" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="92" Max="114" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="115" Max="137" Preset="ColorMacro" Res1="#ffaa00">Amber</Capability>
+  <Capability Min="138" Max="160" Preset="ColorMacro" Res1="#ddaaff">Pink</Capability>
+  <Capability Min="161" Max="183" Preset="ColorMacro" Res1="#ff00ff">Purple</Capability>
+  <Capability Min="184" Max="206" Preset="ColorMacro" Res1="#0000aa">Dark blue</Capability>
+  <Capability Min="207" Max="229" Preset="ColorMacro" Res1="#aaffaa">Light green</Capability>
+  <Capability Min="230" Max="252" Preset="ColorMacro" Res1="#ffffff">White</Capability>
+  <Capability Min="253" Max="255" Preset="ColorMacro" Res1="#ffeebb">Warm white</Capability>
+ </Channel>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="255" Preset="StrobeFreqRange" Res1="0" Res2="20">Strobe 0…20Hz</Capability>
+ </Channel>
+ <Channel Name="Color Programs">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="24" Preset="Alias">
+   29 static colors
+   <Alias Mode="6Channel" Channel="Red" With="RGB Macros"/>
+  </Capability>
+  <Capability Min="25" Max="49" Preset="Alias">
+   Color fade (7-color)
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="50" Max="74" Preset="Alias">
+   Color fade (3-color)
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="75" Max="99" Preset="Alias">
+   Color jump (7-color)
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="100" Max="124" Preset="Alias">
+   Color jump (3-color)
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="125" Max="149" Preset="Alias">
+   Fantasy change 1
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="150" Max="174" Preset="Alias">
+   Fantasy change 2
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="175" Max="199" Preset="Alias">
+   Red gradual change
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="200" Max="224" Preset="Alias">
+   Green gradual change
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="225" Max="249" Preset="Alias">
+   Blue gradual change
+   <Alias Mode="6Channel" Channel="Red" With="Program Speed"/>
+  </Capability>
+  <Capability Min="250" Max="255" Preset="Alias">
+   Sound control
+   <Alias Mode="6Channel" Channel="Red" With="Sound Sensitivity"/>
+  </Capability>
+ </Channel>
+ <Mode Name="1Channel">
+  <Channel Number="0">Color Macros</Channel>
+ </Mode>
+ <Mode Name="3Channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+ </Mode>
+ <Mode Name="4Channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+ </Mode>
+ <Mode Name="6Channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1">Red</Channel>
+  <Channel Number="2">Green</Channel>
+  <Channel Number="3">Blue</Channel>
+  <Channel Number="4">Strobe</Channel>
+  <Channel Number="5">Color Programs</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="18× 3W RGB LEDs" Lumens="9600" ColourTemperature="0"/>
+  <Dimensions Weight="2.84" Width="250" Height="290" Depth="96"/>
+  <Lens Name="Other" DegreesMin="28" DegreesMax="28"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical DmxConnector="3-pin" PowerConsumption="60"/>
+ </Physical>
+</FixtureDefinition>

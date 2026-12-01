@@ -1,0 +1,2685 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/clay-paky/a-leda-b-eye-k20</Name>
+  <Version>1.3.2</Version>
+  <Author>Sebastian Portilla, Felix Edelmann</Author>
+ </Creator>
+ <Manufacturer>Clay Paky</Manufacturer>
+ <Model>A.leda B-EYE K20</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Linear CTO">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="255">Color temperature 8000…2500K</Capability>
+ </Channel>
+ <Channel Name="Color Presets">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="10" Preset="ColorMacro" Res1="#ff0000">Red</Capability>
+  <Capability Min="11" Max="11" Preset="ColorMacro" Res1="#00ff00">Green</Capability>
+  <Capability Min="12" Max="12" Preset="ColorMacro" Res1="#0000ff">Blue</Capability>
+  <Capability Min="13" Max="13" Preset="ColorMacro" Res1="#00ffff">Cyan</Capability>
+  <Capability Min="14" Max="14" Preset="ColorMacro" Res1="#ffff00">Yellow</Capability>
+  <Capability Min="15" Max="15" Preset="ColorMacro" Res1="#ff00ff">Magenta</Capability>
+  <Capability Min="16" Max="16" Preset="ColorMacro" Res1="#f4ffa4">White (7000K)</Capability>
+  <Capability Min="17" Max="17" Preset="ColorMacro" Res1="#ffe48c">White (3700K)</Capability>
+  <Capability Min="18" Max="18" Preset="ColorMacro" Res1="#ffbc6e">White (5000K)</Capability>
+  <Capability Min="19" Max="19" Preset="ColorMacro" Res1="#000000">Black</Capability>
+  <Capability Min="20" Max="22" Preset="ColorMacro" Res1="#9c7e00">LEE 10 Medium Yellow</Capability>
+  <Capability Min="23" Max="26" Preset="ColorMacro" Res1="#987309">LEE 13 Straw Tint</Capability>
+  <Capability Min="27" Max="28" Preset="ColorMacro" Res1="#c67209">LEE 17 Surprise Peach</Capability>
+  <Capability Min="29" Max="29" Preset="ColorMacro" Res1="#ff3800">LEE 19 Fire</Capability>
+  <Capability Min="30" Max="30" Preset="ColorMacro" Res1="#ff8700">LEE 20 Medium Amber</Capability>
+  <Capability Min="31" Max="31" Preset="ColorMacro" Res1="#ff6400">LEE 21 Gold Amber</Capability>
+  <Capability Min="32" Max="34" Preset="ColorMacro" Res1="#ff4100">LEE 22 Dark Amber</Capability>
+  <Capability Min="35" Max="44" Preset="ColorMacro" Res1="#ff5302">LEE 25 Sunrise Red</Capability>
+  <Capability Min="45" Max="45" Preset="ColorMacro" Res1="#ffa35b">LEE 35 Light Pink</Capability>
+  <Capability Min="46" Max="48" Preset="ColorMacro" Res1="#ff894b">LEE 36 Medium Pink</Capability>
+  <Capability Min="49" Max="61" Preset="ColorMacro" Res1="#ff9d56">LEE 39 Pink Carnation</Capability>
+  <Capability Min="62" Max="67" Preset="ColorMacro" Res1="#ffb689">LEE 52 Light Lavender</Capability>
+  <Capability Min="68" Max="77" Preset="ColorMacro" Res1="#ffb6c0">LEE 58 Lavender</Capability>
+  <Capability Min="78" Max="88" Preset="ColorMacro" Res1="#00ff87">LEE 68 Sky Blue</Capability>
+  <Capability Min="89" Max="99" Preset="ColorMacro" Res1="#00c282">LEE 79 Just Blue</Capability>
+  <Capability Min="100" Max="109" Preset="ColorMacro" Res1="#29db00">LEE 90 Dark Yellow Green</Capability>
+  <Capability Min="110" Max="111" Preset="ColorMacro" Res1="#f5ca00">LEE 100 Spring Yellow</Capability>
+  <Capability Min="112" Max="112" Preset="ColorMacro" Res1="#eda300">LEE 102 Light Amber</Capability>
+  <Capability Min="113" Max="113" Preset="ColorMacro" Res1="#ffc33b">LEE 103 Straw</Capability>
+  <Capability Min="114" Max="114" Preset="ColorMacro" Res1="#ffa600">LEE 104 Deep Amber</Capability>
+  <Capability Min="115" Max="116" Preset="ColorMacro" Res1="#ff7a00">LEE 105 Orange</Capability>
+  <Capability Min="117" Max="117" Preset="ColorMacro" Res1="#ff8d1f">LEE 107 Light Rose</Capability>
+  <Capability Min="118" Max="118" Preset="ColorMacro" Res1="#ff9417">LEE 108 English Rose</Capability>
+  <Capability Min="119" Max="119" Preset="ColorMacro" Res1="#ff8a1f">LEE 109 Light Salmon</Capability>
+  <Capability Min="120" Max="120" Preset="ColorMacro" Res1="#d9821c">LEE 110 Middle Rose</Capability>
+  <Capability Min="121" Max="122" Preset="ColorMacro" Res1="#ff6d21">LEE 111 Dark Pink</Capability>
+  <Capability Min="123" Max="124" Preset="ColorMacro" Res1="#ff140f">LEE 113 Magenta</Capability>
+  <Capability Min="125" Max="125" Preset="ColorMacro" Res1="#33ff33">LEE 115 Peacock Blue</Capability>
+  <Capability Min="126" Max="126" Preset="ColorMacro" Res1="#ceff38">LEE 116 Med Blue Green</Capability>
+  <Capability Min="127" Max="127" Preset="ColorMacro" Res1="#ceff38">LEE 117 Steel Blue</Capability>
+  <Capability Min="128" Max="128" Preset="ColorMacro" Res1="#4aff52">LEE 118 Light Blue</Capability>
+  <Capability Min="129" Max="130" Preset="ColorMacro" Res1="#00baff">LEE 119 Dark Blue</Capability>
+  <Capability Min="131" Max="133" Preset="ColorMacro" Res1="#ceff00">LEE 121 Leaf Green</Capability>
+  <Capability Min="134" Max="135" Preset="ColorMacro" Res1="#54ff0d">LEE 124 Dark Green</Capability>
+  <Capability Min="136" Max="137" Preset="ColorMacro" Res1="#e32938">LEE 126 Mauve</Capability>
+  <Capability Min="138" Max="141" Preset="ColorMacro" Res1="#ff3524">Bright Pink</Capability>
+  <Capability Min="142" Max="144" Preset="ColorMacro" Res1="#00ff8f">LEE 132 Medium Blue</Capability>
+  <Capability Min="145" Max="145" Preset="ColorMacro" Res1="#ff3a00">LEE 135 Deep Golden Amber</Capability>
+  <Capability Min="146" Max="146" Preset="ColorMacro" Res1="#ffc53d">LEE 136 Pale Lavender</Capability>
+  <Capability Min="147" Max="148" Preset="ColorMacro" Res1="#dbc54f">LEE 137 Special Lavender</Capability>
+  <Capability Min="149" Max="150" Preset="ColorMacro" Res1="#4dff00">LEE 139 Primary Green</Capability>
+  <Capability Min="151" Max="156" Preset="ColorMacro" Res1="#00ff57">LEE 141 Bright Blue</Capability>
+  <Capability Min="157" Max="161" Preset="ColorMacro" Res1="#ff8f0d">LEE 147 Apricot</Capability>
+  <Capability Min="162" Max="167" Preset="ColorMacro" Res1="#fdab1a">LEE 152 Pale Gold</Capability>
+  <Capability Min="168" Max="171" Preset="ColorMacro" Res1="#de5400">LEE 158 Deep Orange</Capability>
+  <Capability Min="172" Max="173" Preset="ColorMacro" Res1="#ffb51c">LEE 162 Bastard Amber</Capability>
+  <Capability Min="174" Max="174" Preset="ColorMacro" Res1="#ff2e02">LEE 164 Flame Red</Capability>
+  <Capability Min="175" Max="178" Preset="ColorMacro" Res1="#52d65a">LEE 165 Daylight Blue</Capability>
+  <Capability Min="179" Max="179" Preset="ColorMacro" Res1="#ffc731">LEE 169 Lilac Tint</Capability>
+  <Capability Min="180" Max="183" Preset="ColorMacro" Res1="#ffa840">LEE 170 Deep Lavender</Capability>
+  <Capability Min="184" Max="190" Preset="ColorMacro" Res1="#ffe756">LEE 174 Dark Steel Blue</Capability>
+  <Capability Min="191" Max="206" Preset="ColorMacro" Res1="#4d00ff">LEE 181 Congo Blue</Capability>
+  <Capability Min="207" Max="207" Preset="ColorMacro" Res1="#80ff8f">LEE 197 Alice Blue</Capability>
+  <Capability Min="208" Max="208" Preset="ColorMacro" Res1="#ffffbd">Dirty White</Capability>
+  <Capability Min="209" Max="255" Preset="ColorMacro" Res1="#fff5a1">White</Capability>
+ </Channel>
+ <Channel Name="Pan" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Maintenance">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="11">No function</Capability>
+  <Capability Min="12" Max="24">Pan Tilt Fast (Default) (hold 5s)</Capability>
+  <Capability Min="25" Max="37">Pan Tilt Normal (hold 5s)</Capability>
+  <Capability Min="38" Max="42">Dimmer Curve 1 (hold 5s)</Capability>
+  <Capability Min="43" Max="47">Dimmer Curve 2 (hold 5s)</Capability>
+  <Capability Min="48" Max="52">Dimmer Curve 3 (Default) (hold 5s)</Capability>
+  <Capability Min="53" Max="57">Dimmer Curve 4 (hold 5s)</Capability>
+  <Capability Min="58" Max="62">RGBW Gamma curve 1 – gamma = 1.0 (hold 5s)</Capability>
+  <Capability Min="63" Max="67">RGBW Gamma curve 2 – gamma = 1.5 (Default) (hold 5s)</Capability>
+  <Capability Min="68" Max="72">RGBW Gamma curve 3 – gamma = 2.0 (hold 5s)</Capability>
+  <Capability Min="73" Max="77" Preset="LampOff">Halogen Lamp Simulation OFF (Default) (hold 5s)</Capability>
+  <Capability Min="78" Max="82">Halogen Lamp Simulation - Linear CTO @ 0 bit - 750 W (hold 5s)</Capability>
+  <Capability Min="83" Max="87">Halogen Lamp Simulation - Linear CTO @ 0 bit - 1000 W (hold 5s)</Capability>
+  <Capability Min="88" Max="92">Halogen Lamp Simulation - Linear CTO @ 0 bit - 1200 W (hold 5s)</Capability>
+  <Capability Min="93" Max="97">Halogen Lamp Simulation - Linear CTO @ 0 bit - 2000 W (hold 5s)</Capability>
+  <Capability Min="98" Max="102">Halogen Lamp Simulation - Linear CTO @ 0 bit - 2500 W (hold 5s)</Capability>
+  <Capability Min="103" Max="105">Pixel map enabled</Capability>
+  <Capability Min="106" Max="255">Reserved</Capability>
+ </Channel>
+ <Channel Name="Reset">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="25">No function</Capability>
+  <Capability Min="26" Max="76" Preset="ResetZoom">Zoom reset (hold 5s)</Capability>
+  <Capability Min="77" Max="127" Preset="ResetPanTilt">Pan/tilt reset (hold 5s)</Capability>
+  <Capability Min="128" Max="255" Preset="ResetAll">Complete reset (hold 5s)</Capability>
+ </Channel>
+ <Channel Name="Zoom">
+  <Group Byte="0">Beam</Group>
+  <Capability Min="0" Max="254" Preset="SmallToBig">Zoom 4…59.8°</Capability>
+  <Capability Min="255" Max="255" Preset="Alias">
+   Zoom 60°
+   <Alias Mode="Standard" Channel="Lens Rotation" With="Lens Rotation Offset"/>
+   <Alias Mode="Shapes" Channel="Lens Rotation" With="Lens Rotation Offset"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Lens Rotation">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="127" Preset="RotationIndexed">Rotation 0…60°</Capability>
+  <Capability Min="128" Max="190" Preset="RotationClockwiseFastToSlow">Rotation 10…3rpm</Capability>
+  <Capability Min="191" Max="192" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="193" Max="255" Preset="RotationCounterClockwiseSlowToFast">Rotation -3…-10rpm</Capability>
+ </Channel>
+ <Channel Name="Lens Rotation Offset">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="127" Preset="RotationIndexed">Rotation 0…4° (Offset)</Capability>
+  <Capability Min="128" Max="255" Preset="RotationIndexed">Rotation 0° (Offset)</Capability>
+ </Channel>
+ <Channel Name="Shape Selection">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="7">No function</Capability>
+  <Capability Min="8" Max="8">Pixel 1</Capability>
+  <Capability Min="9" Max="9">Ring 1</Capability>
+  <Capability Min="10" Max="10">Ring 2</Capability>
+  <Capability Min="11" Max="11">Ring 3</Capability>
+  <Capability Min="12" Max="12">Pixel 1 + Ring 1</Capability>
+  <Capability Min="13" Max="13">Pixel 1 + Ring 2</Capability>
+  <Capability Min="14" Max="14">Pixel 1 + Ring 3</Capability>
+  <Capability Min="15" Max="15" Preset="Alias">
+   Single ring (ramp –/+)
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Size Speed"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Flash Distribution"/>
+  </Capability>
+  <Capability Min="16" Max="16" Preset="Alias">
+   Filled rings (ramp –/+)
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Size Speed"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Flash Distribution"/>
+  </Capability>
+  <Capability Min="17" Max="17" Preset="Alias">
+   Open/Close 1
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Size Speed"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Flash Distribution"/>
+  </Capability>
+  <Capability Min="18" Max="18" Preset="Alias">
+   Open/Close 2
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Size Speed"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Flash Distribution"/>
+  </Capability>
+  <Capability Min="19" Max="19" Preset="Alias">
+   Random pixels 1
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Speed With Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="20" Max="20" Preset="Alias">
+   Random pixels 2
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Speed With Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Pixel Density"/>
+  </Capability>
+  <Capability Min="21" Max="21">Rainbow 1 (variable speed)</Capability>
+  <Capability Min="22" Max="22" Preset="Alias">
+   Rainbow 2 (variable color offset)
+   <Alias Mode="Shapes" Channel="Shape Rotation Speed" With="Shape Color Offset"/>
+  </Capability>
+  <Capability Min="23" Max="23">Fan</Capability>
+  <Capability Min="24" Max="24">Bar 1</Capability>
+  <Capability Min="25" Max="25">Half moon</Capability>
+  <Capability Min="26" Max="26">Triangle</Capability>
+  <Capability Min="27" Max="27">Segment 1</Capability>
+  <Capability Min="28" Max="28">Arc 1</Capability>
+  <Capability Min="29" Max="29">Arc 2</Capability>
+  <Capability Min="30" Max="30" Preset="Alias">
+   Bar 2 (variable size)
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="31" Max="31" Preset="Alias">
+   Random explosion
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="32" Max="32" Preset="Alias">
+   Segment 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="33" Max="33" Preset="Alias">
+   X Bump
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="34" Max="34" Preset="Alias">
+   Image
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="35" Max="35" Preset="Alias">
+   Bumping section
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="36" Max="36" Preset="Alias">
+   Ramp by 6
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="37" Max="37" Preset="Alias">
+   Ramp by 4
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="38" Max="38" Preset="Alias">
+   Left/right scrolling bar
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="39" Max="39" Preset="Alias">
+   Up/down scrolling bar
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="40" Max="40" Preset="Alias">
+   Bar 3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="41" Max="41" Preset="Alias">
+   Vertical arc 1
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="42" Max="42" Preset="Alias">
+   Vertical arc 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="43" Max="43" Preset="Alias">
+   Horizontal arc 1
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="44" Max="44" Preset="Alias">
+   Horizontal arc 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="45" Max="45" Preset="Alias">
+   Mirrored pixel
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="46" Max="46" Preset="Alias">
+   Pixel animation 1
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="47" Max="47" Preset="Alias">
+   Pixel animation 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="48" Max="48" Preset="Alias">
+   Pixel animation 3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="49" Max="49" Preset="Alias">
+   Pixel animation 4
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="50" Max="50" Preset="Alias">
+   Pixel animation 5
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="51" Max="51" Preset="Alias">
+   Semi arc (ramp –/+)
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="52" Max="52" Preset="Alias">
+   Bumping arc section
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="53" Max="53" Preset="Alias">
+   Pixel animation 6
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="54" Max="54" Preset="Alias">
+   Vertical ramp by 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="55" Max="55" Preset="Alias">
+   Following pixel by 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="56" Max="56" Preset="Alias">
+   Syncopation
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="57" Max="57" Preset="Alias">
+   Bumping 1
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="58" Max="58" Preset="Alias">
+   Bumping 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="59" Max="59" Preset="Alias">
+   Bumping 3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Macro Offset"/>
+  </Capability>
+  <Capability Min="60" Max="60" Preset="Alias">
+   Vertical pixel scrolling
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="61" Max="61" Preset="Alias">
+   Random vertical section
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="62" Max="62" Preset="Alias">
+   Random central section
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="63" Max="63" Preset="Alias">
+   Random ring 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="64" Max="64" Preset="Alias">
+   Random ring 3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="65" Max="65" Preset="Alias">
+   Random ring 1+3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="66" Max="66" Preset="Alias">
+   Random ring 2+3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Random Distribution"/>
+  </Capability>
+  <Capability Min="67" Max="67" Preset="Alias">
+   Single pixel ring 1
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Number of Rotating"/>
+  </Capability>
+  <Capability Min="68" Max="68" Preset="Alias">
+   Single pixel ring 2
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Number of Rotating"/>
+  </Capability>
+  <Capability Min="69" Max="69" Preset="Alias">
+   Single pixel ring 3
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Number of Rotating"/>
+  </Capability>
+  <Capability Min="70" Max="70" Preset="Alias">
+   Spiral
+   <Alias Mode="Shapes" Channel="Shape Fade Gamma" With="Shape Linear Fade and Wake Length"/>
+   <Alias Mode="Shapes" Channel="Shape Angle Offset" With="Shape Width"/>
+  </Capability>
+  <Capability Min="71" Max="255">No function</Capability>
+ </Channel>
+ <Channel Name="Shape Size Speed">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="63" Preset="SmallToBig">Radius size small…big</Capability>
+  <Capability Min="64" Max="158" Preset="FastToSlow">Effect speed reverse fast…slow (Closing)</Capability>
+  <Capability Min="159" Max="160">Effect speed stop</Capability>
+  <Capability Min="161" Max="255" Preset="SlowToFast">Effect speed slow…fast (Opening)</Capability>
+ </Channel>
+ <Channel Name="Shape Speed With Fade">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="63">Effect speed stop</Capability>
+  <Capability Min="64" Max="158" Preset="FastToSlow">Effect speed fast…slow (fade out)</Capability>
+  <Capability Min="159" Max="160">Effect speed stop</Capability>
+  <Capability Min="161" Max="255" Preset="SlowToFast">Effect speed slow…fast (fade in/out)</Capability>
+ </Channel>
+ <Channel Name="Shape Rotation Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="63" Preset="RotationIndexed">Rotation 0…360°</Capability>
+  <Capability Min="64" Max="158" Preset="RotationCounterClockwiseFastToSlow">Rotation CCW fast…slow</Capability>
+  <Capability Min="159" Max="160" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="161" Max="255" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Shape Color Offset">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="63" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="64" Max="158" Preset="RotationCounterClockwiseFastToSlow">Rotation CCW fast…slow</Capability>
+  <Capability Min="159" Max="160" Preset="RotationStop">Rotation stop</Capability>
+  <Capability Min="161" Max="255" Preset="RotationClockwiseSlowToFast">Rotation CW slow…fast</Capability>
+ </Channel>
+ <Channel Name="Shape Flash Distribution">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="9">Continuous flash distribution 0…100%</Capability>
+  <Capability Min="10" Max="255">Random flash distribution</Capability>
+ </Channel>
+ <Channel Name="Shape Random Distribution">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Pixels 2…20</Capability>
+ </Channel>
+ <Channel Name="Shape Pixel Density">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Effect parameter low…high</Capability>
+ </Channel>
+ <Channel Name="Shape Angle Offset">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="RotationIndexed">Rotation 0…360°</Capability>
+ </Channel>
+ <Channel Name="Shape Width">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Effect parameter 0…100%</Capability>
+ </Channel>
+ <Channel Name="Shape Macro Offset">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Effect parameter 0…100%</Capability>
+ </Channel>
+ <Channel Name="Shape Number of Rotating">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="255">Effect parameter 0…100%</Capability>
+ </Channel>
+ <Channel Name="Shape Fade Gamma">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="15">Snap</Capability>
+  <Capability Min="16" Max="245">Smooth, fading curve gamma 0.5…2</Capability>
+  <Capability Min="246" Max="255">Smooth, fading curve with automatic gamma</Capability>
+ </Channel>
+ <Channel Name="Shape Linear Fade">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Time instant…long</Capability>
+ </Channel>
+ <Channel Name="Shape Linear Fade and Wake Length">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Time instant…long</Capability>
+ </Channel>
+ <Channel Name="Shape Transition">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="4">Time instant</Capability>
+  <Capability Min="5" Max="255">Time 100…4000ms</Capability>
+ </Channel>
+ <Channel Name="Background Select">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="8">No selection (wash)</Capability>
+  <Capability Min="9" Max="9">Pixel 1</Capability>
+  <Capability Min="10" Max="10">Ring 2</Capability>
+  <Capability Min="11" Max="11">Ring 3</Capability>
+  <Capability Min="12" Max="12">Ring 4</Capability>
+  <Capability Min="13" Max="13">Pixel 1 + Ring 2</Capability>
+  <Capability Min="14" Max="14">Pixel 1 + Ring 2 + Ring 3</Capability>
+  <Capability Min="15" Max="15">Pixel 1 + Ring 2 + Ring 3 + Ring 4</Capability>
+  <Capability Min="16" Max="16">Ring 2 + Ring 3 + Ring 4</Capability>
+  <Capability Min="17" Max="17">Ring 3 + Ring 4</Capability>
+  <Capability Min="18" Max="18">Pixel 1 + Ring 4</Capability>
+  <Capability Min="19" Max="19">Ring 2 + Ring 3</Capability>
+  <Capability Min="20" Max="20">Pixel 1 + Ring 3</Capability>
+  <Capability Min="21" Max="21">Ring 2 + Ring 4</Capability>
+  <Capability Min="22" Max="22">Pixel 1 + Ring 3 + Ring 4</Capability>
+  <Capability Min="23" Max="23">Pixel 1 + Ring 2 + Ring 4</Capability>
+  <Capability Min="24" Max="254">No selection (wash)</Capability>
+  <Capability Min="255" Max="255">Mirror effect</Capability>
+ </Channel>
+ <Channel Name="Master Red" Preset="IntensityRed"/>
+ <Channel Name="Master Red fine" Preset="IntensityRedFine"/>
+ <Channel Name="Shape Red" Preset="IntensityRed"/>
+ <Channel Name="Master Green" Preset="IntensityGreen"/>
+ <Channel Name="Master Green fine" Preset="IntensityGreenFine"/>
+ <Channel Name="Shape Green" Preset="IntensityGreen"/>
+ <Channel Name="Master Blue" Preset="IntensityBlue"/>
+ <Channel Name="Master Blue fine" Preset="IntensityBlueFine"/>
+ <Channel Name="Shape Blue" Preset="IntensityBlue"/>
+ <Channel Name="Master White" Preset="IntensityWhite"/>
+ <Channel Name="Master White fine" Preset="IntensityWhiteFine"/>
+ <Channel Name="Shape White" Preset="IntensityWhite"/>
+ <Channel Name="Master Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Master Dimmer fine" Preset="IntensityMasterDimmerFine"/>
+ <Channel Name="Shape Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Background Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Master Strobe" Default="255">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="3" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="4" Max="103" Preset="StrobeFreqRange" Res1="1" Res2="25">Strobe 1…25Hz</Capability>
+  <Capability Min="104" Max="107" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="108" Max="207" Preset="PulseFreqRange" Res1="0.5" Res2="25">Pulse strobe 0.5…25Hz</Capability>
+  <Capability Min="208" Max="212" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="213" Max="251" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="252" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Foreground Strobe" Default="255">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="3" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="4" Max="103" Preset="StrobeFreqRange" Res1="1" Res2="25">Strobe 1…25Hz</Capability>
+  <Capability Min="104" Max="107" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="108" Max="207" Preset="PulseFreqRange" Res1="0.5" Res2="25">Pulse strobe 0.5…25Hz</Capability>
+  <Capability Min="208" Max="212" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="213" Max="251" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="252" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Background Strobe" Default="255">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="3" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="4" Max="103" Preset="StrobeFreqRange" Res1="1" Res2="25">Strobe 1…25Hz</Capability>
+  <Capability Min="104" Max="107" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="108" Max="207" Preset="PulseFreqRange" Res1="0.5" Res2="25">Pulse strobe 0.5…25Hz</Capability>
+  <Capability Min="208" Max="212" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="213" Max="251" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="252" Max="255" Preset="ShutterOpen">Shutter open</Capability>
+ </Channel>
+ <Channel Name="Red LED 1" Preset="IntensityRed"/>
+ <Channel Name="Red LED 2" Preset="IntensityRed"/>
+ <Channel Name="Red LED 3" Preset="IntensityRed"/>
+ <Channel Name="Red LED 4" Preset="IntensityRed"/>
+ <Channel Name="Red LED 5" Preset="IntensityRed"/>
+ <Channel Name="Red LED 6" Preset="IntensityRed"/>
+ <Channel Name="Red LED 7" Preset="IntensityRed"/>
+ <Channel Name="Red LED 8" Preset="IntensityRed"/>
+ <Channel Name="Red LED 9" Preset="IntensityRed"/>
+ <Channel Name="Red LED 10" Preset="IntensityRed"/>
+ <Channel Name="Red LED 11" Preset="IntensityRed"/>
+ <Channel Name="Red LED 12" Preset="IntensityRed"/>
+ <Channel Name="Red LED 13" Preset="IntensityRed"/>
+ <Channel Name="Red LED 14" Preset="IntensityRed"/>
+ <Channel Name="Red LED 15" Preset="IntensityRed"/>
+ <Channel Name="Red LED 16" Preset="IntensityRed"/>
+ <Channel Name="Red LED 17" Preset="IntensityRed"/>
+ <Channel Name="Red LED 18" Preset="IntensityRed"/>
+ <Channel Name="Red LED 19" Preset="IntensityRed"/>
+ <Channel Name="Red LED 20" Preset="IntensityRed"/>
+ <Channel Name="Red LED 21" Preset="IntensityRed"/>
+ <Channel Name="Red LED 22" Preset="IntensityRed"/>
+ <Channel Name="Red LED 23" Preset="IntensityRed"/>
+ <Channel Name="Red LED 24" Preset="IntensityRed"/>
+ <Channel Name="Red LED 25" Preset="IntensityRed"/>
+ <Channel Name="Red LED 26" Preset="IntensityRed"/>
+ <Channel Name="Red LED 27" Preset="IntensityRed"/>
+ <Channel Name="Red LED 28" Preset="IntensityRed"/>
+ <Channel Name="Red LED 29" Preset="IntensityRed"/>
+ <Channel Name="Red LED 30" Preset="IntensityRed"/>
+ <Channel Name="Red LED 31" Preset="IntensityRed"/>
+ <Channel Name="Red LED 32" Preset="IntensityRed"/>
+ <Channel Name="Red LED 33" Preset="IntensityRed"/>
+ <Channel Name="Red LED 34" Preset="IntensityRed"/>
+ <Channel Name="Red LED 35" Preset="IntensityRed"/>
+ <Channel Name="Red LED 36" Preset="IntensityRed"/>
+ <Channel Name="Red LED 37" Preset="IntensityRed"/>
+ <Channel Name="Green LED 1" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 2" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 3" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 4" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 5" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 6" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 7" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 8" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 9" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 10" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 11" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 12" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 13" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 14" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 15" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 16" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 17" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 18" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 19" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 20" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 21" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 22" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 23" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 24" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 25" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 26" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 27" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 28" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 29" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 30" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 31" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 32" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 33" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 34" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 35" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 36" Preset="IntensityGreen"/>
+ <Channel Name="Green LED 37" Preset="IntensityGreen"/>
+ <Channel Name="Blue LED 1" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 2" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 3" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 4" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 5" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 6" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 7" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 8" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 9" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 10" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 11" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 12" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 13" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 14" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 15" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 16" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 17" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 18" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 19" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 20" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 21" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 22" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 23" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 24" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 25" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 26" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 27" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 28" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 29" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 30" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 31" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 32" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 33" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 34" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 35" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 36" Preset="IntensityBlue"/>
+ <Channel Name="Blue LED 37" Preset="IntensityBlue"/>
+ <Channel Name="White LED 1" Preset="IntensityWhite"/>
+ <Channel Name="White LED 2" Preset="IntensityWhite"/>
+ <Channel Name="White LED 3" Preset="IntensityWhite"/>
+ <Channel Name="White LED 4" Preset="IntensityWhite"/>
+ <Channel Name="White LED 5" Preset="IntensityWhite"/>
+ <Channel Name="White LED 6" Preset="IntensityWhite"/>
+ <Channel Name="White LED 7" Preset="IntensityWhite"/>
+ <Channel Name="White LED 8" Preset="IntensityWhite"/>
+ <Channel Name="White LED 9" Preset="IntensityWhite"/>
+ <Channel Name="White LED 10" Preset="IntensityWhite"/>
+ <Channel Name="White LED 11" Preset="IntensityWhite"/>
+ <Channel Name="White LED 12" Preset="IntensityWhite"/>
+ <Channel Name="White LED 13" Preset="IntensityWhite"/>
+ <Channel Name="White LED 14" Preset="IntensityWhite"/>
+ <Channel Name="White LED 15" Preset="IntensityWhite"/>
+ <Channel Name="White LED 16" Preset="IntensityWhite"/>
+ <Channel Name="White LED 17" Preset="IntensityWhite"/>
+ <Channel Name="White LED 18" Preset="IntensityWhite"/>
+ <Channel Name="White LED 19" Preset="IntensityWhite"/>
+ <Channel Name="White LED 20" Preset="IntensityWhite"/>
+ <Channel Name="White LED 21" Preset="IntensityWhite"/>
+ <Channel Name="White LED 22" Preset="IntensityWhite"/>
+ <Channel Name="White LED 23" Preset="IntensityWhite"/>
+ <Channel Name="White LED 24" Preset="IntensityWhite"/>
+ <Channel Name="White LED 25" Preset="IntensityWhite"/>
+ <Channel Name="White LED 26" Preset="IntensityWhite"/>
+ <Channel Name="White LED 27" Preset="IntensityWhite"/>
+ <Channel Name="White LED 28" Preset="IntensityWhite"/>
+ <Channel Name="White LED 29" Preset="IntensityWhite"/>
+ <Channel Name="White LED 30" Preset="IntensityWhite"/>
+ <Channel Name="White LED 31" Preset="IntensityWhite"/>
+ <Channel Name="White LED 32" Preset="IntensityWhite"/>
+ <Channel Name="White LED 33" Preset="IntensityWhite"/>
+ <Channel Name="White LED 34" Preset="IntensityWhite"/>
+ <Channel Name="White LED 35" Preset="IntensityWhite"/>
+ <Channel Name="White LED 36" Preset="IntensityWhite"/>
+ <Channel Name="White LED 37" Preset="IntensityWhite"/>
+ <Mode Name="Standard">
+  <Channel Number="0">Master Red</Channel>
+  <Channel Number="1">Master Red fine</Channel>
+  <Channel Number="2">Master Green</Channel>
+  <Channel Number="3">Master Green fine</Channel>
+  <Channel Number="4">Master Blue</Channel>
+  <Channel Number="5">Master Blue fine</Channel>
+  <Channel Number="6">Master White</Channel>
+  <Channel Number="7">Master White fine</Channel>
+  <Channel Number="8">Linear CTO</Channel>
+  <Channel Number="9">Color Presets</Channel>
+  <Channel Number="10">Master Strobe</Channel>
+  <Channel Number="11">Master Dimmer</Channel>
+  <Channel Number="12">Master Dimmer fine</Channel>
+  <Channel Number="13">Pan</Channel>
+  <Channel Number="14">Pan fine</Channel>
+  <Channel Number="15">Tilt</Channel>
+  <Channel Number="16">Tilt fine</Channel>
+  <Channel Number="17">Maintenance</Channel>
+  <Channel Number="18">Reset</Channel>
+  <Channel Number="19">Zoom</Channel>
+  <Channel Number="20">Lens Rotation</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Shapes">
+  <Channel Number="0">Master Red</Channel>
+  <Channel Number="1">Master Red fine</Channel>
+  <Channel Number="2">Master Green</Channel>
+  <Channel Number="3">Master Green fine</Channel>
+  <Channel Number="4">Master Blue</Channel>
+  <Channel Number="5">Master Blue fine</Channel>
+  <Channel Number="6">Master White</Channel>
+  <Channel Number="7">Master White fine</Channel>
+  <Channel Number="8">Linear CTO</Channel>
+  <Channel Number="9">Color Presets</Channel>
+  <Channel Number="10">Master Strobe</Channel>
+  <Channel Number="11">Master Dimmer</Channel>
+  <Channel Number="12">Master Dimmer fine</Channel>
+  <Channel Number="13">Pan</Channel>
+  <Channel Number="14">Pan fine</Channel>
+  <Channel Number="15">Tilt</Channel>
+  <Channel Number="16">Tilt fine</Channel>
+  <Channel Number="17">Maintenance</Channel>
+  <Channel Number="18">Reset</Channel>
+  <Channel Number="19">Zoom</Channel>
+  <Channel Number="20">Lens Rotation</Channel>
+  <Channel Number="21">Shape Selection</Channel>
+  <Channel Number="22">Shape Rotation Speed</Channel>
+  <Channel Number="23">Shape Fade Gamma</Channel>
+  <Channel Number="24">Shape Red</Channel>
+  <Channel Number="25">Shape Green</Channel>
+  <Channel Number="26">Shape Blue</Channel>
+  <Channel Number="27">Shape White</Channel>
+  <Channel Number="28">Shape Dimmer</Channel>
+  <Channel Number="29">Background Dimmer</Channel>
+  <Channel Number="30">Shape Transition</Channel>
+  <Channel Number="31">Shape Angle Offset</Channel>
+  <Channel Number="32">Foreground Strobe</Channel>
+  <Channel Number="33">Background Strobe</Channel>
+  <Channel Number="34">Background Select</Channel>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+   <Channel>12</Channel>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Pixel RGB">
+  <Channel Number="0">Red LED 1</Channel>
+  <Channel Number="1">Green LED 1</Channel>
+  <Channel Number="2">Blue LED 1</Channel>
+  <Channel Number="3">Red LED 2</Channel>
+  <Channel Number="4">Green LED 2</Channel>
+  <Channel Number="5">Blue LED 2</Channel>
+  <Channel Number="6">Red LED 3</Channel>
+  <Channel Number="7">Green LED 3</Channel>
+  <Channel Number="8">Blue LED 3</Channel>
+  <Channel Number="9">Red LED 4</Channel>
+  <Channel Number="10">Green LED 4</Channel>
+  <Channel Number="11">Blue LED 4</Channel>
+  <Channel Number="12">Red LED 5</Channel>
+  <Channel Number="13">Green LED 5</Channel>
+  <Channel Number="14">Blue LED 5</Channel>
+  <Channel Number="15">Red LED 6</Channel>
+  <Channel Number="16">Green LED 6</Channel>
+  <Channel Number="17">Blue LED 6</Channel>
+  <Channel Number="18">Red LED 7</Channel>
+  <Channel Number="19">Green LED 7</Channel>
+  <Channel Number="20">Blue LED 7</Channel>
+  <Channel Number="21">Red LED 8</Channel>
+  <Channel Number="22">Green LED 8</Channel>
+  <Channel Number="23">Blue LED 8</Channel>
+  <Channel Number="24">Red LED 9</Channel>
+  <Channel Number="25">Green LED 9</Channel>
+  <Channel Number="26">Blue LED 9</Channel>
+  <Channel Number="27">Red LED 10</Channel>
+  <Channel Number="28">Green LED 10</Channel>
+  <Channel Number="29">Blue LED 10</Channel>
+  <Channel Number="30">Red LED 11</Channel>
+  <Channel Number="31">Green LED 11</Channel>
+  <Channel Number="32">Blue LED 11</Channel>
+  <Channel Number="33">Red LED 12</Channel>
+  <Channel Number="34">Green LED 12</Channel>
+  <Channel Number="35">Blue LED 12</Channel>
+  <Channel Number="36">Red LED 13</Channel>
+  <Channel Number="37">Green LED 13</Channel>
+  <Channel Number="38">Blue LED 13</Channel>
+  <Channel Number="39">Red LED 14</Channel>
+  <Channel Number="40">Green LED 14</Channel>
+  <Channel Number="41">Blue LED 14</Channel>
+  <Channel Number="42">Red LED 15</Channel>
+  <Channel Number="43">Green LED 15</Channel>
+  <Channel Number="44">Blue LED 15</Channel>
+  <Channel Number="45">Red LED 16</Channel>
+  <Channel Number="46">Green LED 16</Channel>
+  <Channel Number="47">Blue LED 16</Channel>
+  <Channel Number="48">Red LED 17</Channel>
+  <Channel Number="49">Green LED 17</Channel>
+  <Channel Number="50">Blue LED 17</Channel>
+  <Channel Number="51">Red LED 18</Channel>
+  <Channel Number="52">Green LED 18</Channel>
+  <Channel Number="53">Blue LED 18</Channel>
+  <Channel Number="54">Red LED 19</Channel>
+  <Channel Number="55">Green LED 19</Channel>
+  <Channel Number="56">Blue LED 19</Channel>
+  <Channel Number="57">Red LED 20</Channel>
+  <Channel Number="58">Green LED 20</Channel>
+  <Channel Number="59">Blue LED 20</Channel>
+  <Channel Number="60">Red LED 21</Channel>
+  <Channel Number="61">Green LED 21</Channel>
+  <Channel Number="62">Blue LED 21</Channel>
+  <Channel Number="63">Red LED 22</Channel>
+  <Channel Number="64">Green LED 22</Channel>
+  <Channel Number="65">Blue LED 22</Channel>
+  <Channel Number="66">Red LED 23</Channel>
+  <Channel Number="67">Green LED 23</Channel>
+  <Channel Number="68">Blue LED 23</Channel>
+  <Channel Number="69">Red LED 24</Channel>
+  <Channel Number="70">Green LED 24</Channel>
+  <Channel Number="71">Blue LED 24</Channel>
+  <Channel Number="72">Red LED 25</Channel>
+  <Channel Number="73">Green LED 25</Channel>
+  <Channel Number="74">Blue LED 25</Channel>
+  <Channel Number="75">Red LED 26</Channel>
+  <Channel Number="76">Green LED 26</Channel>
+  <Channel Number="77">Blue LED 26</Channel>
+  <Channel Number="78">Red LED 27</Channel>
+  <Channel Number="79">Green LED 27</Channel>
+  <Channel Number="80">Blue LED 27</Channel>
+  <Channel Number="81">Red LED 28</Channel>
+  <Channel Number="82">Green LED 28</Channel>
+  <Channel Number="83">Blue LED 28</Channel>
+  <Channel Number="84">Red LED 29</Channel>
+  <Channel Number="85">Green LED 29</Channel>
+  <Channel Number="86">Blue LED 29</Channel>
+  <Channel Number="87">Red LED 30</Channel>
+  <Channel Number="88">Green LED 30</Channel>
+  <Channel Number="89">Blue LED 30</Channel>
+  <Channel Number="90">Red LED 31</Channel>
+  <Channel Number="91">Green LED 31</Channel>
+  <Channel Number="92">Blue LED 31</Channel>
+  <Channel Number="93">Red LED 32</Channel>
+  <Channel Number="94">Green LED 32</Channel>
+  <Channel Number="95">Blue LED 32</Channel>
+  <Channel Number="96">Red LED 33</Channel>
+  <Channel Number="97">Green LED 33</Channel>
+  <Channel Number="98">Blue LED 33</Channel>
+  <Channel Number="99">Red LED 34</Channel>
+  <Channel Number="100">Green LED 34</Channel>
+  <Channel Number="101">Blue LED 34</Channel>
+  <Channel Number="102">Red LED 35</Channel>
+  <Channel Number="103">Green LED 35</Channel>
+  <Channel Number="104">Blue LED 35</Channel>
+  <Channel Number="105">Red LED 36</Channel>
+  <Channel Number="106">Green LED 36</Channel>
+  <Channel Number="107">Blue LED 36</Channel>
+  <Channel Number="108">Red LED 37</Channel>
+  <Channel Number="109">Green LED 37</Channel>
+  <Channel Number="110">Blue LED 37</Channel>
+  <Head>
+   <Channel>81</Channel>
+   <Channel>82</Channel>
+   <Channel>83</Channel>
+  </Head>
+  <Head>
+   <Channel>84</Channel>
+   <Channel>85</Channel>
+   <Channel>86</Channel>
+  </Head>
+  <Head>
+   <Channel>78</Channel>
+   <Channel>79</Channel>
+   <Channel>80</Channel>
+  </Head>
+  <Head>
+   <Channel>87</Channel>
+   <Channel>88</Channel>
+   <Channel>89</Channel>
+  </Head>
+  <Head>
+   <Channel>75</Channel>
+   <Channel>76</Channel>
+   <Channel>77</Channel>
+  </Head>
+  <Head>
+   <Channel>36</Channel>
+   <Channel>37</Channel>
+   <Channel>38</Channel>
+  </Head>
+  <Head>
+   <Channel>39</Channel>
+   <Channel>40</Channel>
+   <Channel>41</Channel>
+  </Head>
+  <Head>
+   <Channel>90</Channel>
+   <Channel>91</Channel>
+   <Channel>92</Channel>
+  </Head>
+  <Head>
+   <Channel>33</Channel>
+   <Channel>34</Channel>
+   <Channel>35</Channel>
+  </Head>
+  <Head>
+   <Channel>42</Channel>
+   <Channel>43</Channel>
+   <Channel>44</Channel>
+  </Head>
+  <Head>
+   <Channel>72</Channel>
+   <Channel>73</Channel>
+   <Channel>74</Channel>
+  </Head>
+  <Head>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+  </Head>
+  <Head>
+   <Channel>93</Channel>
+   <Channel>94</Channel>
+   <Channel>95</Channel>
+  </Head>
+  <Head>
+   <Channel>30</Channel>
+   <Channel>31</Channel>
+   <Channel>32</Channel>
+  </Head>
+  <Head>
+   <Channel>45</Channel>
+   <Channel>46</Channel>
+   <Channel>47</Channel>
+  </Head>
+  <Head>
+   <Channel>69</Channel>
+   <Channel>70</Channel>
+   <Channel>71</Channel>
+  </Head>
+  <Head>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+   <Channel>8</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+  </Head>
+  <Head>
+   <Channel>15</Channel>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+  </Head>
+  <Head>
+   <Channel>96</Channel>
+   <Channel>97</Channel>
+   <Channel>98</Channel>
+  </Head>
+  <Head>
+   <Channel>27</Channel>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+  </Head>
+  <Head>
+   <Channel>48</Channel>
+   <Channel>49</Channel>
+   <Channel>50</Channel>
+  </Head>
+  <Head>
+   <Channel>66</Channel>
+   <Channel>67</Channel>
+   <Channel>68</Channel>
+  </Head>
+  <Head>
+   <Channel>3</Channel>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+  </Head>
+  <Head>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+   <Channel>20</Channel>
+  </Head>
+  <Head>
+   <Channel>99</Channel>
+   <Channel>100</Channel>
+   <Channel>101</Channel>
+  </Head>
+  <Head>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+  </Head>
+  <Head>
+   <Channel>51</Channel>
+   <Channel>52</Channel>
+   <Channel>53</Channel>
+  </Head>
+  <Head>
+   <Channel>63</Channel>
+   <Channel>64</Channel>
+   <Channel>65</Channel>
+  </Head>
+  <Head>
+   <Channel>21</Channel>
+   <Channel>22</Channel>
+   <Channel>23</Channel>
+  </Head>
+  <Head>
+   <Channel>54</Channel>
+   <Channel>55</Channel>
+   <Channel>56</Channel>
+  </Head>
+  <Head>
+   <Channel>102</Channel>
+   <Channel>103</Channel>
+   <Channel>104</Channel>
+  </Head>
+  <Head>
+   <Channel>60</Channel>
+   <Channel>61</Channel>
+   <Channel>62</Channel>
+  </Head>
+  <Head>
+   <Channel>105</Channel>
+   <Channel>106</Channel>
+   <Channel>107</Channel>
+  </Head>
+  <Head>
+   <Channel>57</Channel>
+   <Channel>58</Channel>
+   <Channel>59</Channel>
+  </Head>
+  <Head>
+   <Channel>108</Channel>
+   <Channel>109</Channel>
+   <Channel>110</Channel>
+  </Head>
+ </Mode>
+ <Mode Name="Pixel RGBW">
+  <Channel Number="0">Red LED 1</Channel>
+  <Channel Number="1">Green LED 1</Channel>
+  <Channel Number="2">Blue LED 1</Channel>
+  <Channel Number="3">White LED 1</Channel>
+  <Channel Number="4">Red LED 2</Channel>
+  <Channel Number="5">Green LED 2</Channel>
+  <Channel Number="6">Blue LED 2</Channel>
+  <Channel Number="7">White LED 2</Channel>
+  <Channel Number="8">Red LED 3</Channel>
+  <Channel Number="9">Green LED 3</Channel>
+  <Channel Number="10">Blue LED 3</Channel>
+  <Channel Number="11">White LED 3</Channel>
+  <Channel Number="12">Red LED 4</Channel>
+  <Channel Number="13">Green LED 4</Channel>
+  <Channel Number="14">Blue LED 4</Channel>
+  <Channel Number="15">White LED 4</Channel>
+  <Channel Number="16">Red LED 5</Channel>
+  <Channel Number="17">Green LED 5</Channel>
+  <Channel Number="18">Blue LED 5</Channel>
+  <Channel Number="19">White LED 5</Channel>
+  <Channel Number="20">Red LED 6</Channel>
+  <Channel Number="21">Green LED 6</Channel>
+  <Channel Number="22">Blue LED 6</Channel>
+  <Channel Number="23">White LED 6</Channel>
+  <Channel Number="24">Red LED 7</Channel>
+  <Channel Number="25">Green LED 7</Channel>
+  <Channel Number="26">Blue LED 7</Channel>
+  <Channel Number="27">White LED 7</Channel>
+  <Channel Number="28">Red LED 8</Channel>
+  <Channel Number="29">Green LED 8</Channel>
+  <Channel Number="30">Blue LED 8</Channel>
+  <Channel Number="31">White LED 8</Channel>
+  <Channel Number="32">Red LED 9</Channel>
+  <Channel Number="33">Green LED 9</Channel>
+  <Channel Number="34">Blue LED 9</Channel>
+  <Channel Number="35">White LED 9</Channel>
+  <Channel Number="36">Red LED 10</Channel>
+  <Channel Number="37">Green LED 10</Channel>
+  <Channel Number="38">Blue LED 10</Channel>
+  <Channel Number="39">White LED 10</Channel>
+  <Channel Number="40">Red LED 11</Channel>
+  <Channel Number="41">Green LED 11</Channel>
+  <Channel Number="42">Blue LED 11</Channel>
+  <Channel Number="43">White LED 11</Channel>
+  <Channel Number="44">Red LED 12</Channel>
+  <Channel Number="45">Green LED 12</Channel>
+  <Channel Number="46">Blue LED 12</Channel>
+  <Channel Number="47">White LED 12</Channel>
+  <Channel Number="48">Red LED 13</Channel>
+  <Channel Number="49">Green LED 13</Channel>
+  <Channel Number="50">Blue LED 13</Channel>
+  <Channel Number="51">White LED 13</Channel>
+  <Channel Number="52">Red LED 14</Channel>
+  <Channel Number="53">Green LED 14</Channel>
+  <Channel Number="54">Blue LED 14</Channel>
+  <Channel Number="55">White LED 14</Channel>
+  <Channel Number="56">Red LED 15</Channel>
+  <Channel Number="57">Green LED 15</Channel>
+  <Channel Number="58">Blue LED 15</Channel>
+  <Channel Number="59">White LED 15</Channel>
+  <Channel Number="60">Red LED 16</Channel>
+  <Channel Number="61">Green LED 16</Channel>
+  <Channel Number="62">Blue LED 16</Channel>
+  <Channel Number="63">White LED 16</Channel>
+  <Channel Number="64">Red LED 17</Channel>
+  <Channel Number="65">Green LED 17</Channel>
+  <Channel Number="66">Blue LED 17</Channel>
+  <Channel Number="67">White LED 17</Channel>
+  <Channel Number="68">Red LED 18</Channel>
+  <Channel Number="69">Green LED 18</Channel>
+  <Channel Number="70">Blue LED 18</Channel>
+  <Channel Number="71">White LED 18</Channel>
+  <Channel Number="72">Red LED 19</Channel>
+  <Channel Number="73">Green LED 19</Channel>
+  <Channel Number="74">Blue LED 19</Channel>
+  <Channel Number="75">White LED 19</Channel>
+  <Channel Number="76">Red LED 20</Channel>
+  <Channel Number="77">Green LED 20</Channel>
+  <Channel Number="78">Blue LED 20</Channel>
+  <Channel Number="79">White LED 20</Channel>
+  <Channel Number="80">Red LED 21</Channel>
+  <Channel Number="81">Green LED 21</Channel>
+  <Channel Number="82">Blue LED 21</Channel>
+  <Channel Number="83">White LED 21</Channel>
+  <Channel Number="84">Red LED 22</Channel>
+  <Channel Number="85">Green LED 22</Channel>
+  <Channel Number="86">Blue LED 22</Channel>
+  <Channel Number="87">White LED 22</Channel>
+  <Channel Number="88">Red LED 23</Channel>
+  <Channel Number="89">Green LED 23</Channel>
+  <Channel Number="90">Blue LED 23</Channel>
+  <Channel Number="91">White LED 23</Channel>
+  <Channel Number="92">Red LED 24</Channel>
+  <Channel Number="93">Green LED 24</Channel>
+  <Channel Number="94">Blue LED 24</Channel>
+  <Channel Number="95">White LED 24</Channel>
+  <Channel Number="96">Red LED 25</Channel>
+  <Channel Number="97">Green LED 25</Channel>
+  <Channel Number="98">Blue LED 25</Channel>
+  <Channel Number="99">White LED 25</Channel>
+  <Channel Number="100">Red LED 26</Channel>
+  <Channel Number="101">Green LED 26</Channel>
+  <Channel Number="102">Blue LED 26</Channel>
+  <Channel Number="103">White LED 26</Channel>
+  <Channel Number="104">Red LED 27</Channel>
+  <Channel Number="105">Green LED 27</Channel>
+  <Channel Number="106">Blue LED 27</Channel>
+  <Channel Number="107">White LED 27</Channel>
+  <Channel Number="108">Red LED 28</Channel>
+  <Channel Number="109">Green LED 28</Channel>
+  <Channel Number="110">Blue LED 28</Channel>
+  <Channel Number="111">White LED 28</Channel>
+  <Channel Number="112">Red LED 29</Channel>
+  <Channel Number="113">Green LED 29</Channel>
+  <Channel Number="114">Blue LED 29</Channel>
+  <Channel Number="115">White LED 29</Channel>
+  <Channel Number="116">Red LED 30</Channel>
+  <Channel Number="117">Green LED 30</Channel>
+  <Channel Number="118">Blue LED 30</Channel>
+  <Channel Number="119">White LED 30</Channel>
+  <Channel Number="120">Red LED 31</Channel>
+  <Channel Number="121">Green LED 31</Channel>
+  <Channel Number="122">Blue LED 31</Channel>
+  <Channel Number="123">White LED 31</Channel>
+  <Channel Number="124">Red LED 32</Channel>
+  <Channel Number="125">Green LED 32</Channel>
+  <Channel Number="126">Blue LED 32</Channel>
+  <Channel Number="127">White LED 32</Channel>
+  <Channel Number="128">Red LED 33</Channel>
+  <Channel Number="129">Green LED 33</Channel>
+  <Channel Number="130">Blue LED 33</Channel>
+  <Channel Number="131">White LED 33</Channel>
+  <Channel Number="132">Red LED 34</Channel>
+  <Channel Number="133">Green LED 34</Channel>
+  <Channel Number="134">Blue LED 34</Channel>
+  <Channel Number="135">White LED 34</Channel>
+  <Channel Number="136">Red LED 35</Channel>
+  <Channel Number="137">Green LED 35</Channel>
+  <Channel Number="138">Blue LED 35</Channel>
+  <Channel Number="139">White LED 35</Channel>
+  <Channel Number="140">Red LED 36</Channel>
+  <Channel Number="141">Green LED 36</Channel>
+  <Channel Number="142">Blue LED 36</Channel>
+  <Channel Number="143">White LED 36</Channel>
+  <Channel Number="144">Red LED 37</Channel>
+  <Channel Number="145">Green LED 37</Channel>
+  <Channel Number="146">Blue LED 37</Channel>
+  <Channel Number="147">White LED 37</Channel>
+  <Head>
+   <Channel>108</Channel>
+   <Channel>109</Channel>
+   <Channel>110</Channel>
+   <Channel>111</Channel>
+  </Head>
+  <Head>
+   <Channel>112</Channel>
+   <Channel>113</Channel>
+   <Channel>114</Channel>
+   <Channel>115</Channel>
+  </Head>
+  <Head>
+   <Channel>104</Channel>
+   <Channel>105</Channel>
+   <Channel>106</Channel>
+   <Channel>107</Channel>
+  </Head>
+  <Head>
+   <Channel>116</Channel>
+   <Channel>117</Channel>
+   <Channel>118</Channel>
+   <Channel>119</Channel>
+  </Head>
+  <Head>
+   <Channel>100</Channel>
+   <Channel>101</Channel>
+   <Channel>102</Channel>
+   <Channel>103</Channel>
+  </Head>
+  <Head>
+   <Channel>48</Channel>
+   <Channel>49</Channel>
+   <Channel>50</Channel>
+   <Channel>51</Channel>
+  </Head>
+  <Head>
+   <Channel>52</Channel>
+   <Channel>53</Channel>
+   <Channel>54</Channel>
+   <Channel>55</Channel>
+  </Head>
+  <Head>
+   <Channel>120</Channel>
+   <Channel>121</Channel>
+   <Channel>122</Channel>
+   <Channel>123</Channel>
+  </Head>
+  <Head>
+   <Channel>44</Channel>
+   <Channel>45</Channel>
+   <Channel>46</Channel>
+   <Channel>47</Channel>
+  </Head>
+  <Head>
+   <Channel>56</Channel>
+   <Channel>57</Channel>
+   <Channel>58</Channel>
+   <Channel>59</Channel>
+  </Head>
+  <Head>
+   <Channel>96</Channel>
+   <Channel>97</Channel>
+   <Channel>98</Channel>
+   <Channel>99</Channel>
+  </Head>
+  <Head>
+   <Channel>12</Channel>
+   <Channel>13</Channel>
+   <Channel>14</Channel>
+   <Channel>15</Channel>
+  </Head>
+  <Head>
+   <Channel>16</Channel>
+   <Channel>17</Channel>
+   <Channel>18</Channel>
+   <Channel>19</Channel>
+  </Head>
+  <Head>
+   <Channel>124</Channel>
+   <Channel>125</Channel>
+   <Channel>126</Channel>
+   <Channel>127</Channel>
+  </Head>
+  <Head>
+   <Channel>40</Channel>
+   <Channel>41</Channel>
+   <Channel>42</Channel>
+   <Channel>43</Channel>
+  </Head>
+  <Head>
+   <Channel>60</Channel>
+   <Channel>61</Channel>
+   <Channel>62</Channel>
+   <Channel>63</Channel>
+  </Head>
+  <Head>
+   <Channel>92</Channel>
+   <Channel>93</Channel>
+   <Channel>94</Channel>
+   <Channel>95</Channel>
+  </Head>
+  <Head>
+   <Channel>8</Channel>
+   <Channel>9</Channel>
+   <Channel>10</Channel>
+   <Channel>11</Channel>
+  </Head>
+  <Head>
+   <Channel>0</Channel>
+   <Channel>1</Channel>
+   <Channel>2</Channel>
+   <Channel>3</Channel>
+  </Head>
+  <Head>
+   <Channel>20</Channel>
+   <Channel>21</Channel>
+   <Channel>22</Channel>
+   <Channel>23</Channel>
+  </Head>
+  <Head>
+   <Channel>128</Channel>
+   <Channel>129</Channel>
+   <Channel>130</Channel>
+   <Channel>131</Channel>
+  </Head>
+  <Head>
+   <Channel>36</Channel>
+   <Channel>37</Channel>
+   <Channel>38</Channel>
+   <Channel>39</Channel>
+  </Head>
+  <Head>
+   <Channel>64</Channel>
+   <Channel>65</Channel>
+   <Channel>66</Channel>
+   <Channel>67</Channel>
+  </Head>
+  <Head>
+   <Channel>88</Channel>
+   <Channel>89</Channel>
+   <Channel>90</Channel>
+   <Channel>91</Channel>
+  </Head>
+  <Head>
+   <Channel>4</Channel>
+   <Channel>5</Channel>
+   <Channel>6</Channel>
+   <Channel>7</Channel>
+  </Head>
+  <Head>
+   <Channel>24</Channel>
+   <Channel>25</Channel>
+   <Channel>26</Channel>
+   <Channel>27</Channel>
+  </Head>
+  <Head>
+   <Channel>132</Channel>
+   <Channel>133</Channel>
+   <Channel>134</Channel>
+   <Channel>135</Channel>
+  </Head>
+  <Head>
+   <Channel>32</Channel>
+   <Channel>33</Channel>
+   <Channel>34</Channel>
+   <Channel>35</Channel>
+  </Head>
+  <Head>
+   <Channel>68</Channel>
+   <Channel>69</Channel>
+   <Channel>70</Channel>
+   <Channel>71</Channel>
+  </Head>
+  <Head>
+   <Channel>84</Channel>
+   <Channel>85</Channel>
+   <Channel>86</Channel>
+   <Channel>87</Channel>
+  </Head>
+  <Head>
+   <Channel>28</Channel>
+   <Channel>29</Channel>
+   <Channel>30</Channel>
+   <Channel>31</Channel>
+  </Head>
+  <Head>
+   <Channel>72</Channel>
+   <Channel>73</Channel>
+   <Channel>74</Channel>
+   <Channel>75</Channel>
+  </Head>
+  <Head>
+   <Channel>136</Channel>
+   <Channel>137</Channel>
+   <Channel>138</Channel>
+   <Channel>139</Channel>
+  </Head>
+  <Head>
+   <Channel>80</Channel>
+   <Channel>81</Channel>
+   <Channel>82</Channel>
+   <Channel>83</Channel>
+  </Head>
+  <Head>
+   <Channel>140</Channel>
+   <Channel>141</Channel>
+   <Channel>142</Channel>
+   <Channel>143</Channel>
+  </Head>
+  <Head>
+   <Channel>76</Channel>
+   <Channel>77</Channel>
+   <Channel>78</Channel>
+   <Channel>79</Channel>
+  </Head>
+  <Head>
+   <Channel>144</Channel>
+   <Channel>145</Channel>
+   <Channel>146</Channel>
+   <Channel>147</Channel>
+  </Head>
+ </Mode>
+ <Physical>
+  <Bulb Type="Osram Ostar 15W RGBW LED" Lumens="9800" ColourTemperature="0"/>
+  <Dimensions Weight="21" Width="395" Height="476" Depth="330"/>
+  <Lens Name="Other" DegreesMin="4" DegreesMax="60"/>
+  <Focus Type="Head" PanMax="540" TiltMax="210"/>
+  <Layout Width="15" Height="13"/>
+  <Technical DmxConnector="3-pin and 5-pin" PowerConsumption="555"/>
+ </Physical>
+</FixtureDefinition>

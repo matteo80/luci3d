@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>OFL – https://open-fixture-library.org/starway/servo-color-4k</Name>
+  <Version>1.3.2</Version>
+  <Author>MullRR, Flo Edelmann</Author>
+ </Creator>
+ <Manufacturer>Starway</Manufacturer>
+ <Model>Servo Color 4K</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Pan" Default="128" Preset="PositionPan"/>
+ <Channel Name="Pan fine" Preset="PositionPanFine"/>
+ <Channel Name="Tilt" Default="128" Preset="PositionTilt"/>
+ <Channel Name="Tilt fine" Preset="PositionTiltFine"/>
+ <Channel Name="Pan/Tilt Speed">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="3">Pan/tilt movement fast (Smooth movement)</Capability>
+  <Capability Min="4" Max="255" Preset="FastToSlow">Pan/tilt movement fast…slow</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Channel Name="Dimmer fine" Preset="IntensityDimmerFine"/>
+ <Channel Name="Shutter / Strobe" Default="8">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="5" Preset="ShutterClose">Shutter closed</Capability>
+  <Capability Min="6" Max="10" Preset="ShutterOpen">Shutter open</Capability>
+  <Capability Min="11" Max="90" Preset="StrobeSlowToFast">Strobe slow…fast</Capability>
+  <Capability Min="91" Max="170" Preset="StrobeRandomSlowToFast">Random strobe slow…fast</Capability>
+  <Capability Min="171" Max="255" Preset="StrobeRandomSlowToFast">Random strobe slow…fast (synchronized)</Capability>
+ </Channel>
+ <Channel Name="Zoom" Default="255" Preset="BeamZoomBigSmall"/>
+ <Channel Name="Red" Default="255" Preset="IntensityRed"/>
+ <Channel Name="Red fine" Default="255" Preset="IntensityRedFine"/>
+ <Channel Name="Green" Default="255" Preset="IntensityGreen"/>
+ <Channel Name="Green fine" Default="255" Preset="IntensityGreenFine"/>
+ <Channel Name="Blue" Default="255" Preset="IntensityBlue"/>
+ <Channel Name="Blue fine" Default="255" Preset="IntensityBlueFine"/>
+ <Channel Name="White" Default="255" Preset="IntensityWhite"/>
+ <Channel Name="White fine" Default="255" Preset="IntensityWhiteFine"/>
+ <Channel Name="Virtual Color Wheel">
+  <Group Byte="0">Colour</Group>
+  <Capability Min="0" Max="0">No function</Capability>
+  <Capability Min="1" Max="1" Preset="ColorMacro" Res1="#ffffff">White (10000K)</Capability>
+  <Capability Min="2" Max="2" Preset="ColorMacro" Res1="#ffffff">White (8000K)</Capability>
+  <Capability Min="3" Max="3" Preset="ColorMacro" Res1="#ffffff">White (6500K)</Capability>
+  <Capability Min="4" Max="4" Preset="ColorMacro" Res1="#ffffff">White (5600K)</Capability>
+  <Capability Min="5" Max="5" Preset="ColorMacro" Res1="#ffffff">White (5000K)</Capability>
+  <Capability Min="6" Max="6" Preset="ColorMacro" Res1="#ffffff">White (4500K)</Capability>
+  <Capability Min="7" Max="7" Preset="ColorMacro" Res1="#ffffff">White (4000K)</Capability>
+  <Capability Min="8" Max="8" Preset="ColorMacro" Res1="#ffffff">White (3200K)</Capability>
+  <Capability Min="9" Max="9" Preset="ColorMacro" Res1="#ffffff">White (3000K)</Capability>
+  <Capability Min="10" Max="10" Preset="ColorMacro" Res1="#ffffff">White (2700K)</Capability>
+  <Capability Min="11" Max="11" Preset="ColorMacro" Res1="#f1525b">Red</Capability>
+  <Capability Min="12" Max="50" Preset="ColorDoubleMacro" Res1="#f1525b" Res2="#e5ed51">Red … Yellow</Capability>
+  <Capability Min="51" Max="51" Preset="ColorMacro" Res1="#e5ed51">Yellow</Capability>
+  <Capability Min="52" Max="90" Preset="ColorDoubleMacro" Res1="#e5ed51" Res2="#7fce6d">Yellow … Green</Capability>
+  <Capability Min="91" Max="91" Preset="ColorMacro" Res1="#7fce6d">Green</Capability>
+  <Capability Min="92" Max="170" Preset="ColorDoubleMacro" Res1="#7fce6d" Res2="#6377bd">Green … Blue</Capability>
+  <Capability Min="171" Max="171" Preset="ColorMacro" Res1="#6377bd">Blue</Capability>
+  <Capability Min="172" Max="210" Preset="ColorDoubleMacro" Res1="#6377bd" Res2="#bb65b7">Blue … Magenta</Capability>
+  <Capability Min="211" Max="211" Preset="ColorMacro" Res1="#bb65b7">Magenta</Capability>
+  <Capability Min="212" Max="250" Preset="ColorDoubleMacro" Res1="#bb65b7" Res2="#f1525b">Magenta … Red</Capability>
+  <Capability Min="251" Max="251" Preset="ColorMacro" Res1="#f1525b">Red</Capability>
+  <Capability Min="252" Max="253" Preset="Alias">
+   Color fade (virtual color wheel rotation (forwards))
+   <Alias Mode="15-channel 8bit" Channel="Color Fade Time" With="Virtual Color Wheel Rotation Speed Forwards"/>
+   <Alias Mode="20-channel 16bit" Channel="Color Fade Time" With="Virtual Color Wheel Rotation Speed Forwards"/>
+  </Capability>
+  <Capability Min="254" Max="255" Preset="Alias">
+   Color fade (virtual color wheel rotation (backwards))
+   <Alias Mode="15-channel 8bit" Channel="Color Fade Time" With="Virtual Color Wheel Rotation Speed Backwards"/>
+   <Alias Mode="20-channel 16bit" Channel="Color Fade Time" With="Virtual Color Wheel Rotation Speed Backwards"/>
+  </Capability>
+ </Channel>
+ <Channel Name="Color Fade Time">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255">Effect duration 10…1s</Capability>
+ </Channel>
+ <Channel Name="Virtual Color Wheel Rotation Speed Forwards">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed slow…fast</Capability>
+ </Channel>
+ <Channel Name="Virtual Color Wheel Rotation Speed Backwards">
+  <Group Byte="0">Speed</Group>
+  <Capability Min="0" Max="255" Preset="SlowToFast">Effect speed reverse slow…fast</Capability>
+ </Channel>
+ <Channel Name="Control">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="9">No function</Capability>
+  <Capability Min="10" Max="19">LED calibration off</Capability>
+  <Capability Min="20" Max="29">LED calibration on</Capability>
+  <Capability Min="30" Max="39">No function</Capability>
+  <Capability Min="40" Max="49">Fan mode regulation</Capability>
+  <Capability Min="50" Max="59">Fan mode silent</Capability>
+  <Capability Min="60" Max="69">No function</Capability>
+  <Capability Min="70" Max="79">for future use</Capability>
+  <Capability Min="80" Max="89">for future use</Capability>
+  <Capability Min="90" Max="99">No function</Capability>
+  <Capability Min="100" Max="109" Preset="ResetPan">Pan reset</Capability>
+  <Capability Min="110" Max="119" Preset="ResetTilt">Tilt reset</Capability>
+  <Capability Min="120" Max="129" Preset="ResetZoom">Zoom reset</Capability>
+  <Capability Min="130" Max="139" Preset="ResetAll">System reset</Capability>
+  <Capability Min="140" Max="149">No function</Capability>
+  <Capability Min="150" Max="255">No function</Capability>
+ </Channel>
+ <Mode Name="15-channel 8bit">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Dimmer</Channel>
+  <Channel Number="6">Shutter / Strobe</Channel>
+  <Channel Number="7">Zoom</Channel>
+  <Channel Number="8">Red</Channel>
+  <Channel Number="9">Green</Channel>
+  <Channel Number="10">Blue</Channel>
+  <Channel Number="11">White</Channel>
+  <Channel Number="12">Virtual Color Wheel</Channel>
+  <Channel Number="13">Color Fade Time</Channel>
+  <Channel Number="14">Control</Channel>
+ </Mode>
+ <Mode Name="20-channel 16bit">
+  <Channel Number="0">Pan</Channel>
+  <Channel Number="1">Pan fine</Channel>
+  <Channel Number="2">Tilt</Channel>
+  <Channel Number="3">Tilt fine</Channel>
+  <Channel Number="4">Pan/Tilt Speed</Channel>
+  <Channel Number="5">Dimmer</Channel>
+  <Channel Number="6">Dimmer fine</Channel>
+  <Channel Number="7">Shutter / Strobe</Channel>
+  <Channel Number="8">Zoom</Channel>
+  <Channel Number="9">Red</Channel>
+  <Channel Number="10">Red fine</Channel>
+  <Channel Number="11">Green</Channel>
+  <Channel Number="12">Green fine</Channel>
+  <Channel Number="13">Blue</Channel>
+  <Channel Number="14">Blue fine</Channel>
+  <Channel Number="15">White</Channel>
+  <Channel Number="16">White fine</Channel>
+  <Channel Number="17">Virtual Color Wheel</Channel>
+  <Channel Number="18">Color Fade Time</Channel>
+  <Channel Number="19">Control</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="19× 15W RGBW LEDs" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="9" Width="314" Height="370" Depth="222"/>
+  <Lens Name="Other" DegreesMin="10" DegreesMax="48"/>
+  <Focus Type="Head" PanMax="540" TiltMax="270"/>
+  <Technical DmxConnector="3-pin and 5-pin" PowerConsumption="300"/>
+ </Physical>
+</FixtureDefinition>
