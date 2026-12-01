@@ -1,0 +1,24 @@
+LUCI3D PER MAC (macOS 10.15 Catalina o successivo)
+==================================================
+
+AVVIO
+1. Trascina Luci3D.app nella cartella Applicazioni (o lasciala qui).
+2. La PRIMA volta: tasto destro (o ctrl+clic) su Luci3D.app > Apri > Apri.
+   L'app non è firmata da Apple, quindi con il doppio clic macOS la blocca.
+   Se non compare "Apri": Preferenze di Sistema > Sicurezza e Privacy > Generali > "Apri comunque".
+   Dalla seconda volta basta il doppio clic.
+
+PROVA CONSIGLIATA
+- File > Apri… > cartella esempi > demo.luci3d
+- Spazio = play: si sente il click e sul palco 3D le luci cambiano a tempo
+- Vista 3D: trascina per ruotare, rotella per lo zoom, pulsanti Pubblico/Regia
+- Pannello Luci > "Cerca modello nella libreria…" > scrivi "lixada"
+- File > Esporta MIDI: crea il file da caricare sul B.Beat
+
+SE QUALCOSA NON VA
+Apri il Terminale, trascina dentro Luci3D.app/Contents/MacOS/luci3d, premi Invio
+e manda una foto dei messaggi che compaiono.
+
+CATTURA SCENE CON ARDUINO (facoltativo)
+Lo sketch è nella cartella firmware. Arduino originale: nessun driver.
+Cloni con chip CH340: installare il driver WCH per macOS.

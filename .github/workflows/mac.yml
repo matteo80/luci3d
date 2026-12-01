@@ -1,0 +1,36 @@
+name: App per Mac
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  mac:
+    # Mac Intel come il MacBook Pro 2013; l'app gira anche sui Mac M1/M2 tramite Rosetta
+    runs-on: macos-15-intel
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "10.15"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --release
+      - name: Compilazione
+        run: cargo build --release
+      - name: Versione minima di macOS nel programma
+        run: otool -l target/release/luci3d | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | head -8
+      - name: Crea Luci3D.app e lo zip
+        run: |
+          APP=Luci3D.app
+          mkdir -p pacchetto/$APP/Contents/MacOS pacchetto/$APP/Contents/Resources
+          cp target/release/luci3d pacchetto/$APP/Contents/MacOS/luci3d
+          cp packaging/Info.plist pacchetto/$APP/Contents/Info.plist
+          cp -R fixtures pacchetto/$APP/Contents/Resources/fixtures
+          codesign --force --deep -s - pacchetto/$APP
+          cp -R esempi firmware pacchetto/
+          cp packaging/LEGGIMI-APP.txt pacchetto/LEGGIMI.txt
+          ditto -c -k --sequesterRsrc --keepParent pacchetto Luci3D-mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Luci3D-mac
+          path: Luci3D-mac.zip

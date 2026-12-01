@@ -1,0 +1,26 @@
+//! luci3d — programmazione offline di luci e fumo per centralina DMX 192 via file MIDI.
+
+mod app;
+mod audio;
+mod beat;
+mod capture;
+mod export;
+mod model;
+mod ui;
+mod view3d;
+
+fn main() -> eframe::Result<()> {
+    tracing_subscriber::fmt()
+        .with_env_filter(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "warn".into()))
+        .init();
+    let options = eframe::NativeOptions {
+        renderer: eframe::Renderer::Wgpu,
+        viewport: egui::ViewportBuilder::default()
+            .with_title("Luci3D")
+            .with_inner_size([1400.0, 860.0])
+            .with_min_inner_size([900.0, 600.0]),
+        ..Default::default()
+    };
+    let start = std::env::args().nth(1).map(std::path::PathBuf::from);
+    eframe::run_native("Luci3D", options, Box::new(move |cc| Ok(Box::new(app::LuciApp::new(cc, start)))))
+}

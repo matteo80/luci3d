@@ -1,0 +1,50 @@
+[package]
+name = "luci3d"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[[bin]]
+name = "luci3d"
+path = "src/main.rs"
+
+[dependencies]
+# Base presa da Dima 3D 0.2.52 (vista 3D, scena, interfaccia)
+eframe = { version = "0.31", features = ["wgpu"] }
+egui = "0.31"
+wgpu = "24"
+glam = { version = "0.29", features = ["bytemuck"] }
+memmap2 = "0.9"
+rayon = "1.10"
+rstar = "0.12"
+rfd = "0.15"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+bytemuck = { version = "1.19", features = ["derive"] }
+egui-phosphor = "0.9"
+meshopt = "0.7"
+flate2 = "1"
+ab_glyph = "0.2"
+lyon_tessellation = "1"
+# Nuove: audio (lettura e riproduzione), libreria fixture QLC+ (.qxf, XML), file MIDI
+symphonia = { version = "0.5", features = ["mp3", "wav", "flac", "pcm", "aac", "isomp4"] }
+cpal = "0.15"
+roxmltree = "0.20"
+midly = "0.5"
+# Salvataggio del progetto (file .luci3d in formato TOML leggibile)
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+serialport = { version = "4.10.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.dev]
+opt-level = 1
+
+[build-dependencies]
+winresource = "0.1"

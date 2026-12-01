@@ -1,0 +1,1405 @@
+//! Applicazione: pannelli, trasporto, file e scorciatoie.
+
+use crate::audio::{self, AudioClip, Player};
+use crate::export::{midi, sheet};
+use crate::model::console::Trigger;
+use crate::model::fixture::{self, Fixture};
+use crate::model::{Cue, Project, Section, PROJECT_EXT};
+use crate::ui::stage::{self, StageState};
+use crate::ui::timeline::{self, TimelineAction, TimelineState};
+use crate::view3d::View3D;
+use egui::{Color32, Key, RichText};
+use std::path::{Path, PathBuf};
+use std::sync::mpsc;
+use std::time::Instant;
+
+pub struct LuciApp {
+    project: Project,
+    path: Option<PathBuf>,
+    dirty: bool,
+    clip: Option<AudioClip>,
+    player: Option<Player>,
+    loading: Option<mpsc::Receiver<Result<AudioClip, String>>>,
+    tl: TimelineState,
+    stage: StageState,
+    /// Richiamo che si inserisce cliccando sulla timeline
+    current: Trigger,
+    edit_bank: u8,
+    edit_scene: u8,
+    edit_scanner: u8,
+    preview_edit: bool,
+    clipboard: Option<Vec<u8>>,
+    status: String,
+    /// Riproduzione senza audio: istante di partenza e secondi iniziali
+    clock: Option<(Instant, f64)>,
+    pos_sec: f64,
+    taps: Vec<Instant>,
+    new_preset: usize,
+    new_section: String,
+    volume: f32,
+    last_title: String,
+    render_state: Option<eframe::egui_wgpu::RenderState>,
+    view3d: View3D,
+    /// Esito dell'ultimo rilevamento automatico dei BPM
+    beat_info: Option<String>,
+    beat_rx: Option<mpsc::Receiver<Option<crate::beat::BeatResult>>>,
+    /// Modello QLC+ letto, in attesa della scelta della modalità
+    pending_qxf: Option<(crate::model::qlc::QxfDef, usize)>,
+    lib: Option<Vec<crate::model::qlc::LibEntry>>,
+    lib_rx: Option<mpsc::Receiver<Vec<crate::model::qlc::LibEntry>>>,
+    lib_open: bool,
+    lib_query: String,
+    lib_focus: bool,
+    capture: Option<crate::capture::Capture>,
+    capture_port: String,
+    /// Il palco mostra quello che arriva dalla centralina
+    live_preview: bool,
+    capture_advance: bool,
+}
+
+impl LuciApp {
+    pub fn new(cc: &eframe::CreationContext<'_>, start: Option<PathBuf>) -> Self {
+        cc.egui_ctx.set_theme(egui::Theme::Dark);
+        let render_state = cc.wgpu_render_state.clone();
+        let view3d = View3D::new(render_state.as_ref(), Project::default().stage);
+        let mut app = Self {
+            project: Project::default(),
+            path: None,
+            dirty: false,
+            clip: None,
+            player: None,
+            loading: None,
+            tl: TimelineState::default(),
+            stage: StageState::default(),
+            current: Trigger::Scene { bank: 1, scene: 1 },
+            edit_bank: 1,
+            edit_scene: 1,
+            edit_scanner: 1,
+            preview_edit: false,
+            clipboard: None,
+            status: "Pronto. Carica un audio e imposta i BPM.".into(),
+            clock: None,
+            pos_sec: 0.0,
+            taps: Vec::new(),
+            new_preset: 1,
+            new_section: "Strofa".into(),
+            volume: 0.8,
+            last_title: String::new(),
+            render_state,
+            view3d,
+            beat_info: None,
+            beat_rx: None,
+            pending_qxf: None,
+            lib: None,
+            lib_rx: None,
+            lib_open: false,
+            lib_query: String::new(),
+            lib_focus: false,
+            capture: None,
+            capture_port: String::new(),
+            live_preview: true,
+            capture_advance: true,
+        };
+        if !app.view3d.available() {
+            app.stage.view = stage::ViewKind::Front;
+        }
+        if let Some(p) = start {
+            app.open_project(&p);
+        }
+        app
+    }
+
+    // ---------- trasporto ----------
+
+    fn position(&self) -> f64 {
+        if let Some(p) = &self.player {
+            return p.position();
+        }
+        match self.clock {
+            Some((t0, base)) => base + t0.elapsed().as_secs_f64(),
+            None => self.pos_sec,
+        }
+    }
+
+    fn playing(&self) -> bool {
+        match &self.player {
+            Some(p) => p.is_playing(),
+            None => self.clock.is_some(),
+        }
+    }
+
+    fn toggle_play(&mut self) {
+        if let Some(p) = &self.player {
+            p.set_playing(!p.is_playing());
+            self.tl.follow = true;
+            return;
+        }
+        if self.clock.is_some() {
+            self.pos_sec = self.position();
+            self.clock = None;
+        } else {
+            self.clock = Some((Instant::now(), self.pos_sec));
+            self.tl.follow = true;
+        }
+    }
+
+    fn seek(&mut self, sec: f64) {
+        let sec = sec.max(0.0);
+        self.pos_sec = sec;
+        if let Some(p) = &self.player {
+            p.seek(sec);
+        }
+        if self.clock.is_some() {
+            self.clock = Some((Instant::now(), sec));
+        }
+    }
+
+    fn playhead_beat(&self) -> f64 {
+        self.project.tempo.sec_to_beat(self.position())
+    }
+
+    fn insert_at_playhead(&mut self, t: Trigger) {
+        let beat = self.tl.snap(self.playhead_beat(), self.project.tempo.beats_per_bar);
+        // Sostituisce un cue già presente sullo stesso punto
+        self.project.cues.retain(|c| (c.beat - beat).abs() > 1e-6);
+        self.project.cues.push(Cue { beat, trigger: t });
+        self.project.sort_cues();
+        self.tl.selected = self.project.cues.iter().position(|c| c.beat == beat);
+        self.dirty = true;
+    }
+
+    fn tap(&mut self) {
+        let now = Instant::now();
+        self.taps.retain(|t| now.duration_since(*t).as_secs_f64() < 3.0);
+        self.taps.push(now);
+        if self.taps.len() >= 3 {
+            let span = now.duration_since(self.taps[0]).as_secs_f64();
+            let bpm = 60.0 * (self.taps.len() - 1) as f64 / span;
+            self.project.tempo.bpm = (bpm * 10.0).round() / 10.0;
+            self.dirty = true;
+            self.status = format!("Tap tempo: {:.1} BPM", self.project.tempo.bpm);
+        }
+    }
+
+    // ---------- file ----------
+
+    fn load_audio(&mut self, path: &Path) {
+        if let Some(p) = &self.player {
+            p.set_playing(false);
+        }
+        self.player = None;
+        self.clip = None;
+        let (tx, rx) = mpsc::channel();
+        let path = path.to_path_buf();
+        std::thread::spawn(move || {
+            let _ = tx.send(audio::decode(&path));
+        });
+        self.loading = Some(rx);
+        self.status = "Caricamento audio…".into();
+    }
+
+    fn poll_loading(&mut self) {
+        let Some(rx) = &self.loading else { return };
+        let Ok(res) = rx.try_recv() else { return };
+        self.loading = None;
+        match res {
+            Ok(clip) => {
+                match Player::new(&clip) {
+                    Ok(p) => {
+                        p.set_volume(self.volume);
+                        p.seek(self.pos_sec);
+                        self.player = Some(p);
+                        self.clock = None;
+                        self.status = format!("Audio caricato: {:.1} s, {} Hz", clip.duration(), clip.rate);
+                    }
+                    Err(e) => self.status = format!("Audio caricato ma non riproducibile: {e}"),
+                }
+                self.clip = Some(clip);
+                // Progetto nuovo (tempo mai impostato e nessun cue): rileva subito i BPM
+                if self.project.cues.is_empty() && self.project.tempo == crate::model::tempo::TempoMap::default() {
+                    self.detect_beats();
+                }
+            }
+            Err(e) => self.status = format!("Errore audio: {e}"),
+        }
+    }
+
+    /// Avvia il rilevamento automatico di BPM e battuta 1 (in un thread a parte)
+    fn detect_beats(&mut self) {
+        let Some(clip) = &self.clip else {
+            self.status = "Carica prima un audio".into();
+            return;
+        };
+        let copy = AudioClip { samples: clip.samples.clone(), rate: clip.rate, channels: clip.channels, peaks: Vec::new() };
+        let bpb = self.project.tempo.beats_per_bar;
+        let (tx, rx) = mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = tx.send(crate::beat::detect(&copy, bpb));
+        });
+        self.beat_rx = Some(rx);
+        self.status = "Analisi del tempo in corso…".into();
+    }
+
+    fn poll_beats(&mut self) {
+        let Some(rx) = &self.beat_rx else { return };
+        let Ok(res) = rx.try_recv() else { return };
+        self.beat_rx = None;
+        match res {
+            Some(r) => {
+                self.project.tempo.bpm = r.bpm;
+                self.project.tempo.offset_s = r.offset_s;
+                self.project.tempo.changes.clear();
+                self.dirty = true;
+                let quality = if r.confidence > 0.6 { "alta" } else if r.confidence > 0.35 { "media" } else { "bassa: controlla a orecchio" };
+                let msg = format!(
+                    "BPM rilevati: {:.2}, battuta 1 a {:.3} s (affidabilità {quality}). Se è il doppio o la metà usa ×2 / ÷2; se la battuta 1 è spostata, metti in pausa sul primo battere e premi «Qui».",
+                    r.bpm, r.offset_s
+                );
+                self.beat_info = Some(format!("auto: {:.2} BPM", r.bpm));
+                self.status = msg;
+            }
+            None => self.status = "Tempo non rilevato (audio troppo corto o senza attacchi): imposta i BPM a mano".into(),
+        }
+    }
+
+    fn choose_audio(&mut self) {
+        if let Some(p) = rfd::FileDialog::new()
+            .add_filter("Audio", &["wav", "mp3", "flac", "aif", "aiff", "m4a", "aac"])
+            .pick_file()
+        {
+            self.project.audio = Some(p.to_string_lossy().into_owned());
+            if self.project.title == "Nuovo brano" {
+                if let Some(stem) = p.file_stem() {
+                    self.project.title = stem.to_string_lossy().into_owned();
+                }
+            }
+            self.dirty = true;
+            self.load_audio(&p);
+        }
+    }
+
+    fn open_project(&mut self, path: &Path) {
+        match Project::load(path) {
+            Ok(p) => {
+                self.project = p;
+                self.path = Some(path.to_path_buf());
+                self.dirty = false;
+                self.tl = TimelineState::default();
+                self.stage = StageState::default();
+                self.clip = None;
+                self.player = None;
+                self.clock = None;
+                self.pos_sec = 0.0;
+                match self.project.audio_path(Some(path)) {
+                    Some(a) if a.exists() => self.load_audio(&a),
+                    Some(a) => self.status = format!("Progetto aperto, ma l'audio non si trova: {}", a.display()),
+                    None => self.status = "Progetto aperto".into(),
+                }
+            }
+            Err(e) => self.status = format!("Impossibile aprire: {e}"),
+        }
+    }
+
+    fn save(&mut self, save_as: bool) {
+        let path = match (&self.path, save_as) {
+            (Some(p), false) => p.clone(),
+            _ => match rfd::FileDialog::new()
+                .add_filter("Progetto Luci3D", &[PROJECT_EXT])
+                .set_file_name(format!("{}.{PROJECT_EXT}", self.project.title))
+                .save_file()
+            {
+                Some(p) => p,
+                None => return,
+            },
+        };
+        // Audio con percorso relativo se sta vicino al progetto
+        if let (Some(a), Some(dir)) = (self.project.audio_path(self.path.as_deref()), path.parent()) {
+            if let Ok(rel) = a.strip_prefix(dir) {
+                self.project.audio = Some(rel.to_string_lossy().replace('\\', "/"));
+            } else {
+                self.project.audio = Some(a.to_string_lossy().into_owned());
+            }
+        }
+        match self.project.save(&path) {
+            Ok(()) => {
+                self.path = Some(path.clone());
+                self.dirty = false;
+                self.status = format!("Salvato: {}", path.display());
+            }
+            Err(e) => self.status = format!("Errore di salvataggio: {e}"),
+        }
+    }
+
+    fn export_midi(&mut self, ty: midi::SmfType) {
+        let Some(path) = rfd::FileDialog::new()
+            .add_filter("File MIDI", &["mid"])
+            .set_file_name(format!("{} luci.mid", self.project.title))
+            .save_file()
+        else {
+            return;
+        };
+        let (bytes, rep) = midi::build(&self.project, ty);
+        match std::fs::write(&path, bytes) {
+            Ok(()) => {
+                self.status = format!("MIDI esportato: {} note", rep.notes);
+                if !rep.skipped.is_empty() {
+                    self.status += &format!(
+                        " · {} cue NON esportati (fuori dalla mappa MIDI): {}",
+                        rep.skipped.len(),
+                        rep.skipped.join(", ")
+                    );
+                }
+            }
+            Err(e) => self.status = format!("Errore di scrittura: {e}"),
+        }
+    }
+
+    fn export_test_midi(&mut self) {
+        let Some(path) = rfd::FileDialog::new().add_filter("File MIDI", &["mid"]).set_file_name("prova mappa MIDI.mid").save_file() else {
+            return;
+        };
+        let p = midi::test_project(&self.project, 4);
+        let (bytes, rep) = midi::build(&p, midi::SmfType::Single);
+        self.status = match std::fs::write(&path, bytes) {
+            Ok(()) => format!("MIDI di prova: {} note a 120 BPM (B1·S1 a battuta 1, B1·S2 a battuta 2…, blackout alla fine)", rep.notes),
+            Err(e) => format!("Errore di scrittura: {e}"),
+        };
+    }
+
+    fn export_sheet(&mut self) {
+        let Some(path) = rfd::FileDialog::new()
+            .add_filter("Pagina HTML", &["html"])
+            .set_file_name(format!("{} scheda luci.html", self.project.title))
+            .save_file()
+        else {
+            return;
+        };
+        match std::fs::write(&path, sheet::build(&self.project)) {
+            Ok(()) => self.status = format!("Scheda salvata: {} (aprila nel browser e stampala)", path.display()),
+            Err(e) => self.status = format!("Errore di scrittura: {e}"),
+        }
+    }
+
+    // ---------- pannelli ----------
+
+    fn top_bar(&mut self, ctx: &egui::Context) {
+        egui::TopBottomPanel::top("menu").show(ctx, |ui| {
+            egui::menu::bar(ui, |ui| {
+                ui.menu_button("File", |ui| {
+                    if ui.button("Nuovo progetto").clicked() {
+                        let console = self.project.console.clone();
+                        let fixtures = self.project.fixtures.clone();
+                        let scenes = self.project.scenes.clone();
+                        let stage = self.project.stage;
+                        self.project = Project { console, fixtures, scenes, stage, ..Default::default() };
+                        self.path = None;
+                        self.clip = None;
+                        self.player = None;
+                        self.clock = None;
+                        self.pos_sec = 0.0;
+                        self.dirty = false;
+                        self.status = "Nuovo progetto (luci, scene e profilo centralina mantenuti)".into();
+                        ui.close_menu();
+                    }
+                    if ui.button("Apri…").clicked() {
+                        ui.close_menu();
+                        if let Some(p) = rfd::FileDialog::new().add_filter("Progetto Luci3D", &[PROJECT_EXT]).pick_file() {
+                            self.open_project(&p);
+                        }
+                    }
+                    if ui.button("Salva   (Ctrl+S)").clicked() {
+                        ui.close_menu();
+                        self.save(false);
+                    }
+                    if ui.button("Salva con nome…").clicked() {
+                        ui.close_menu();
+                        self.save(true);
+                    }
+                    ui.separator();
+                    if ui.button("Carica audio di riferimento…").clicked() {
+                        ui.close_menu();
+                        self.choose_audio();
+                    }
+                    ui.separator();
+                    if ui.button("Esporta MIDI (tipo 0, una traccia)…").clicked() {
+                        ui.close_menu();
+                        self.export_midi(midi::SmfType::Single);
+                    }
+                    if ui.button("Esporta MIDI (tipo 1, multitraccia)…").clicked() {
+                        ui.close_menu();
+                        self.export_midi(midi::SmfType::Multi);
+                    }
+                    if ui.button("MIDI di prova (scene banchi 1–4, una per battuta)…").clicked() {
+                        ui.close_menu();
+                        self.export_test_midi();
+                    }
+                    if ui.button("Scheda di programmazione (HTML)…").clicked() {
+                        ui.close_menu();
+                        self.export_sheet();
+                    }
+                });
+                ui.menu_button("Aiuto", |ui| {
+                    ui.label(
+                        "Spazio: play/pausa · Home: inizio\n\
+                         1–8: scena del banco in modifica (in riproduzione la inserisce)\n\
+                         B: blackout · Invio: inserisce il richiamo corrente alla testina\n\
+                         Canc: elimina il cue selezionato · frecce sx/dx: spostano il cue selezionato\n\
+                         T: tap tempo · Ctrl+S: salva\n\
+                         Timeline: clic = aggiungi, trascina = sposta, tasto destro = elimina,\n\
+                         rotella = scorri, Ctrl+rotella = zoom, clic sul righello = posizionati",
+                    );
+                });
+                ui.separator();
+                ui.label("Titolo");
+                if ui.add(egui::TextEdit::singleline(&mut self.project.title).desired_width(160.0)).changed() {
+                    self.dirty = true;
+                }
+            });
+            ui.horizontal(|ui| {
+                let play = if self.playing() { "⏸ Pausa" } else { "▶ Play" };
+                if ui.button(play).clicked() {
+                    self.toggle_play();
+                }
+                if ui.button("⏮").on_hover_text("Inizio").clicked() {
+                    self.seek(0.0);
+                }
+                let pos = self.position();
+                let beat = self.playhead_beat();
+                ui.label(
+                    RichText::new(format!(
+                        "{:02}:{:05.2}   battuta {}",
+                        (pos / 60.0) as u32,
+                        pos % 60.0,
+                        self.project.tempo.bar_beat_label(beat.floor())
+                    ))
+                    .monospace()
+                    .size(15.0),
+                );
+                ui.separator();
+                let tm = &mut self.project.tempo;
+                let mut ch = false;
+                ch |= ui.add(egui::DragValue::new(&mut tm.bpm).range(20.0..=300.0).speed(0.05).suffix(" BPM")).changed();
+                if ui.button("Tap").on_hover_text("Batti il tempo (anche tasto T)").clicked() {
+                    self.tap();
+                }
+                let busy = self.beat_rx.is_some();
+                if ui.add_enabled(self.clip.is_some() && !busy, egui::Button::new(if busy { "Analisi…" } else { "Auto" }))
+                    .on_hover_text("Rileva BPM e battuta 1 dall'audio")
+                    .clicked()
+                {
+                    self.detect_beats();
+                }
+                if ui.small_button("×2").on_hover_text("Raddoppia i BPM (la battuta 1 resta dov'è)").clicked() {
+                    self.project.tempo.bpm = (self.project.tempo.bpm * 2.0).min(300.0);
+                    ch = true;
+                }
+                if ui.small_button("÷2").on_hover_text("Dimezza i BPM").clicked() {
+                    self.project.tempo.bpm = (self.project.tempo.bpm / 2.0).max(20.0);
+                    ch = true;
+                }
+                if let Some(info) = &self.beat_info {
+                    ui.weak(info);
+                }
+                let tm = &mut self.project.tempo;
+                ui.label("in");
+                ch |= ui.add(egui::DragValue::new(&mut tm.beats_per_bar).range(1..=12).suffix("/4")).changed();
+                ui.label("Battuta 1 a");
+                ch |= ui.add(egui::DragValue::new(&mut tm.offset_s).range(0.0..=600.0).speed(0.001).suffix(" s").max_decimals(3)).changed();
+                if ui.button("Qui").on_hover_text("La battuta 1 inizia alla posizione della testina").clicked() {
+                    self.project.tempo.offset_s = (pos * 1000.0).round() / 1000.0;
+                    ch = true;
+                }
+                if ui.button("Cambio tempo qui").on_hover_text("Nuovo BPM dalla battuta della testina (uguale al BPM attuale: modificalo nel pannello Profilo)").clicked() {
+                    let b = self.tl.snap(beat, self.project.tempo.beats_per_bar).max(1.0);
+                    let bpm = self.project.tempo.bpm_at(b);
+                    self.project.tempo.changes.push(crate::model::tempo::TempoChange { beat: b, bpm });
+                    ch = true;
+                }
+                self.dirty |= ch;
+                ui.separator();
+                if ui.add(egui::Slider::new(&mut self.volume, 0.0..=1.0).show_value(false).text("Vol")).changed() {
+                    if let Some(p) = &self.player {
+                        p.set_volume(self.volume);
+                    }
+                }
+            });
+        });
+    }
+
+    fn scenes_panel(&mut self, ctx: &egui::Context) {
+        egui::SidePanel::left("scene").resizable(true).default_width(380.0).show(ctx, |ui| {
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                ui.heading("Richiami");
+                let banks = self.project.console.banks;
+                let per = self.project.console.scenes_per_bank;
+                ui.horizontal(|ui| {
+                    if ui.button("◀").clicked() && self.edit_bank > 1 {
+                        self.edit_bank -= 1;
+                    }
+                    ui.add(egui::DragValue::new(&mut self.edit_bank).range(1..=banks).prefix("Banco "));
+                    if ui.button("▶").clicked() && self.edit_bank < banks {
+                        self.edit_bank += 1;
+                    }
+                });
+                ui.horizontal_wrapped(|ui| {
+                    for s in 1..=per {
+                        let t = Trigger::Scene { bank: self.edit_bank, scene: s };
+                        let defined = self.project.scene(self.edit_bank, s).is_some();
+                        let name = self.project.scene(self.edit_bank, s).map(|x| x.name.clone()).unwrap_or_default();
+                        let mut txt = RichText::new(format!("S{s}"));
+                        if defined {
+                            txt = txt.color(timeline::trigger_color(&t)).strong();
+                        }
+                        let r = ui.selectable_label(self.current == t, txt);
+                        let note = self.project.console.note_for(t).map(|n| format!("nota {n} ({})", self.project.console.note_name(n))).unwrap_or_else(|| "fuori mappa MIDI".into());
+                        let r = r.on_hover_text(if name.is_empty() { note } else { format!("{name} · {note}") });
+                        if r.clicked() {
+                            self.current = t;
+                            self.edit_scene = s;
+                        }
+                    }
+                });
+                ui.horizontal_wrapped(|ui| {
+                    for n in 1..=self.project.console.chases {
+                        let t = Trigger::Chase { n };
+                        if ui.selectable_label(self.current == t, format!("Chase {n}")).clicked() {
+                            self.current = t;
+                        }
+                    }
+                    if ui.selectable_label(self.current == Trigger::Blackout, "Blackout").clicked() {
+                        self.current = Trigger::Blackout;
+                    }
+                });
+                match self.project.console.note_for(self.current) {
+                    Some(n) => ui.label(format!(
+                        "Richiamo corrente: {} = nota MIDI {n} ({})",
+                        self.current.label(),
+                        self.project.console.note_name(n)
+                    )),
+                    None => ui.colored_label(Color32::from_rgb(240, 120, 80), format!("{}: non raggiungibile via MIDI con il profilo attuale", self.current.label())),
+                };
+                if ui.button("Inserisci alla testina (Invio)").clicked() {
+                    self.insert_at_playhead(self.current);
+                }
+
+                if let Trigger::Chase { n } = self.current {
+                    ui.separator();
+                    self.chase_editor(ui, n);
+                }
+
+                ui.separator();
+                self.scene_editor(ui);
+            });
+        });
+    }
+
+    fn chase_editor(&mut self, ui: &mut egui::Ui, n: u8) {
+        ui.label(RichText::new(format!("Chase {n} (solo per l'anteprima)")).strong());
+        ui.small("Sulla centralina la velocità del chase dipende dal fader Speed: qui imposti passi e durata per vederlo in anteprima.");
+        if self.project.chase(n).is_none() {
+            if ui.button("Definisci passi").clicked() {
+                self.project.chases.push(crate::model::Chase { n, steps: Vec::new(), step_beats: 1.0 });
+                self.dirty = true;
+            }
+            return;
+        }
+        let (eb, es) = (self.edit_bank, self.edit_scene);
+        let c = self.project.chases.iter_mut().find(|c| c.n == n).unwrap();
+        let mut ch = false;
+        ch |= ui.add(egui::DragValue::new(&mut c.step_beats).range(0.125..=16.0).speed(0.05).prefix("Passo ").suffix(" quarti")).changed();
+        let steps: Vec<String> = c.steps.iter().map(|(b, s)| format!("B{b}·S{s}")).collect();
+        ui.label(if steps.is_empty() { "Nessun passo".into() } else { steps.join("  >  ") });
+        ui.horizontal(|ui| {
+            if ui.button(format!("+ B{eb}·S{es}")).clicked() {
+                c.steps.push((eb, es));
+                ch = true;
+            }
+            if ui.button("Togli ultimo").clicked() {
+                c.steps.pop();
+                ch = true;
+            }
+        });
+        self.dirty |= ch;
+    }
+
+    /// Salva nella scena in modifica i valori che arrivano dalla centralina
+    fn capture_scene(&mut self) {
+        let Some(frame) = self.capture.as_ref().and_then(|c| c.current()) else {
+            self.status = "Niente da catturare: nessun segnale DMX dalla centralina".into();
+            return;
+        };
+        let (bank, sc) = (self.edit_bank, self.edit_scene);
+        let n = self.project.console.total_channels();
+        let mut v = frame;
+        v.resize(n, 0);
+        let lit = v.iter().filter(|&&x| x > 0).count();
+        self.project.scene_mut(bank, sc).values = v;
+        self.dirty = true;
+        self.status = format!("Catturata B{bank}·S{sc} ({lit} canali accesi)");
+        if self.capture_advance {
+            let per = self.project.console.scenes_per_bank;
+            if sc < per {
+                self.edit_scene += 1;
+            } else if bank < self.project.console.banks {
+                self.edit_bank += 1;
+                self.edit_scene = 1;
+            }
+            self.current = Trigger::Scene { bank: self.edit_bank, scene: self.edit_scene };
+        }
+    }
+
+    fn capture_ui(&mut self, ui: &mut egui::Ui) {
+        egui::CollapsingHeader::new("Cattura dalla centralina (Arduino + shield DMX)")
+            .default_open(self.capture.is_some())
+            .show(ui, |ui| {
+                if let Some(c) = &self.capture {
+                    let (ok, msg) = c.status();
+                    ui.colored_label(if ok { Color32::from_rgb(120, 220, 120) } else { Color32::from_rgb(240, 180, 80) }, msg);
+                    let port = c.port.clone();
+                    let mut close = false;
+                    ui.horizontal(|ui| {
+                        ui.label(format!("Porta {port}"));
+                        close = ui.button("Scollega").clicked();
+                    });
+                    if close {
+                        self.capture = None;
+                    }
+                } else {
+                    ui.horizontal(|ui| {
+                        let ports = crate::capture::ports();
+                        if !ports.contains(&self.capture_port) {
+                            self.capture_port = ports.iter().find(|p| p.contains("usb") || p.contains("COM")).or(ports.first()).cloned().unwrap_or_default();
+                        }
+                        egui::ComboBox::from_id_salt("porta").width(170.0)
+                            .selected_text(if self.capture_port.is_empty() { "nessuna porta" } else { &self.capture_port })
+                            .show_ui(ui, |ui| {
+                                for p in &ports {
+                                    ui.selectable_value(&mut self.capture_port, p.clone(), p);
+                                }
+                            });
+                        if ui.add_enabled(!self.capture_port.is_empty(), egui::Button::new("Collega")).clicked() {
+                            match crate::capture::Capture::open(&self.capture_port) {
+                                Ok(c) => {
+                                    self.capture = Some(c);
+                                    self.status = "Arduino collegato".into();
+                                }
+                                Err(e) => self.status = e,
+                            }
+                        }
+                    });
+                    ui.small("Sketch: firmware/luci3d_cattura_dmx. DMX OUT della centralina → ingresso XLR della shield.");
+                }
+                if self.capture.is_some() {
+                    ui.checkbox(&mut self.live_preview, "Il palco mostra la centralina in tempo reale");
+                    ui.checkbox(&mut self.capture_advance, "Dopo la cattura passa alla scena successiva");
+                    let (b, s) = (self.edit_bank, self.edit_scene);
+                    if ui.button(RichText::new(format!("Cattura in B{b}·S{s}   (tasto C)")).strong()).clicked() {
+                        self.capture_scene();
+                    }
+                    ui.small("Richiama la stessa scena sulla centralina, poi premi Cattura.");
+                }
+            });
+    }
+
+    fn scene_editor(&mut self, ui: &mut egui::Ui) {
+        self.capture_ui(ui);
+        ui.separator();
+        let (bank, sc) = (self.edit_bank, self.edit_scene);
+        ui.heading(format!("Scena B{bank}·S{sc}"));
+        ui.small("Copia qui i valori programmati sulla centralina (o programmali qui e poi riportali con la scheda).");
+        let exists = self.project.scene(bank, sc).is_some();
+        ui.checkbox(&mut self.preview_edit, "Mostra questa scena sul palco (a riproduzione ferma)");
+        if !exists {
+            if ui.button("Crea scena").clicked() {
+                self.project.scene_mut(bank, sc);
+                self.dirty = true;
+            }
+            if let Some(clip) = &self.clipboard {
+                if ui.button("Incolla scena copiata").clicked() {
+                    let v = clip.clone();
+                    self.project.scene_mut(bank, sc).values = v;
+                    self.dirty = true;
+                }
+            }
+            return;
+        }
+        let per = self.project.console.channels_per_scanner as usize;
+        let scanners = self.project.console.scanners;
+        // Etichette canale dalle fixture
+        let labels: Vec<String> = (1..=self.project.console.total_channels())
+            .map(|ch| {
+                self.project
+                    .fixtures
+                    .iter()
+                    .find_map(|f| {
+                        let a = f.address as usize;
+                        (ch >= a && ch < a + f.roles.len()).then(|| format!("{}\n{}", short_name(&f.name), f.channel_label(ch - a)))
+                    })
+                    .unwrap_or_default()
+            })
+            .collect();
+        let mut changed = false;
+        ui.horizontal(|ui| {
+            ui.label("Nome");
+            let s = self.project.scene_mut(bank, sc);
+            changed |= ui.text_edit_singleline(&mut s.name).changed();
+        });
+        ui.horizontal(|ui| {
+            if ui.button("Copia").clicked() {
+                self.clipboard = Some(self.project.scene_mut(bank, sc).values.clone());
+            }
+            if let Some(clip) = self.clipboard.clone() {
+                if ui.button("Incolla").clicked() {
+                    self.project.scene_mut(bank, sc).values = clip;
+                    changed = true;
+                }
+            }
+            if ui.button("Azzera").clicked() {
+                self.project.scene_mut(bank, sc).values.fill(0);
+                changed = true;
+            }
+            if ui.button("Elimina").clicked() {
+                self.project.scenes.retain(|s| !(s.bank == bank && s.scene == sc));
+                changed = true;
+            }
+        });
+        if self.project.scene(bank, sc).is_none() {
+            self.dirty |= changed;
+            return;
+        }
+        ui.label("Tasto Scanner:");
+        ui.horizontal_wrapped(|ui| {
+            for s in 1..=scanners {
+                let used = {
+                    let v = &self.project.scene(bank, sc).unwrap().values;
+                    v[(s as usize - 1) * per..(s as usize * per).min(v.len())].iter().any(|&x| x > 0)
+                };
+                let txt = if used { RichText::new(format!("{s}")).strong().color(Color32::from_rgb(120, 200, 255)) } else { RichText::new(format!("{s}")) };
+                if ui.selectable_label(self.edit_scanner == s, txt).clicked() {
+                    self.edit_scanner = s;
+                }
+            }
+        });
+        let base = (self.edit_scanner as usize - 1) * per;
+        let values = &mut self.project.scene_mut(bank, sc).values;
+        egui::ScrollArea::horizontal().id_salt("fader").show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.spacing_mut().slider_width = 140.0;
+                for i in 0..per {
+                    let ch = base + i;
+                    if ch >= values.len() {
+                        break;
+                    }
+                    ui.vertical(|ui| {
+                        ui.set_width(34.0);
+                        ui.small(format!("{}", i + 1));
+                        let mut v = values[ch];
+                        if ui.add(egui::Slider::new(&mut v, 0..=255).vertical().show_value(false)).changed() {
+                            values[ch] = v;
+                            changed = true;
+                        }
+                        if ui.add(egui::DragValue::new(&mut v).range(0..=255)).changed() {
+                            values[ch] = v;
+                            changed = true;
+                        }
+                        ui.small(&labels[ch]).on_hover_text(format!("Canale DMX {}", ch + 1));
+                    });
+                }
+            });
+        });
+        self.dirty |= changed;
+    }
+
+    /// Aggiunge una luce al primo tasto Scanner libero (una luce per Scanner, come si fa di solito)
+    fn add_fixture(&mut self, mut f: Fixture) {
+        let per = self.project.console.channels_per_scanner as u16;
+        let next = self.project.fixtures.iter().map(|f| f.last_channel()).max().unwrap_or(0);
+        f.address = next.div_ceil(per) * per + 1;
+        let n = self.project.fixtures.len();
+        let [w, h, _] = self.project.stage;
+        let is_fog = f.roles.contains(&fixture::Role::Fog);
+        f.pos = if is_fog { [w * 0.4, 0.2, -1.0] } else { [-w / 2.0 + 0.6 + (n as f32 % (w - 1.0).max(1.0)), h * 0.9, 0.0] };
+        self.project.fixtures.push(f);
+        self.stage.selected = Some(self.project.fixtures.len() - 1);
+        self.dirty = true;
+    }
+
+    /// Cartelle dove di solito sta la libreria di QLC+
+    fn qxf_start_dir() -> Option<PathBuf> {
+        let mut cands = vec![
+            PathBuf::from("fixtures"),
+            PathBuf::from(r"C:\QLC+\Fixtures"),
+            PathBuf::from("/Applications/QLC+.app/Contents/Resources/Fixtures"),
+        ];
+        if let Ok(exe) = std::env::current_exe() {
+            if let Some(d) = exe.parent() {
+                cands.insert(0, d.join("fixtures"));
+                // App per Mac: Luci3D.app/Contents/MacOS/luci3d → Contents/Resources/fixtures
+                cands.insert(1, d.join("../Resources/fixtures"));
+            }
+        }
+        // Cartella del progetto (quando si avvia da sorgente)
+        cands.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures"));
+        cands.into_iter().find(|p| p.is_dir())
+    }
+
+    /// Apre la ricerca nella libreria; al primo uso indicizza i file in un thread
+    fn open_library(&mut self) {
+        self.lib_open = true;
+        if self.lib.is_none() && self.lib_rx.is_none() {
+            let Some(dir) = Self::qxf_start_dir() else {
+                self.status = "Cartella fixtures non trovata: copiala accanto al programma".into();
+                return;
+            };
+            let (tx, rx) = mpsc::channel();
+            std::thread::spawn(move || {
+                let _ = tx.send(crate::model::qlc::scan_library(&dir));
+            });
+            self.lib_rx = Some(rx);
+        }
+    }
+
+    fn load_qxf(&mut self, path: &Path) {
+        let res = std::fs::read_to_string(path).map_err(|e| e.to_string()).and_then(|t| crate::model::qlc::parse(&t));
+        match res {
+            Ok(def) => {
+                // Preferisce la modalità a 9 canali se c'è (più comoda con 16 fader per Scanner)
+                let m = def.modes.iter().position(|m| m.channels.len() == 9).unwrap_or(0);
+                self.pending_qxf = Some((def, m));
+            }
+            Err(e) => self.status = format!("Impossibile leggere {}: {e}", path.display()),
+        }
+    }
+
+    fn library_window(&mut self, ctx: &egui::Context) {
+        if let Some(rx) = &self.lib_rx {
+            if let Ok(lib) = rx.try_recv() {
+                self.lib = Some(lib);
+                self.lib_rx = None;
+            } else {
+                ctx.request_repaint();
+            }
+        }
+        if !self.lib_open {
+            return;
+        }
+        let mut open = true;
+        let mut chosen: Option<PathBuf> = None;
+        let mut from_file = false;
+        egui::Window::new("Libreria luci (QLC+)").default_size([520.0, 480.0]).open(&mut open).show(ctx, |ui| {
+            let Some(lib) = &self.lib else {
+                ui.horizontal(|ui| {
+                    ui.spinner();
+                    ui.label("Lettura della libreria…");
+                });
+                return;
+            };
+            ui.horizontal(|ui| {
+                ui.label("Cerca");
+                let r = ui.add(egui::TextEdit::singleline(&mut self.lib_query).hint_text("es. lixada moving, par rgbw, fog").desired_width(280.0));
+                if self.lib_focus {
+                    r.request_focus();
+                    self.lib_focus = false;
+                }
+                if ui.button("Da file…").on_hover_text("Un .qxf scaricato altrove").clicked() {
+                    from_file = true;
+                }
+            });
+            let hits = crate::model::qlc::search(lib, &self.lib_query);
+            ui.weak(format!("{} modelli su {}", hits.len(), lib.len()));
+            ui.separator();
+            let row_h = ui.text_style_height(&egui::TextStyle::Body) + 6.0;
+            egui::ScrollArea::vertical().auto_shrink([false, false]).show_rows(ui, row_h, hits.len(), |ui, range| {
+                for e in &hits[range] {
+                    ui.horizontal(|ui| {
+                        if ui.selectable_label(false, format!("{} — {}", e.manufacturer, e.model)).clicked() {
+                            chosen = Some(e.path.clone());
+                        }
+                        ui.weak(&e.kind);
+                    });
+                }
+            });
+        });
+        if from_file {
+            self.lib_open = false;
+            self.import_qxf();
+        } else if let Some(p) = chosen {
+            self.lib_open = false;
+            self.load_qxf(&p);
+        } else {
+            self.lib_open = open;
+        }
+    }
+
+    fn import_qxf(&mut self) {
+        let mut dlg = rfd::FileDialog::new().add_filter("Fixture QLC+", &["qxf"]);
+        if let Some(d) = Self::qxf_start_dir() {
+            dlg = dlg.set_directory(d);
+        }
+        let Some(path) = dlg.pick_file() else { return };
+        self.load_qxf(&path);
+    }
+
+    /// Finestra per scegliere la modalità canali del modello importato
+    fn qxf_window(&mut self, ctx: &egui::Context) {
+        let Some((def, mut mode)) = self.pending_qxf.take() else { return };
+        let mut open = true;
+        let mut add = false;
+        egui::Window::new("Importa da QLC+").collapsible(false).resizable(false).open(&mut open).show(ctx, |ui| {
+            ui.label(RichText::new(def.title()).strong());
+            if !def.kind.is_empty() {
+                ui.small(&def.kind);
+            }
+            ui.label("Modalità canali (deve essere quella impostata sul display della luce):");
+            for (i, m) in def.modes.iter().enumerate() {
+                ui.radio_value(&mut mode, i, format!("{} ({} canali)", m.name, m.channels.len()));
+            }
+            ui.separator();
+            egui::Grid::new("qxf_ch").striped(true).show(ui, |ui| {
+                for (k, c) in def.modes[mode].channels.iter().enumerate() {
+                    ui.label(format!("{}", k + 1));
+                    ui.label(&c.name);
+                    ui.weak(c.role.short());
+                    ui.end_row();
+                }
+            });
+            if ui.button("Aggiungi la luce").clicked() {
+                add = true;
+            }
+        });
+        if add {
+            let n = self.project.fixtures.len() + 1;
+            let short: String = def.model.split_whitespace().take(2).collect::<Vec<_>>().join(" ");
+            let f = def.to_fixture(mode, format!("{short} {n}"), 1);
+            self.status = format!("Aggiunta {} ({})", f.name, f.model);
+            self.add_fixture(f);
+        } else if open {
+            self.pending_qxf = Some((def, mode));
+        }
+    }
+
+    fn fixtures_panel(&mut self, ctx: &egui::Context) {
+        egui::SidePanel::right("luci").resizable(true).default_width(320.0).max_width(420.0).show(ctx, |ui| {
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                ui.heading("Luci");
+                let presets = fixture::presets();
+                ui.horizontal(|ui| {
+                    egui::ComboBox::from_id_salt("preset").width(200.0).selected_text(presets[self.new_preset].0).show_ui(ui, |ui| {
+                        for (i, (n, _)) in presets.iter().enumerate() {
+                            ui.selectable_value(&mut self.new_preset, i, *n);
+                        }
+                    });
+                    if ui.button("Aggiungi").clicked() {
+                        let (name, roles) = presets[self.new_preset].clone();
+                        let n = self.project.fixtures.len() + 1;
+                        let is_fog = roles == vec![fixture::Role::Fog];
+                        let f = Fixture {
+                            name: format!("{} {n}", name.split(' ').next().unwrap_or("Luce")),
+                            roles,
+                            aim: [0.0, if is_fog { 90.0 } else { 20.0 }],
+                            ..Default::default()
+                        };
+                        self.add_fixture(f);
+                    }
+                });
+                if ui
+                    .button("Cerca modello nella libreria…")
+                    .on_hover_text("1.781 modelli di QLC+: canali e valori esatti di ogni luce")
+                    .clicked()
+                {
+                    self.lib_focus = true;
+                    self.open_library();
+                }
+                ui.separator();
+                let mut remove = None;
+                let n_total = self.project.console.total_channels() as u16;
+                let per = self.project.console.channels_per_scanner as usize;
+                for i in 0..self.project.fixtures.len() {
+                    let sel = self.stage.selected == Some(i);
+                    let overlap = {
+                        let f = &self.project.fixtures[i];
+                        self.project.fixtures.iter().enumerate().any(|(j, g)| j != i && f.address <= g.last_channel() && g.address <= f.last_channel())
+                    };
+                    let f = &mut self.project.fixtures[i];
+                    let (sc, fd) = self.project.console.scanner_fader(f.address as usize);
+                    let head = format!("{}  ·  DMX {}–{}  ·  Scanner {sc}/fader {fd}", f.name, f.address, f.last_channel());
+                    let resp = egui::CollapsingHeader::new(RichText::new(head).color(if sel { Color32::WHITE } else { Color32::LIGHT_GRAY }))
+                        .id_salt(("fx", i))
+                        .default_open(false)
+                        .show(ui, |ui| {
+                            let mut ch = false;
+                            if !f.model.is_empty() {
+                                ui.weak(&f.model);
+                            }
+                            ui.horizontal(|ui| {
+                                ui.label("Nome");
+                                ch |= ui.text_edit_singleline(&mut f.name).changed();
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Indirizzo DMX");
+                                ch |= ui.add(egui::DragValue::new(&mut f.address).range(1..=n_total)).changed();
+                            });
+                            ui.horizontal_wrapped(|ui| {
+                                ui.label("Canali:");
+                                for (k, r) in f.roles.iter_mut().enumerate() {
+                                    egui::ComboBox::from_id_salt(("role", i, k)).width(52.0).selected_text(r.short()).show_ui(ui, |ui| {
+                                        for opt in fixture::Role::ALL {
+                                            ch |= ui.selectable_value(r, opt, opt.short()).changed();
+                                        }
+                                    });
+                                }
+                                if ui.small_button("+").clicked() {
+                                    f.roles.push(fixture::Role::Other);
+                                    ch = true;
+                                }
+                                if f.roles.len() > 1 && ui.small_button("-").clicked() {
+                                    f.roles.pop();
+                                    ch = true;
+                                }
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Pos (m)");
+                                for (k, n) in ["x", "y", "z"].iter().enumerate() {
+                                    ch |= ui.add(egui::DragValue::new(&mut f.pos[k]).speed(0.05).prefix(format!("{n} ")).max_decimals(2)).changed();
+                                }
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Puntamento");
+                                ch |= ui.add(egui::DragValue::new(&mut f.aim[0]).range(-180.0..=180.0).suffix("° oriz")).changed();
+                                ch |= ui.add(egui::DragValue::new(&mut f.aim[1]).range(0.0..=180.0).suffix("° da verticale")).changed();
+                            });
+                            if (f.address as usize - 1) / per != (f.last_channel() as usize - 1) / per {
+                                ui.colored_label(Color32::from_rgb(240, 180, 80), "Occupa due tasti Scanner");
+                            }
+                            if f.last_channel() > n_total {
+                                ui.colored_label(Color32::from_rgb(240, 100, 80), "Supera i canali della centralina");
+                            }
+                            if ui.button("Rimuovi").clicked() {
+                                remove = Some(i);
+                            }
+                            ch
+                        });
+                    if resp.header_response.clicked() {
+                        self.stage.selected = Some(i);
+                    }
+                    if resp.body_returned == Some(true) {
+                        self.dirty = true;
+                    }
+                    if overlap {
+                        ui.colored_label(Color32::from_rgb(240, 100, 80), "  ! canali sovrapposti a un'altra luce");
+                    }
+                }
+                if let Some(i) = remove {
+                    self.project.fixtures.remove(i);
+                    self.stage.selected = None;
+                    self.dirty = true;
+                }
+
+                ui.separator();
+                egui::CollapsingHeader::new("Profilo centralina e mappa MIDI").show(ui, |ui| self.profile_editor(ui));
+                egui::CollapsingHeader::new("Cambi di tempo").show(ui, |ui| self.tempo_editor(ui));
+            });
+        });
+    }
+
+    fn profile_editor(&mut self, ui: &mut egui::Ui) {
+        let c = &mut self.project.console;
+        let mut ch = false;
+        ui.horizontal(|ui| {
+            ui.label("Nome");
+            ch |= ui.text_edit_singleline(&mut c.name).changed();
+        });
+        egui::Grid::new("profilo").num_columns(2).show(ui, |ui| {
+            let m = &mut c.midi;
+            ui.label("Canale MIDI");
+            ch |= ui.add(egui::DragValue::new(&mut m.channel).range(1..=16)).changed();
+            ui.end_row();
+            ui.label("Nota banco 1 · scena 1");
+            ch |= ui.add(egui::DragValue::new(&mut m.scene_note_base).range(0..=127)).changed();
+            ui.end_row();
+            ui.label("Banchi raggiungibili via MIDI");
+            ch |= ui.add(egui::DragValue::new(&mut m.banks_via_midi).range(1..=30)).changed();
+            ui.end_row();
+            ui.label("Nota chase 1");
+            ch |= ui.add(egui::DragValue::new(&mut m.chase_note_base).range(0..=127)).changed();
+            ui.end_row();
+            ui.label("Nota blackout");
+            ch |= ui.add(egui::DragValue::new(&mut m.blackout_note).range(0..=127)).changed();
+            ui.end_row();
+            ui.label("Velocity");
+            ch |= ui.add(egui::DragValue::new(&mut m.velocity).range(1..=127)).changed();
+            ui.end_row();
+            ui.label("Durata nota (sedicesimi)");
+            ch |= ui.add(egui::DragValue::new(&mut m.note_len_16th).range(1..=16)).changed();
+            ui.end_row();
+            ui.label("Banchi / scene per banco");
+            ui.horizontal(|ui| {
+                ch |= ui.add(egui::DragValue::new(&mut c.banks).range(1..=60)).changed();
+                ch |= ui.add(egui::DragValue::new(&mut c.scenes_per_bank).range(1..=16)).changed();
+            });
+            ui.end_row();
+            ui.label("Chase");
+            ch |= ui.add(egui::DragValue::new(&mut c.chases).range(0..=12)).changed();
+            ui.end_row();
+        });
+        ui.small("Nota = base + (banco-1)×scene per banco + (scena-1). Verifica con la tastiera MIDI: se una scena risponde a un'altra nota, aggiungi un'eccezione.");
+        ui.label("Eccezioni (banco, scena, nota):");
+        let mut remove = None;
+        for (i, o) in c.midi.overrides.iter_mut().enumerate() {
+            ui.horizontal(|ui| {
+                ch |= ui.add(egui::DragValue::new(&mut o.0).range(1..=60).prefix("B")).changed();
+                ch |= ui.add(egui::DragValue::new(&mut o.1).range(1..=16).prefix("S")).changed();
+                ch |= ui.add(egui::DragValue::new(&mut o.2).range(0..=127).prefix("nota ")).changed();
+                if ui.small_button("x").clicked() {
+                    remove = Some(i);
+                }
+            });
+        }
+        if let Some(i) = remove {
+            c.midi.overrides.remove(i);
+            ch = true;
+        }
+        if ui.button("+ eccezione").clicked() {
+            c.midi.overrides.push((1, 1, 0));
+            ch = true;
+        }
+        if ch {
+            self.dirty = true;
+            self.project.normalize();
+        }
+    }
+
+    fn tempo_editor(&mut self, ui: &mut egui::Ui) {
+        let mut remove = None;
+        let mut ch = false;
+        let bpb = self.project.tempo.beats_per_bar.max(1) as f64;
+        for (i, c) in self.project.tempo.changes.iter_mut().enumerate() {
+            ui.horizontal(|ui| {
+                let mut bar = c.beat / bpb + 1.0;
+                if ui.add(egui::DragValue::new(&mut bar).range(1.0..=999.0).speed(0.05).prefix("battuta ").max_decimals(2)).changed() {
+                    c.beat = (bar - 1.0) * bpb;
+                    ch = true;
+                }
+                ch |= ui.add(egui::DragValue::new(&mut c.bpm).range(20.0..=300.0).speed(0.05).suffix(" BPM")).changed();
+                if ui.small_button("x").clicked() {
+                    remove = Some(i);
+                }
+            });
+        }
+        if let Some(i) = remove {
+            self.project.tempo.changes.remove(i);
+            ch = true;
+        }
+        if self.project.tempo.changes.is_empty() {
+            ui.small("Nessuno: il brano ha tempo costante. Usa «Cambio tempo qui» nella barra in alto.");
+        }
+        self.dirty |= ch;
+    }
+
+    fn timeline_panel(&mut self, ctx: &egui::Context) {
+        egui::TopBottomPanel::bottom("timeline").resizable(true).default_height(270.0).min_height(170.0).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label("Aggancio");
+                let names = [(0u32, "battuta"), (1, "1/4"), (2, "1/8"), (4, "1/16"), (3, "terzine")];
+                let cur = names.iter().find(|n| n.0 == self.tl.snap_div).map(|n| n.1).unwrap_or("?");
+                egui::ComboBox::from_id_salt("snap").width(80.0).selected_text(cur).show_ui(ui, |ui| {
+                    for (v, n) in names {
+                        ui.selectable_value(&mut self.tl.snap_div, v, n);
+                    }
+                });
+                ui.add(egui::Slider::new(&mut self.tl.px_per_beat, 4.0..=400.0).logarithmic(true).show_value(false).text("Zoom"));
+                ui.checkbox(&mut self.tl.follow, "Segui");
+                ui.separator();
+                ui.add(egui::TextEdit::singleline(&mut self.new_section).desired_width(90.0));
+                if ui.button("+ Sezione").on_hover_text("Etichetta alla battuta della testina").clicked() {
+                    let beat = self.tl.snap(self.playhead_beat(), self.project.tempo.beats_per_bar);
+                    self.project.sections.push(Section { beat, name: self.new_section.clone() });
+                    self.project.sort_cues();
+                    self.dirty = true;
+                }
+                if !self.project.sections.is_empty() && ui.button("- ultima sez.").clicked() {
+                    let ph = self.playhead_beat();
+                    if let Some(i) = self.project.sections.iter().rposition(|s| s.beat <= ph + 1e-6) {
+                        self.project.sections.remove(i);
+                        self.dirty = true;
+                    }
+                }
+                ui.separator();
+                if let Some(i) = self.tl.selected {
+                    if let Some(c) = self.project.cues.get(i) {
+                        ui.label(format!("Selezionato: {} a {}", c.trigger.label(), self.project.tempo.bar_beat_label(c.beat)));
+                        if ui.button("Sostituisci col corrente").clicked() {
+                            let cur = self.current;
+                            self.project.cues[i].trigger = cur;
+                            self.dirty = true;
+                        }
+                        if ui.button("Elimina").clicked() {
+                            self.project.cues.remove(i);
+                            self.tl.selected = None;
+                            self.dirty = true;
+                        }
+                    }
+                }
+                ui.label(format!("{} cue", self.project.cues.len()));
+            });
+            let pos = self.position();
+            let playing = self.playing();
+            if let Some(TimelineAction::Seek(s)) =
+                timeline::show(ui, &mut self.tl, &mut self.project, self.clip.as_ref(), pos, playing, self.current, &mut self.dirty)
+            {
+                self.seek(s);
+            }
+        });
+    }
+
+    fn shortcuts(&mut self, ctx: &egui::Context) {
+        if ctx.wants_keyboard_input() {
+            return;
+        }
+        let (space, home, del, enter, b, t, save, left, right, num, cap) = ctx.input(|i| {
+            let num = (0..8).find(|k| {
+                let keys = [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8];
+                i.key_pressed(keys[*k])
+            });
+            (
+                i.key_pressed(Key::Space),
+                i.key_pressed(Key::Home),
+                i.key_pressed(Key::Delete) || i.key_pressed(Key::Backspace),
+                i.key_pressed(Key::Enter),
+                i.key_pressed(Key::B),
+                i.key_pressed(Key::T),
+                i.modifiers.command && i.key_pressed(Key::S),
+                i.key_pressed(Key::ArrowLeft),
+                i.key_pressed(Key::ArrowRight),
+                num,
+                i.key_pressed(Key::C),
+            )
+        });
+        if space {
+            self.toggle_play();
+        }
+        if cap && self.capture.is_some() {
+            self.capture_scene();
+        }
+        if home {
+            self.seek(0.0);
+        }
+        if save {
+            self.save(false);
+        }
+        if t {
+            self.tap();
+        }
+        if del {
+            if let Some(i) = self.tl.selected.take() {
+                if i < self.project.cues.len() {
+                    self.project.cues.remove(i);
+                    self.dirty = true;
+                }
+            }
+        }
+        if left || right {
+            if let Some(c) = self.tl.selected.and_then(|i| self.project.cues.get_mut(i)) {
+                let step = if self.tl.snap_div == 0 { self.project.tempo.beats_per_bar as f64 } else { 1.0 / self.tl.snap_div as f64 };
+                c.beat = (c.beat + if right { step } else { -step }).max(-16.0);
+                let moved = c.clone();
+                self.project.sort_cues();
+                self.tl.selected = self.project.cues.iter().position(|x| *x == moved);
+                self.dirty = true;
+            }
+        }
+        if let Some(k) = num {
+            let s = k as u8 + 1;
+            if s <= self.project.console.scenes_per_bank {
+                self.current = Trigger::Scene { bank: self.edit_bank, scene: s };
+                self.edit_scene = s;
+                if self.playing() {
+                    self.insert_at_playhead(self.current);
+                }
+            }
+        }
+        if b {
+            self.current = Trigger::Blackout;
+            if self.playing() {
+                self.insert_at_playhead(Trigger::Blackout);
+            }
+        }
+        if enter {
+            self.insert_at_playhead(self.current);
+        }
+    }
+}
+
+fn short_name(s: &str) -> String {
+    s.chars().take(6).collect()
+}
+
+impl eframe::App for LuciApp {
+    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.poll_loading();
+        self.poll_beats();
+        self.shortcuts(ctx);
+        let animating = self.stage.view == stage::ViewKind::Persp && self.project.fixtures.iter().any(|f| f.roles.contains(&fixture::Role::Fog));
+        if self.playing() || self.loading.is_some() || self.beat_rx.is_some() || animating {
+            ctx.request_repaint();
+        }
+
+        let title = format!(
+            "Luci3D — {}{}",
+            self.path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| self.project.title.clone()),
+            if self.dirty { " •" } else { "" }
+        );
+        if title != self.last_title {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
+            self.last_title = title;
+        }
+
+        self.top_bar(ctx);
+        egui::TopBottomPanel::bottom("stato").show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(&self.status);
+            });
+        });
+        self.timeline_panel(ctx);
+        self.scenes_panel(ctx);
+        self.fixtures_panel(ctx);
+        self.library_window(ctx);
+        self.qxf_window(ctx);
+
+        let beat = self.playhead_beat();
+        let live = if self.live_preview && !self.playing() { self.capture.as_ref().and_then(|c| c.current()) } else { None };
+        if self.capture.is_some() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        }
+        let (dmx, active) = if let Some(mut v) = live {
+            v.resize(self.project.console.total_channels(), 0);
+            (v, "dal vivo (centralina)".to_string())
+        } else if self.preview_edit && !self.playing() {
+            let n = self.project.console.total_channels();
+            let v = self.project.scene(self.edit_bank, self.edit_scene).map(|s| s.values.clone()).unwrap_or_else(|| vec![0; n]);
+            (v, format!("Anteprima B{}·S{}", self.edit_bank, self.edit_scene))
+        } else {
+            let (v, c) = self.project.dmx_at(beat);
+            let label = c.map(|c| c.trigger.label()).unwrap_or_else(|| "nessun cue".into());
+            (v, label)
+        };
+        let time = self.position();
+        egui::CentralPanel::default().show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(format!("In uscita: {active}")).strong());
+                if let Some(Trigger::Chase { n }) = self.project.dmx_at(beat).1.map(|c| c.trigger) {
+                    if self.project.chase(n).is_none() {
+                        ui.colored_label(Color32::from_rgb(240, 180, 80), "(chase senza passi definiti: anteprima spenta)");
+                    }
+                }
+            });
+            if stage::header(ui, &mut self.stage, &mut self.project, &mut self.dirty) {
+                if let Some(i) = self.view3d.show(ui, self.render_state.as_ref(), &self.project, &dmx, time, self.stage.selected) {
+                    self.stage.selected = Some(i);
+                }
+            } else {
+                stage::show(ui, &mut self.stage, &mut self.project, &dmx, time, &mut self.dirty);
+            }
+        });
+    }
+}

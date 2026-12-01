@@ -1,0 +1,1 @@
+Libreria fixture di QLC+ (https://github.com/mcallegari/qlcplus), commit 6e7fdae del 2026-11-30, licenza Apache 2.0.

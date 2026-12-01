@@ -1,0 +1,41 @@
+LUCI3D - INSTALLAZIONE SUL MAC (macOS 10.15 Catalina o successivo)
+====================================================================
+
+Serve internet solo per i punti 1 e 2, che si fanno una volta sola.
+Tutti i comandi si scrivono nell'app "Terminale" (Applicazioni > Utility > Terminale),
+premendo Invio dopo ognuno.
+
+1) STRUMENTI APPLE (circa 15-30 minuti)
+   xcode-select --install
+   Compare una finestra: "Installa", accetta la licenza e aspetta la fine.
+   Se dice che sono già installati, va bene così.
+
+2) RUST, il linguaggio del programma (circa 5 minuti)
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   Alla domanda premi Invio (installazione standard). Poi chiudi e riapri il Terminale.
+
+3) COMPILAZIONE (la prima volta 10-30 minuti, il Mac scalda: è normale)
+   Scrivi  cd  seguito da uno spazio, trascina questa cartella dentro il Terminale, premi Invio.
+   Poi:
+   sh compila-mac.sh
+   Alla fine nella cartella compare Luci3D.app.
+
+4) AVVIO
+   Doppio clic su Luci3D.app.
+   Se il Mac la blocca: tasto destro sull'app > Apri > Apri.
+
+PROVA CONSIGLIATA
+   - File > Apri… > cartella esempi > demo.luci3d
+   - Spazio = play: si sente il click e sul palco 3D le luci cambiano a tempo
+   - Nella vista 3D: trascina per ruotare, rotella per lo zoom, pulsanti Pubblico/Regia
+   - Pannello Luci > "Cerca modello nella libreria…" > scrivi "lixada"
+   - File > Esporta MIDI: crea il file da caricare sul B.Beat
+
+SE QUALCOSA NON VA
+   Copia l'ultimo pezzo di testo del Terminale (o fai una foto allo schermo) e mandalo.
+   Per vedere eventuali errori all'avvio:
+   ./Luci3D.app/Contents/MacOS/luci3d
+
+CATTURA SCENE CON ARDUINO (facoltativo)
+   Vedi README.md, sezione "Leggere le scene già salvate nella centralina".
+   Arduino originale: nessun driver. Cloni con chip CH340: installare il driver WCH per macOS.
