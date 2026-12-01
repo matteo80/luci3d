@@ -10,6 +10,7 @@ mod capture;
 mod export;
 mod library;
 mod model;
+mod output;
 mod ui;
 mod update;
 mod view3d;

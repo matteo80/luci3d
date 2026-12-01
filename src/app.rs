@@ -4,7 +4,7 @@ use crate::audio::{self, AudioClip, Player};
 use crate::export::{midi, sheet};
 use crate::model::console::Trigger;
 use crate::model::fixture::{self, Fixture};
-use crate::model::{Cue, Project, Section, PROJECT_EXT};
+use crate::model::{Cue, Destination, Project, Section, PROJECT_EXT};
 use crate::ui::stage::{self, StageState};
 use crate::ui::timeline::{self, TimelineAction, TimelineState};
 use crate::view3d::View3D;
@@ -71,6 +71,16 @@ pub struct LuciApp {
     capture_advance: bool,
     /// Verifica e aggiornamento del programma
     update: crate::update::UpdateState,
+    /// Uscita DMX dal vivo (Art-Net o Luci3D Player via USB)
+    live_out: Option<crate::output::Live>,
+    live_last: Instant,
+    dev_open: bool,
+    dev_port: String,
+    artnet_ip: String,
+    artnet_universe: u16,
+    test_note: u8,
+    /// Caricamento delle scene sul Player in corso: avanzamento e, alla fine, il collegamento
+    upload: Option<(mpsc::Receiver<(crate::output::PlayerLink, Result<(), String>)>, std::sync::Arc<std::sync::Mutex<f32>>)>,
 }
 
 impl LuciApp {
@@ -122,6 +132,14 @@ impl LuciApp {
             live_preview: true,
             capture_advance: true,
             update: Default::default(),
+            live_out: None,
+            live_last: Instant::now(),
+            dev_open: false,
+            dev_port: String::new(),
+            artnet_ip: "255.255.255.255".into(),
+            artnet_universe: 0,
+            test_note: 0,
+            upload: None,
         };
         crate::update::cleanup_previous();
         if app.update.settings.check_at_start {
@@ -235,7 +253,7 @@ impl LuciApp {
         let beat = self.tl.snap(self.playhead_beat(), self.project.tempo.beats_per_bar);
         // Sostituisce un cue già presente sullo stesso punto
         self.project.cues.retain(|c| (c.beat - beat).abs() > 1e-6);
-        self.project.cues.push(Cue { beat, trigger: t });
+        self.project.cues.push(Cue::new(beat, t));
         self.project.sort_cues();
         self.tl.selected = self.project.cues.iter().position(|c| c.beat == beat);
         self.dirty = true;
@@ -429,6 +447,9 @@ impl LuciApp {
         match std::fs::write(&path, bytes) {
             Ok(()) => {
                 self.status = format!("MIDI esportato: {} note", rep.notes);
+                if let Some(w) = self.console_warning() {
+                    self.status += &format!(" · {w}");
+                }
                 if !rep.skipped.is_empty() {
                     self.status += &format!(
                         " · {} cue NON esportati (fuori dalla mappa MIDI): {}",
@@ -438,6 +459,193 @@ impl LuciApp {
                 }
             }
             Err(e) => self.status = format!("Errore di scrittura: {e}"),
+        }
+    }
+
+    /// Cosa la centralina 192W non farà, se il progetto è anche per lei
+    fn console_warning(&self) -> Option<String> {
+        if !self.project.destination.console() {
+            return None;
+        }
+        let mut w = Vec::new();
+        let fades = self.project.cues.iter().filter(|c| c.fade_s > 0.0).count();
+        if fades > 0 {
+            w.push(format!("{fades} dissolvenze che la 192W ignora"));
+        }
+        if self.project.console.total_channels() > 192 {
+            w.push("canali oltre il 192 che la 192W non ha".to_string());
+        }
+        (!w.is_empty()).then(|| format!("Attenzione: {}", w.join(", ")))
+    }
+
+    fn export_show(&mut self) {
+        let Some(path) = self.dialog().add_filter("Scene Luci3D Player", &["bin"]).set_file_name("show.bin").save_file() else {
+            return;
+        };
+        let (bytes, rep) = crate::export::player::show_bin(&self.project);
+        self.status = match std::fs::write(&path, &bytes) {
+            Ok(()) => format!(
+                "show.bin salvato: {} scene, {} chase, {} note MIDI{}",
+                rep.scenes,
+                rep.chases,
+                rep.notes,
+                if rep.empty.is_empty() { String::new() } else { format!(" · scene vuote (sul Player = buio): {}", rep.empty.join(", ")) }
+            ),
+            Err(e) => format!("Errore di scrittura: {e}"),
+        };
+    }
+
+    /// Finestra: uscita dal vivo (Art-Net / Player USB), caricamento delle scene, prova note
+    fn device_window(&mut self, ctx: &egui::Context) {
+        // Caricamento in corso: alla fine il collegamento torna come uscita dal vivo
+        if let Some((rx, _)) = &self.upload {
+            match rx.try_recv() {
+                Ok((link, res)) => {
+                    self.status = match res {
+                        Ok(()) => "Scene caricate sul Player: dal vivo userà queste.".into(),
+                        Err(e) => format!("Caricamento non riuscito: {e}"),
+                    };
+                    self.live_out = Some(crate::output::Live::Player(link));
+                    self.upload = None;
+                }
+                Err(mpsc::TryRecvError::Empty) => ctx.request_repaint_after(std::time::Duration::from_millis(100)),
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.status = "Caricamento interrotto".into();
+                    self.upload = None;
+                }
+            }
+        }
+        if !self.dev_open {
+            return;
+        }
+        let mut open = true;
+        egui::Window::new("Luci dal vivo e Luci3D Player").open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.set_width(460.0);
+            ui.label(RichText::new("Destinatario dal vivo").strong());
+            ui.horizontal(|ui| {
+                for d in [Destination::Console, Destination::Player, Destination::Both] {
+                    if ui.radio_value(&mut self.project.destination, d, d.label()).changed() {
+                        self.dirty = true;
+                    }
+                }
+            });
+            ui.weak(
+                "Il file MIDI per il B.Beat è lo stesso: con il Player contiene in più BPM e dissolvenze (CC 20–22). \
+                 Le scene del Player si caricano da qui, non si programmano a mano.",
+            );
+            let is_player_profile = self.project.console.is_player();
+            ui.horizontal(|ui| {
+                ui.label(format!("Profilo: {} ({} canali)", self.project.console.name, self.project.console.total_channels()));
+                if !is_player_profile && ui.button("Usa 512 canali (Player)").on_hover_text("32 tasti Scanner da 16 canali; banchi, scene e mappa MIDI restano uguali").clicked() {
+                    let midi = self.project.console.midi.clone();
+                    self.project.console = crate::model::console::ConsoleProfile { midi, ..crate::model::console::ConsoleProfile::player() };
+                    self.dirty = true;
+                }
+            });
+            ui.separator();
+
+            ui.label(RichText::new("Uscita dal vivo").strong());
+            ui.weak("Le luci vere seguono l'anteprima mentre programmi (play, scene, cattura).");
+            match self.live_out.as_ref().map(|l| l.label()) {
+                Some(label) => {
+                    ui.horizontal(|ui| {
+                        ui.colored_label(Color32::from_rgb(110, 220, 130), format!("Collegato: {label}"));
+                        if ui.button("Scollega").clicked() {
+                            self.live_out = None;
+                        }
+                    });
+                }
+                None if self.upload.is_some() => {
+                    ui.label("Caricamento in corso…");
+                }
+                None => {
+                    ui.horizontal(|ui| {
+                        ui.label("Art-Net verso");
+                        ui.add(egui::TextEdit::singleline(&mut self.artnet_ip).desired_width(120.0));
+                        ui.label("universo");
+                        ui.add(egui::DragValue::new(&mut self.artnet_universe).range(0..=32767));
+                        if ui.button("Collega").clicked() {
+                            match crate::output::ArtNet::new(&self.artnet_ip, self.artnet_universe) {
+                                Ok(a) => self.live_out = Some(crate::output::Live::ArtNet(a)),
+                                Err(e) => self.status = e,
+                            }
+                        }
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Player USB");
+                        let ports = crate::capture::ports();
+                        egui::ComboBox::from_id_salt("player_port")
+                            .selected_text(if self.dev_port.is_empty() { "scegli la porta" } else { self.dev_port.as_str() })
+                            .show_ui(ui, |ui| {
+                                for p in ports {
+                                    ui.selectable_value(&mut self.dev_port, p.clone(), p);
+                                }
+                            });
+                        if ui.add_enabled(!self.dev_port.is_empty(), egui::Button::new("Collega")).clicked() {
+                            match crate::output::PlayerLink::open(&self.dev_port) {
+                                Ok(l) => self.live_out = Some(crate::output::Live::Player(l)),
+                                Err(e) => self.status = e,
+                            }
+                        }
+                    });
+                }
+            }
+            if let Some((_, prog)) = &self.upload {
+                let f = *prog.lock().unwrap();
+                ui.add(egui::ProgressBar::new(f).text(format!("Caricamento scene {:.0}%", f * 100.0)));
+            }
+            ui.separator();
+
+            ui.label(RichText::new("Luci3D Player").strong());
+            let player_ok = matches!(self.live_out, Some(crate::output::Live::Player(_)));
+            ui.horizontal(|ui| {
+                if ui.add_enabled(player_ok, egui::Button::new("Carica le scene sul Player")).clicked() {
+                    if let Some(crate::output::Live::Player(mut link)) = self.live_out.take() {
+                        let (bytes, rep) = crate::export::player::show_bin(&self.project);
+                        if !rep.empty.is_empty() {
+                            self.status = format!("Scene vuote (sul Player = buio): {}", rep.empty.join(", "));
+                        }
+                        let prog = std::sync::Arc::new(std::sync::Mutex::new(0.0f32));
+                        let p2 = prog.clone();
+                        let (tx, rx) = mpsc::channel();
+                        std::thread::spawn(move || {
+                            let res = link.upload(&bytes, &|f| *p2.lock().unwrap() = f);
+                            let _ = tx.send((link, res));
+                        });
+                        self.upload = Some((rx, prog));
+                    }
+                }
+                if ui.button("Salva show.bin…").clicked() {
+                    self.export_show();
+                }
+            });
+            ui.horizontal(|ui| {
+                ui.label("Prova nota MIDI");
+                ui.add(egui::DragValue::new(&mut self.test_note).range(0..=127));
+                ui.weak(self.project.console.note_name(self.test_note));
+                if ui.add_enabled(player_ok, egui::Button::new("Manda")).on_hover_text("Il Player fa quello che farebbe ricevendo questa nota dal B.Beat (l'uscita dal vivo si ferma per 2 s)").clicked() {
+                    if let Some(crate::output::Live::Player(l)) = &mut self.live_out {
+                        if let Err(e) = l.note(self.test_note) {
+                            self.status = e;
+                        }
+                        self.live_last = Instant::now() + std::time::Duration::from_secs(2);
+                    }
+                }
+                if ui.add_enabled(player_ok, egui::Button::new("Blackout")).clicked() {
+                    if let Some(crate::output::Live::Player(l)) = &mut self.live_out {
+                        if let Err(e) = l.blackout() {
+                            self.status = e;
+                        }
+                        self.live_last = Instant::now() + std::time::Duration::from_secs(2);
+                    }
+                }
+            });
+            if let Some(w) = self.console_warning() {
+                ui.colored_label(Color32::from_rgb(240, 180, 80), w);
+            }
+        });
+        if !open {
+            self.dev_open = false;
         }
     }
 
@@ -523,6 +731,23 @@ impl LuciApp {
                     if ui.button("Scheda di programmazione (HTML)…").clicked() {
                         ui.close_menu();
                         self.export_sheet();
+                    }
+                });
+                ui.menu_button("Dispositivo", |ui| {
+                    ui.label(RichText::new("Destinatario dal vivo").strong());
+                    for d in [Destination::Console, Destination::Player, Destination::Both] {
+                        if ui.radio_value(&mut self.project.destination, d, d.label()).changed() {
+                            self.dirty = true;
+                        }
+                    }
+                    ui.separator();
+                    if ui.button("Luci dal vivo e Luci3D Player…").clicked() {
+                        ui.close_menu();
+                        self.dev_open = true;
+                    }
+                    if ui.button("Salva il file delle scene per il Player (show.bin)…").clicked() {
+                        ui.close_menu();
+                        self.export_show();
                     }
                 });
                 ui.menu_button("Aiuto", |ui| {
@@ -1527,6 +1752,17 @@ impl LuciApp {
                 if let Some(i) = self.tl.selected {
                     if let Some(c) = self.project.cues.get(i) {
                         ui.label(format!("Selezionato: {} a {}", c.trigger.label(), self.project.tempo.bar_beat_label(c.beat)));
+                        if self.project.destination.player() {
+                            let mut f = c.fade_s;
+                            if ui
+                                .add(egui::DragValue::new(&mut f).range(0.0..=12.7).speed(0.05).suffix(" s").max_decimals(1))
+                                .on_hover_text("Dissolvenza verso questo richiamo (solo Luci3D Player)")
+                                .changed()
+                            {
+                                self.project.cues[i].fade_s = f;
+                                self.dirty = true;
+                            }
+                        }
                         if ui.button("Sostituisci col corrente").clicked() {
                             let cur = self.current;
                             self.project.cues[i].trigger = cur;
@@ -1696,6 +1932,7 @@ impl eframe::App for LuciApp {
         self.fixtures_panel(ctx);
         self.library_window(ctx);
         self.update_windows(ctx);
+        self.device_window(ctx);
         self.qxf_window(ctx);
 
         let beat = self.playhead_beat();
@@ -1711,10 +1948,21 @@ impl eframe::App for LuciApp {
             let v = self.project.scene(self.edit_bank, self.edit_scene).map(|s| s.values.clone()).unwrap_or_else(|| vec![0; n]);
             (v, format!("Anteprima B{}·S{}", self.edit_bank, self.edit_scene))
         } else {
-            let (v, c) = self.project.dmx_at(beat);
+            let (v, c) = if self.project.destination.player() { self.project.dmx_at_faded(beat) } else { self.project.dmx_at(beat) };
             let label = c.map(|c| c.trigger.label()).unwrap_or_else(|| "nessun cue".into());
             (v, label)
         };
+        // Uscita dal vivo: al massimo 30 fotogrammi al secondo
+        if let Some(out) = &mut self.live_out {
+            if self.live_last <= Instant::now() && self.live_last.elapsed() >= std::time::Duration::from_millis(33) {
+                self.live_last = Instant::now();
+                if let Err(e) = out.send(&dmx) {
+                    self.status = format!("{e} (uscita dal vivo scollegata)");
+                    self.live_out = None;
+                }
+            }
+            ctx.request_repaint_after(std::time::Duration::from_millis(33));
+        }
         let time = self.position();
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.horizontal(|ui| {

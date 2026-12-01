@@ -277,7 +277,7 @@ pub fn show(
                 if let Some(i) = hit {
                     st.selected = Some(i);
                 } else {
-                    project.cues.push(Cue { beat, trigger: current });
+                    project.cues.push(Cue::new(beat, current));
                     *dirty = true;
                     st.selected = None;
                     project.sort_cues();

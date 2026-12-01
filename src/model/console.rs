@@ -67,6 +67,20 @@ impl Default for ConsoleProfile {
     }
 }
 
+impl ConsoleProfile {
+    /// Luci3D Player (ESP32): un universo DMX intero, 32 "scanner" da 16 canali.
+    /// Banchi, scene, chase e mappa MIDI restano quelli della 192W, così lo stesso file MIDI
+    /// va bene per tutte e due.
+    pub fn player() -> Self {
+        Self { name: PLAYER_NAME.into(), scanners: 32, ..Self::default() }
+    }
+    pub fn is_player(&self) -> bool {
+        self.name == PLAYER_NAME
+    }
+}
+
+pub const PLAYER_NAME: &str = "Luci3D Player (ESP32)";
+
 /// Cosa richiama un cue sulla centralina
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(tag = "tipo")]

@@ -38,6 +38,47 @@ pub struct Cue {
     /// Posizione in quarti dal battito 0 (battuta 1)
     pub beat: f64,
     pub trigger: Trigger,
+    /// Dissolvenza verso questo richiamo, in secondi (solo Luci3D Player; la 192W la ignora)
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub fade_s: f32,
+}
+
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
+}
+
+impl Cue {
+    pub fn new(beat: f64, trigger: Trigger) -> Self {
+        Self { beat, trigger, fade_s: 0.0 }
+    }
+}
+
+/// A chi è destinato il progetto dal vivo
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub enum Destination {
+    /// Centralina DMX 192W: scene programmate a mano, richiamate via MIDI
+    #[default]
+    Console,
+    /// Luci3D Player (ESP32): scene caricate da Luci3D, dissolvenze, chase a tempo
+    Player,
+    /// Lo stesso file MIDI per tutte e due
+    Both,
+}
+
+impl Destination {
+    pub fn label(self) -> &'static str {
+        match self {
+            Destination::Console => "Centralina 192W",
+            Destination::Player => "Luci3D Player",
+            Destination::Both => "Entrambi",
+        }
+    }
+    pub fn player(self) -> bool {
+        self != Destination::Console
+    }
+    pub fn console(self) -> bool {
+        self != Destination::Player
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -67,6 +108,9 @@ pub struct Project {
     /// Dimensioni del palco in metri: larghezza, altezza, profondità
     #[serde(default = "default_stage")]
     pub stage: [f32; 3],
+    /// Centralina, Luci3D Player o entrambi
+    #[serde(default)]
+    pub destination: Destination,
 }
 
 fn default_stage() -> [f32; 3] {
@@ -86,6 +130,7 @@ impl Default for Project {
             cues: Vec::new(),
             sections: Vec::new(),
             stage: default_stage(),
+            destination: Destination::Console,
         }
     }
 }
@@ -169,6 +214,32 @@ impl Project {
         v.resize(n, 0);
         (v, Some(cue))
     }
+
+    /// Come `dmx_at`, con le dissolvenze dei cue (come le fa il Luci3D Player): durante la
+    /// dissolvenza i valori passano in modo lineare da quelli in uscita al momento del cue a quelli nuovi.
+    pub fn dmx_at_faded(&self, beat: f64) -> (Vec<u8>, Option<&Cue>) {
+        let (target, cue) = self.dmx_at(beat);
+        let Some(c) = cue else { return (target, None) };
+        if c.fade_s <= 0.0 {
+            return (target, cue);
+        }
+        let elapsed = self.tempo.beat_to_sec(beat) - self.tempo.beat_to_sec(c.beat);
+        let k = (elapsed / c.fade_s as f64).clamp(0.0, 1.0);
+        if k >= 1.0 {
+            return (target, cue);
+        }
+        // Stato appena prima del cue (a sua volta può essere a metà di una dissolvenza)
+        let (from, _) = self.dmx_at_faded(c.beat - 1e-6);
+        let v = target
+            .iter()
+            .enumerate()
+            .map(|(i, &t)| {
+                let f = from.get(i).copied().unwrap_or(0) as f64;
+                (f + (t as f64 - f) * k).round() as u8
+            })
+            .collect();
+        (v, cue)
+    }
 }
 
 #[cfg(test)]
@@ -179,8 +250,8 @@ mod tests {
     fn salva_e_ricarica() {
         let mut p = Project::default();
         p.scene_mut(1, 2).values[0] = 200;
-        p.cues.push(Cue { beat: 4.0, trigger: Trigger::Scene { bank: 1, scene: 2 } });
-        p.cues.push(Cue { beat: 8.0, trigger: Trigger::Blackout });
+        p.cues.push(Cue::new(4.0, Trigger::Scene { bank: 1, scene: 2 }));
+        p.cues.push(Cue::new(8.0, Trigger::Blackout));
         p.fixtures.push(Fixture {
             name: "PAR 1".into(),
             address: 1,
@@ -196,5 +267,25 @@ mod tests {
         assert_eq!(q.dmx_at(5.0).0[0], 200);
         assert_eq!(q.dmx_at(9.0).0[0], 0);
         assert_eq!(q.dmx_at(1.0).1, None);
+    }
+
+    #[test]
+    fn dissolvenze() {
+        let mut p = Project::default(); // 120 BPM: un quarto = 0,5 s
+        p.scene_mut(1, 1).values[0] = 200;
+        p.scene_mut(1, 2).values[0] = 100;
+        p.cues.push(Cue::new(0.0, Trigger::Scene { bank: 1, scene: 1 }));
+        p.cues.push(Cue { fade_s: 2.0, ..Cue::new(4.0, Trigger::Scene { bank: 1, scene: 2 }) });
+        assert_eq!(p.dmx_at_faded(3.9).0[0], 200);
+        assert_eq!(p.dmx_at_faded(4.0).0[0], 200);
+        assert_eq!(p.dmx_at_faded(6.0).0[0], 150); // 1 s su 2: metà strada
+        assert_eq!(p.dmx_at_faded(8.0).0[0], 100);
+        // Senza dissolvenze uguale a dmx_at
+        assert_eq!(p.dmx_at(6.0).0[0], 100);
+        // Dissolvenza che parte a metà di un'altra
+        p.cues.push(Cue { fade_s: 2.0, ..Cue::new(6.0, Trigger::Blackout) });
+        assert_eq!(p.dmx_at_faded(6.0).0[0], 150);
+        assert_eq!(p.dmx_at_faded(8.0).0[0], 75);
+        assert_eq!(p.dmx_at_faded(10.0).0[0], 0);
     }
 }

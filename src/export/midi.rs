@@ -4,6 +4,7 @@
 //! Se il battito 0 non cade a 0 s, la griglia MIDI è spostata della stessa quantità
 //! (le battute nel DAW possono quindi non coincidere con quelle del brano).
 
+use super::player::{CC_BPM_HI, CC_BPM_LO, CC_FADE};
 use crate::model::Project;
 use midly::num::{u15, u24, u28, u4, u7};
 use midly::{Format, Header, MetaMessage, MidiMessage, Smf, Timing, TrackEvent, TrackEventKind};
@@ -45,6 +46,17 @@ fn to_track(mut evs: Vec<Abs<'_>>) -> Vec<TrackEvent<'_>> {
     out
 }
 
+fn cc(tick: u64, order: u8, channel: u4, controller: u8, value: u8) -> Abs<'static> {
+    Abs {
+        tick,
+        order,
+        kind: TrackEventKind::Midi {
+            channel,
+            message: MidiMessage::Controller { controller: u7::new(controller), value: u7::new(value.min(127)) },
+        },
+    }
+}
+
 pub fn build(project: &Project, ty: SmfType) -> (Vec<u8>, ExportReport) {
     let tm = &project.tempo;
     // Battito del progetto che corrisponde al tick 0 (inizio audio)
@@ -66,8 +78,18 @@ pub fn build(project: &Project, ty: SmfType) -> (Vec<u8>, ExportReport) {
     let mut report = ExportReport::default();
     let m = &project.console.midi;
     let ch = u4::new(m.channel.clamp(1, 16) - 1);
-    let len = (PPQ as u64 / 4) * m.note_len_16th.max(1) as u64;
+    let player = project.destination.player();
     let mut note_evs = Vec::new();
+    // BPM per i chase del Luci3D Player: all'inizio e a ogni cambio di tempo
+    if player {
+        for (i, (beat, bpm)) in tm.tempo_points().into_iter().enumerate() {
+            let tick = if i == 0 { 0 } else { tick_of(beat) };
+            let x10 = (bpm * 10.0).round().clamp(1.0, 16383.0) as u16;
+            note_evs.push(cc(tick, 1, ch, CC_BPM_HI, (x10 >> 7) as u8));
+            note_evs.push(cc(tick, 1, ch, CC_BPM_LO, (x10 & 0x7F) as u8));
+        }
+    }
+    let len = (PPQ as u64 / 4) * m.note_len_16th.max(1) as u64;
     let mut cues = project.cues.clone();
     cues.sort_by(|a, b| a.beat.total_cmp(&b.beat));
     for (i, cue) in cues.iter().enumerate() {
@@ -80,6 +102,11 @@ pub fn build(project: &Project, ty: SmfType) -> (Vec<u8>, ExportReport) {
         let next = cues.get(i + 1).map(|c| tick_of(c.beat)).unwrap_or(u64::MAX);
         let off = (on + len).min(next.max(on + 1));
         let key = u7::new(note);
+        // Dissolvenza per il Luci3D Player: CC subito prima della nota
+        if player && cue.fade_s > 0.0 {
+            let tenths = (cue.fade_s * 10.0).round().clamp(1.0, 127.0) as u8;
+            note_evs.push(cc(on, 1, ch, CC_FADE, tenths));
+        }
         note_evs.push(Abs {
             tick: on,
             order: 2,
@@ -126,11 +153,11 @@ pub fn test_project(base: &Project, banks: u8) -> Project {
     let mut beat = 0.0;
     for bank in 1..=banks {
         for scene in 1..=p.console.scenes_per_bank {
-            p.cues.push(crate::model::Cue { beat, trigger: Trigger::Scene { bank, scene } });
+            p.cues.push(crate::model::Cue::new(beat, Trigger::Scene { bank, scene }));
             beat += 4.0;
         }
     }
-    p.cues.push(crate::model::Cue { beat, trigger: Trigger::Blackout });
+    p.cues.push(crate::model::Cue::new(beat, Trigger::Blackout));
     p
 }
 
@@ -165,10 +192,10 @@ mod tests {
         p.tempo.bpm = 120.0;
         p.tempo.offset_s = 0.5; // un quarto a 120 bpm
         p.console.midi.channel = 2;
-        p.cues.push(Cue { beat: 0.0, trigger: Trigger::Scene { bank: 1, scene: 1 } });
-        p.cues.push(Cue { beat: 4.0, trigger: Trigger::Scene { bank: 2, scene: 3 } });
-        p.cues.push(Cue { beat: 4.1, trigger: Trigger::Blackout });
-        p.cues.push(Cue { beat: 8.0, trigger: Trigger::Scene { bank: 30, scene: 1 } });
+        p.cues.push(Cue::new(0.0, Trigger::Scene { bank: 1, scene: 1 }));
+        p.cues.push(Cue::new(4.0, Trigger::Scene { bank: 2, scene: 3 }));
+        p.cues.push(Cue::new(4.1, Trigger::Blackout));
+        p.cues.push(Cue::new(8.0, Trigger::Scene { bank: 30, scene: 1 }));
         for ty in [SmfType::Single, SmfType::Multi] {
             let (bytes, rep) = build(&p, ty);
             assert_eq!(rep.notes, 3);
@@ -181,5 +208,40 @@ mod tests {
             assert!(n.contains(&(2448, false, 10, 1)));
             assert!(n.contains(&(2448, true, 126, 1)));
         }
+    }
+
+    fn controllers(bytes: &[u8]) -> Vec<(u64, u8, u8)> {
+        let smf = Smf::parse(bytes).unwrap();
+        let mut v = Vec::new();
+        for t in &smf.tracks {
+            let mut tick = 0u64;
+            for e in t {
+                tick += e.delta.as_int() as u64;
+                if let TrackEventKind::Midi { message: MidiMessage::Controller { controller, value }, .. } = e.kind {
+                    v.push((tick, controller.as_int(), value.as_int()));
+                }
+            }
+        }
+        v
+    }
+
+    /// Con la sola centralina il file non cambia; col Player si aggiungono BPM e dissolvenze.
+    #[test]
+    fn cc_solo_per_il_player() {
+        use crate::model::Destination;
+        let mut p = Project::default();
+        p.tempo.bpm = 128.0;
+        p.cues.push(Cue::new(0.0, Trigger::Scene { bank: 1, scene: 1 }));
+        p.cues.push(Cue { fade_s: 1.5, ..Cue::new(4.0, Trigger::Scene { bank: 1, scene: 2 }) });
+        let (centralina, _) = build(&p, SmfType::Single);
+        assert!(controllers(&centralina).is_empty());
+        let mut senza = p.clone();
+        senza.cues[1].fade_s = 0.0;
+        assert_eq!(build(&senza, SmfType::Single).0, centralina, "la dissolvenza non tocca il file della 192W");
+        p.destination = Destination::Both;
+        let (both, _) = build(&p, SmfType::Single);
+        // 1280 = 10 × 128 + 0
+        assert_eq!(controllers(&both), vec![(0, CC_BPM_HI, 10), (0, CC_BPM_LO, 0), (1920, CC_FADE, 15)]);
+        assert_eq!(notes(&both), notes(&centralina), "le note restano uguali");
     }
 }
