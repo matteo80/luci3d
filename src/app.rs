@@ -69,6 +69,8 @@ pub struct LuciApp {
     /// Il palco mostra quello che arriva dalla centralina
     live_preview: bool,
     capture_advance: bool,
+    /// Verifica e aggiornamento del programma
+    update: crate::update::UpdateState,
 }
 
 impl LuciApp {
@@ -119,7 +121,12 @@ impl LuciApp {
             capture_port: String::new(),
             live_preview: true,
             capture_advance: true,
+            update: Default::default(),
         };
+        crate::update::cleanup_previous();
+        if app.update.settings.check_at_start {
+            app.update.check(false);
+        }
         if !app.view3d.available() {
             app.stage.view = stage::ViewKind::Front;
         }
@@ -520,6 +527,13 @@ impl LuciApp {
                 });
                 ui.menu_button("Aiuto", |ui| {
                     ui.strong(concat!("Luci3D versione ", env!("CARGO_PKG_VERSION")));
+                    if ui.add_enabled(!self.update.busy(), egui::Button::new("Verifica aggiornamenti…")).clicked() {
+                        ui.close_menu();
+                        self.update.check(true);
+                    }
+                    if ui.checkbox(&mut self.update.settings.check_at_start, "Verifica aggiornamenti all'avvio").changed() {
+                        self.update.settings.save();
+                    }
                     ui.separator();
                     if ui.button("Guida (si apre nel browser)").clicked() {
                         ui.close_menu();
@@ -1444,6 +1458,31 @@ impl LuciApp {
         self.dirty |= ch;
     }
 
+    /// Finestre degli aggiornamenti e installazione della versione scaricata
+    fn update_windows(&mut self, ctx: &egui::Context) {
+        let Some(crate::update::Request::Install { package, save_first }) = self.update.draw(ctx, self.dirty) else {
+            return;
+        };
+        if save_first {
+            self.save(false);
+            if self.dirty {
+                self.update.message = Some("Progetto non salvato: aggiornamento annullato.".into());
+                return;
+            }
+        }
+        if let Some(p) = &self.player {
+            p.set_playing(false);
+        }
+        match crate::update::install_and_restart(&package) {
+            Ok(()) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+            Err(e) => {
+                self.update.message = Some(format!(
+                    "Aggiornamento non riuscito: {e}. Puoi scaricare lo zip dalla pagina delle versioni: https://github.com/matteo80/luci3d/releases"
+                ))
+            }
+        }
+    }
+
     fn timeline_panel(&mut self, ctx: &egui::Context) {
         egui::TopBottomPanel::bottom("timeline").resizable(true).default_height(270.0).min_height(170.0).show(ctx, |ui| {
             ui.horizontal(|ui| {
@@ -1656,6 +1695,7 @@ impl eframe::App for LuciApp {
         self.scenes_panel(ctx);
         self.fixtures_panel(ctx);
         self.library_window(ctx);
+        self.update_windows(ctx);
         self.qxf_window(ctx);
 
         let beat = self.playhead_beat();

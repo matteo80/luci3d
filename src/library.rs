@@ -102,7 +102,7 @@ pub fn short_date(iso: &str) -> String {
 
 // ---------- rete (curl di sistema) ----------
 
-fn curl() -> Command {
+pub(crate) fn curl() -> Command {
     let mut c = Command::new("curl");
     c.args(["-sS", "-L", "--fail", "-m", "120", "-A", "Luci3D"]);
     // Su Windows schannel fallisce se il server di revoca dei certificati non risponde
@@ -125,7 +125,7 @@ fn get(url: &str) -> Result<Vec<u8>, String> {
     Ok(out.stdout)
 }
 
-fn get_json(url: &str) -> Result<serde_json::Value, String> {
+pub(crate) fn get_json(url: &str) -> Result<serde_json::Value, String> {
     serde_json::from_slice(&get(url)?).map_err(|e| format!("Risposta non valida da {url}: {e}"))
 }
 

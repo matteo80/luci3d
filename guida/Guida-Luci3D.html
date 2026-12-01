@@ -72,6 +72,7 @@
   <li><a href="#mappa">Mappa MIDI della centralina</a></li>
   <li><a href="#cattura">Cattura con Arduino</a></li>
   <li><a href="#libreria">Libreria delle luci</a></li>
+  <li><a href="#aggiorna">Aggiornare il programma</a></li>
   <li><a href="#tasti">Scorciatoie</a></li>
   <li><a href="#problemi">Problemi comuni</a></li>
 </ol>
@@ -295,7 +296,17 @@ Il <b>canale MIDI</b> si sceglie anche a sinistra sopra la timeline: è lo stess
 Nella finestra della libreria si vede la data di ogni fonte; <b>Controlla aggiornamenti</b> confronta con internet e,
 se ci sono novità, <b>Aggiorna</b> scarica solo i file nuovi o cambiati. Un file .qxf scaricato altrove si apre con <b>Da file…</b>.</p>
 
-<h2 id="tasti">13. Scorciatoie</h2>
+<h2 id="aggiorna">13. Aggiornare il programma</h2>
+<p>All'avvio Luci3D controlla su internet se è uscita una versione nuova; si può controllare anche da <b>Aiuto → Verifica aggiornamenti…</b>
+(la versione in uso è scritta in cima al menu Aiuto). Se c'è una novità compare una finestra con le novità e tre scelte:
+<b>Aggiorna adesso</b> scarica il pacchetto, sostituisce i file del programma e lo riapre da solo;
+<b>Più tardi</b> chiude la finestra; <b>Salta questa versione</b> non la propone più all'avvio.
+Se il progetto ha modifiche non salvate, prima di chiudersi chiede se salvarle.</p>
+<p>Il controllo all'avvio si spegne togliendo la spunta <b>Verifica aggiornamenti all'avvio</b> nel menu Aiuto.
+Funziona con il programma avviato dalla cartella dello zip (Windows) o da <b>Luci3D.app</b> (Mac), in una cartella in cui si può scrivere.
+I progetti e le luci scaricate nella libreria non vengono toccati.</p>
+
+<h2 id="tasti">14. Scorciatoie</h2>
 <table>
   <tr><th>Tasto</th><th>Azione</th></tr>
   <tr><td><span class="k">Spazio</span></td><td>Play / pausa</td></tr>
@@ -311,9 +322,10 @@ se ci sono novità, <b>Aggiorna</b> scarica solo i file nuovi o cambiati. Un fil
   <tr><td><span class="k">Ctrl</span>+<span class="k">S</span> (Mac: <span class="k">⌘</span>+<span class="k">S</span>)</td><td>Salva</td></tr>
 </table>
 
-<h2 id="problemi">14. Problemi comuni</h2>
+<h2 id="problemi">15. Problemi comuni</h2>
 <table>
   <tr><th>Problema</th><th>Cosa fare</th></tr>
+  <tr><td>L'aggiornamento non riesce</td><td>Scarica lo zip dalla pagina delle versioni (link nel messaggio) e sostituisci la cartella o l'app a mano.</td></tr>
   <tr><td>Il Mac non apre l'app</td><td>Tasto destro → Apri → Apri (vedi <a href="#avvio">Primo avvio</a>).</td></tr>
   <tr><td>Non si sente l'audio</td><td>Controlla il volume (cursore Vol nella barra di trasporto) e l'uscita audio del sistema; ricarica l'audio.</td></tr>
   <tr><td>Le luci si accendono a tempo sbagliato</td><td>Ricontrolla BPM e <b>Battuta 1</b> (tasto Qui); riesporta il MIDI.</td></tr>

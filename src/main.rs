@@ -11,6 +11,7 @@ mod export;
 mod library;
 mod model;
 mod ui;
+mod update;
 mod view3d;
 
 fn main() -> eframe::Result<()> {
