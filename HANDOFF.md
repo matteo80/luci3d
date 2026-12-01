@@ -20,12 +20,13 @@ Decisioni prese:
 Cosa è stato fatto:
 - Funzioni: timeline con audio e BPM, editor scene, vista 3D e 2D, import .qxf con libreria, export MIDI, MIDI di prova, scheda HTML, cattura Arduino, guida HTML con foto e 2 video.
 - Questa sessione: repo pubblico; niente console su Windows (v0.1.1); icona e versione; trasporto stile DAW in basso, barra di scorrimento e Adatta nella timeline, canale MIDI sopra la timeline; aggiornamento automatico da GitHub (src/update.rs, ripreso da Dima3D ma con curl, Windows e Mac) (v0.1.2).
-- Verifiche: 20 test passano su Windows e sul runner Mac; aggiornamento provato su Windows (copia 0.1.0 → v0.1.1 pubblicata, riavvio automatico).
-- NON provato: l'app e l'aggiornamento su un Mac vero, lo sketch Arduino, il MIDI su B.Beat e centralina vera. I 2 video della guida mostrano ancora il trasporto in alto.
+- Luci3D Player (parte B, fasi B0–B1 + firmware): destinatario (menu Dispositivo), dissolvenza per cue, profilo 512 canali, show.bin (src/export/player.rs), uscite dal vivo Art-Net e Player USB (src/output.rs), firmware ESP32 in firmware/luci3d_player (senza librerie), guida sezione 12 con schema. Art-Net provato dall'app con un ricevitore UDP; logica del firmware provata sul PC (firmware/luci3d_player/test, compilare con MSVC: vedi prova.cpp).
+- Verifiche: 26 test passano su Windows e sul runner Mac; aggiornamento provato su Windows (copia 0.1.0 → v0.1.1 pubblicata, riavvio automatico).
+- NON provato: il firmware su un ESP32 vero (non compilato per ESP32: lo scaricamento di arduino-cli è stato bloccato dai permessi, va chiesto all'utente), l'app e l'aggiornamento su un Mac vero, lo sketch Arduino, il MIDI su B.Beat e centralina vera. I 2 video della guida mostrano ancora il trasporto in alto.
 File chiave: src/app.rs (interfaccia e trasporto), src/ui/timeline.rs, src/update.rs, src/model/ (console.rs mappa MIDI), src/export/midi.rs, src/library.rs, src/capture.rs, .github/workflows/mac.yml, guida/Guida-Luci3D.html, dist/.
 Prossimo step:
 1. Raccogliere l'esito della prova dell'amico sul Mac (v0.1.2) e correggere gli eventuali errori.
-2. Parte B del piano: dispositivo live Luci3D Player con ESP32, una fase alla volta con conferma (B0 ricerca prodotti e componenti, B1 lato Luci3D).
+2. Player: compilare il firmware per ESP32 (Arduino IDE o arduino-cli, con il permesso dell'utente) e provarlo con l'hardware; poi pubblicare una release con le funzioni del Player.
 3. Elenco luci dell'utente → modelli .qxf (teste Lixada: prova del fader 3).
 4. Verificare la nota base col MIDI di prova sul B.Beat; provare la cattura Arduino.
 
