@@ -453,6 +453,11 @@ impl LuciApp {
                     }
                 });
                 ui.menu_button("Aiuto", |ui| {
+                    if ui.button("Guida (si apre nel browser)").clicked() {
+                        ui.close_menu();
+                        self.status = open_guide();
+                    }
+                    ui.separator();
                     ui.label(
                         "Spazio: play/pausa · Home: inizio\n\
                          1–8: scena del banco in modifica (in riproduzione la inserisce)\n\
@@ -1432,6 +1437,32 @@ impl LuciApp {
         if enter {
             self.insert_at_playhead(self.current);
         }
+    }
+}
+
+/// Apre la guida HTML nel browser. Restituisce il messaggio per la barra di stato.
+fn open_guide() -> String {
+    let mut cands = vec![PathBuf::from("guida")];
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(d) = exe.parent() {
+            cands.insert(0, d.join("guida"));
+            cands.insert(1, d.join("../Resources/guida"));
+        }
+    }
+    cands.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("guida"));
+    let Some(file) = cands.into_iter().map(|d| d.join("Guida-Luci3D.html")).find(|p| p.is_file()) else {
+        return "Guida non trovata (cartella guida accanto al programma)".into();
+    };
+    let res = if cfg!(target_os = "macos") {
+        std::process::Command::new("open").arg(&file).spawn()
+    } else if cfg!(windows) {
+        std::process::Command::new("explorer").arg(&file).spawn()
+    } else {
+        std::process::Command::new("xdg-open").arg(&file).spawn()
+    };
+    match res {
+        Ok(_) => "Guida aperta nel browser".into(),
+        Err(e) => format!("Impossibile aprire la guida: {e} ({})", file.display()),
     }
 }
 

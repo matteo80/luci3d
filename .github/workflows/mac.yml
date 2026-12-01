@@ -26,8 +26,10 @@ jobs:
           cp target/release/luci3d pacchetto/$APP/Contents/MacOS/luci3d
           cp packaging/Info.plist pacchetto/$APP/Contents/Info.plist
           cp -R fixtures pacchetto/$APP/Contents/Resources/fixtures
+          cp -R guida pacchetto/$APP/Contents/Resources/guida
           codesign --force --deep -s - pacchetto/$APP
           cp -R esempi firmware pacchetto/
+          cp guida/Guida-Luci3D.html pacchetto/Guida-Luci3D.html
           cp packaging/LEGGIMI-APP.txt pacchetto/LEGGIMI.txt
           ditto -c -k --sequesterRsrc --keepParent pacchetto Luci3D-mac.zip
       - uses: actions/upload-artifact@v4

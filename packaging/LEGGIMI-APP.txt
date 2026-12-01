@@ -8,6 +8,8 @@ AVVIO
    Se non compare "Apri": Preferenze di Sistema > Sicurezza e Privacy > Generali > "Apri comunque".
    Dalla seconda volta basta il doppio clic.
 
+GUIDA COMPLETA: Guida-Luci3D.html (anche dal programma: menu Aiuto > Guida)
+
 PROVA CONSIGLIATA
 - File > Apri… > cartella esempi > demo.luci3d
 - Spazio = play: si sente il click e sul palco 3D le luci cambiano a tempo
