@@ -19,20 +19,33 @@ jobs:
         run: cargo build --release
       - name: Versione minima di macOS nel programma
         run: otool -l target/release/luci3d | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | head -8
+      - name: Versione
+        run: echo "V=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)" >> "$GITHUB_ENV"
       - name: Crea Luci3D.app e lo zip
         run: |
           APP=Luci3D.app
           mkdir -p pacchetto/$APP/Contents/MacOS pacchetto/$APP/Contents/Resources
           cp target/release/luci3d pacchetto/$APP/Contents/MacOS/luci3d
           cp packaging/Info.plist pacchetto/$APP/Contents/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $V" pacchetto/$APP/Contents/Info.plist
+          ICONSET=$RUNNER_TEMP/Luci3D.iconset
+          mkdir -p $ICONSET
+          for s in 16 32 128 256 512; do
+            sips -z $s $s packaging/icona/icon-1024.png --out $ICONSET/icon_${s}x${s}.png >/dev/null
+            d=$((s * 2))
+            sips -z $d $d packaging/icona/icon-1024.png --out $ICONSET/icon_${s}x${s}@2x.png >/dev/null
+          done
+          iconutil -c icns $ICONSET -o pacchetto/$APP/Contents/Resources/Luci3D.icns
           cp -R fixtures pacchetto/$APP/Contents/Resources/fixtures
           cp -R guida pacchetto/$APP/Contents/Resources/guida
           codesign --force --deep -s - pacchetto/$APP
           cp -R esempi firmware pacchetto/
           cp -R guida pacchetto/guida
           cp packaging/LEGGIMI-APP.txt pacchetto/LEGGIMI.txt
-          ditto -c -k --sequesterRsrc --keepParent pacchetto Luci3D-mac.zip
+          ditto -c -k --sequesterRsrc --keepParent pacchetto Luci3D-v$V-mac.zip
+          ls -l pacchetto/$APP/Contents/Resources/Luci3D.icns
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" pacchetto/$APP/Contents/Info.plist
       - uses: actions/upload-artifact@v4
         with:
-          name: Luci3D-mac
-          path: Luci3D-mac.zip
+          name: Luci3D-v${{ env.V }}-mac
+          path: Luci3D-v${{ env.V }}-mac.zip

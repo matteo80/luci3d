@@ -467,6 +467,8 @@ impl LuciApp {
                     }
                 });
                 ui.menu_button("Aiuto", |ui| {
+                    ui.strong(concat!("Luci3D versione ", env!("CARGO_PKG_VERSION")));
+                    ui.separator();
                     if ui.button("Guida (si apre nel browser)").clicked() {
                         ui.close_menu();
                         self.status = open_guide();

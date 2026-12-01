@@ -22,7 +22,11 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_title("Luci3D")
             .with_inner_size([1400.0, 860.0])
-            .with_min_inner_size([900.0, 600.0]),
+            .with_min_inner_size([900.0, 600.0])
+            .with_icon(
+                eframe::icon_data::from_png_bytes(include_bytes!("../packaging/icona/icon-256.png"))
+                    .expect("icona non valida"),
+            ),
         ..Default::default()
     };
     let start = std::env::args().nth(1).map(std::path::PathBuf::from);
