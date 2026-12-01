@@ -13,12 +13,16 @@ pub struct TimelineState {
     pub snap_div: u32,
     pub selected: Option<usize>,
     pub follow: bool,
+    /// Richiesta di "Adatta": zoom per vedere tutto il brano
+    pub fit: bool,
     drag_origin: Option<f64>,
+    /// Trascinamento della barra di scorrimento: (presa in px, inizio e fine dell'intervallo)
+    sb_drag: Option<(f32, f64, f64)>,
 }
 
 impl Default for TimelineState {
     fn default() -> Self {
-        Self { px_per_beat: 40.0, scroll_beat: -1.0, snap_div: 1, selected: None, follow: true, drag_origin: None }
+        Self { px_per_beat: 40.0, scroll_beat: -1.0, snap_div: 1, selected: None, follow: true, fit: false, drag_origin: None, sb_drag: None }
     }
 }
 
@@ -71,8 +75,10 @@ pub fn show(
 ) -> Option<TimelineAction> {
     let mut action = None;
     let avail = ui.available_size();
-    let (resp, painter) = ui.allocate_painter(vec2(avail.x, avail.y.max(140.0)), Sense::click_and_drag());
+    const SB_H: f32 = 12.0;
+    let (resp, painter) = ui.allocate_painter(vec2(avail.x, (avail.y - SB_H - ui.spacing().item_spacing.y).max(140.0)), Sense::click_and_drag());
     let rect = resp.rect;
+    let (sb_rect, sb_resp) = ui.allocate_exact_size(vec2(avail.x, SB_H), Sense::click_and_drag());
     let tm = project.tempo.clone();
     let ruler_h = 22.0;
     let wave_h = ((rect.height() - ruler_h) * 0.5).clamp(40.0, 140.0);
@@ -96,8 +102,49 @@ pub fn show(
         }
     }
 
-    let playhead_beat = tm.sec_to_beat(playhead_sec);
+    // Estensione del brano: audio, cue e sezioni, più due battute di margine
+    let bpb_f = tm.beats_per_bar.max(1) as f64;
+    let song_start = -1.0f64.min(project.cues.first().map(|c| c.beat).unwrap_or(0.0));
+    let mut song_end = clip.map(|c| tm.sec_to_beat(c.duration())).unwrap_or(0.0);
+    song_end = song_end.max(project.cues.iter().map(|c| c.beat).fold(0.0, f64::max));
+    song_end = song_end.max(project.sections.iter().map(|s| s.beat).fold(0.0, f64::max));
+    song_end = (song_end + 2.0 * bpb_f).max(song_start + 16.0 * bpb_f);
+    if st.fit {
+        st.fit = false;
+        st.px_per_beat = (rect.width() / (song_end - song_start) as f32).clamp(4.0, 400.0);
+        st.scroll_beat = song_start;
+        st.follow = false;
+    }
+
+    // Barra di scorrimento: trascina il cursore, o clicca sulla barra per saltare lì
     let visible_beats = (rect.width() / st.px_per_beat) as f64;
+    let (lo, hi) = st.sb_drag.map(|(_, a, b)| (a, b)).unwrap_or((
+        song_start.min(st.scroll_beat),
+        song_end.max(st.scroll_beat + visible_beats),
+    ));
+    let span = (hi - lo).max(1e-6);
+    let track_w = sb_rect.width().max(1.0);
+    let thumb_w = ((visible_beats / span) as f32 * track_w).clamp(20.0_f32.min(track_w), track_w);
+    let free_w = (track_w - thumb_w).max(1e-3);
+    let free_beats = (span - visible_beats).max(0.0);
+    let thumb_x0 = |scroll: f64| sb_rect.left() + if free_beats > 0.0 { ((scroll - lo) / free_beats) as f32 * free_w } else { 0.0 };
+    if let Some(p) = sb_resp.interact_pointer_pos() {
+        if sb_resp.drag_started() || (sb_resp.clicked() && st.sb_drag.is_none()) {
+            let x0 = thumb_x0(st.scroll_beat);
+            let grab = if p.x >= x0 && p.x <= x0 + thumb_w { p.x - x0 } else { thumb_w * 0.5 };
+            st.sb_drag = Some((grab, lo, hi));
+        }
+        if let Some((grab, _, _)) = st.sb_drag {
+            let t = ((p.x - grab - sb_rect.left()) / free_w).clamp(0.0, 1.0) as f64;
+            st.scroll_beat = lo + t * free_beats;
+            st.follow = false;
+        }
+    }
+    if sb_resp.drag_stopped() || (!sb_resp.dragged() && !sb_resp.is_pointer_button_down_on()) {
+        st.sb_drag = None;
+    }
+
+    let playhead_beat = tm.sec_to_beat(playhead_sec);
     if playing && st.follow && (playhead_beat > st.scroll_beat + visible_beats * 0.85 || playhead_beat < st.scroll_beat) {
         st.scroll_beat = playhead_beat - visible_beats * 0.15;
     }
@@ -252,6 +299,17 @@ pub fn show(
             st.selected = sel.and_then(|s| project.cues.iter().position(|c| *c == s));
         }
     }
+
+    // Barra di scorrimento (disegnata con lo scorrimento di questo fotogramma)
+    let sbp = ui.painter_at(sb_rect);
+    sbp.rect_filled(sb_rect, 3.0, Color32::from_gray(34));
+    let x0 = thumb_x0(st.scroll_beat).clamp(sb_rect.left(), sb_rect.right() - thumb_w);
+    let thumb = Rect::from_min_size(pos2(x0, sb_rect.top() + 2.0), vec2(thumb_w, sb_rect.height() - 4.0));
+    let hot = sb_resp.hovered() || st.sb_drag.is_some();
+    sbp.rect_filled(thumb, 3.0, Color32::from_gray(if hot { 150 } else { 105 }));
+    // Posizione della testina sulla barra
+    let xph = sb_rect.left() + (((playhead_beat - lo) / span) as f32 * track_w).clamp(0.0, track_w);
+    sbp.line_segment([pos2(xph, sb_rect.top()), pos2(xph, sb_rect.bottom())], Stroke::new(1.5_f32, Color32::from_rgb(255, 80, 60)));
 
     // Testina
     let xp = x_of(playhead_beat);

@@ -39,6 +39,10 @@ pub struct LuciApp {
     /// Riproduzione senza audio: istante di partenza e secondi iniziali
     clock: Option<(Instant, f64)>,
     pos_sec: f64,
+    /// Posizione da cui è partito il play (lo Stop ci torna)
+    play_start_s: f64,
+    /// Tasto di trasporto tenuto premuto: (id, inizio, ripetizioni fatte)
+    hold: Option<(egui::Id, Instant, u32)>,
     taps: Vec<Instant>,
     new_preset: usize,
     new_section: String,
@@ -90,6 +94,8 @@ impl LuciApp {
             status: "Pronto. Carica un audio e imposta i BPM.".into(),
             clock: None,
             pos_sec: 0.0,
+            play_start_s: 0.0,
+            hold: None,
             taps: Vec::new(),
             new_preset: 1,
             new_section: "Strofa".into(),
@@ -143,18 +149,64 @@ impl LuciApp {
     }
 
     fn toggle_play(&mut self) {
-        if let Some(p) = &self.player {
-            p.set_playing(!p.is_playing());
-            self.tl.follow = true;
+        if self.playing() {
+            self.pause();
+        } else {
+            self.play();
+        }
+    }
+
+    /// Avvia dalla posizione della testina e la ricorda per lo Stop
+    fn play(&mut self) {
+        if self.playing() {
             return;
         }
-        if self.clock.is_some() {
-            self.pos_sec = self.position();
-            self.clock = None;
+        self.play_start_s = self.position();
+        self.tl.follow = true;
+        if let Some(p) = &self.player {
+            p.set_playing(true);
         } else {
             self.clock = Some((Instant::now(), self.pos_sec));
-            self.tl.follow = true;
         }
+    }
+
+    /// Ferma dove si trova
+    fn pause(&mut self) {
+        if let Some(p) = &self.player {
+            p.set_playing(false);
+            self.pos_sec = p.position();
+        } else if self.clock.is_some() {
+            self.pos_sec = self.position();
+            self.clock = None;
+        }
+    }
+
+    /// Come nelle DAW: ferma e torna al punto di partenza; da fermo torna all'inizio
+    fn stop(&mut self) {
+        if self.playing() {
+            self.pause();
+            self.seek(self.play_start_s);
+        } else {
+            self.seek(0.0);
+        }
+    }
+
+    /// Salta all'inizio della battuta precedente (o successiva). Se la testina è appena
+    /// dopo l'inizio di una battuta, indietro va a quella prima, come nelle DAW.
+    fn step_bar(&mut self, forward: bool) {
+        let bpb = self.project.tempo.beats_per_bar.max(1) as f64;
+        let bar = self.playhead_beat() / bpb;
+        let grace = if self.playing() { 0.25 } else { 0.02 };
+        let target = if forward {
+            bar.floor() + 1.0
+        } else if bar - bar.floor() < grace {
+            bar.floor() - 1.0
+        } else {
+            bar.floor()
+        };
+        let sec = self.project.tempo.beat_to_sec(target * bpb).max(0.0);
+        self.seek(sec);
+        self.tl.follow = true;
     }
 
     fn seek(&mut self, sec: f64) {
@@ -480,6 +532,7 @@ impl LuciApp {
                          B: blackout · Invio: inserisce il richiamo corrente alla testina\n\
                          Canc: elimina il cue selezionato · frecce sx/dx: spostano il cue selezionato\n\
                          T: tap tempo · Ctrl+S: salva\n\
+                         Pagina su/giù: battuta precedente/successiva\n\
                          Timeline: clic = aggiungi, trascina = sposta, tasto destro = elimina,\n\
                          rotella = scorri, Ctrl+rotella = zoom, clic sul righello = posizionati",
                     );
@@ -490,25 +543,48 @@ impl LuciApp {
                     self.dirty = true;
                 }
             });
+        });
+    }
+
+    /// Barra di trasporto in basso, tra la vista grafica e la timeline
+    fn transport_panel(&mut self, ctx: &egui::Context) {
+        egui::TopBottomPanel::bottom("trasporto").show(ctx, |ui| {
+            ui.add_space(2.0);
             ui.horizontal(|ui| {
-                let play = if self.playing() { "⏸ Pausa" } else { "▶ Play" };
-                if ui.button(play).clicked() {
-                    self.toggle_play();
-                }
-                if ui.button("⏮").on_hover_text("Inizio").clicked() {
+                let playing = self.playing();
+                if transport_button(ui, Icon::ToStart, false, "Inizio (Home)").clicked() {
                     self.seek(0.0);
                 }
+                let back = transport_button(ui, Icon::Back, false, "Battuta precedente (Pagina su); tieni premuto per ripetere");
+                if press_or_repeat(ui, &back, &mut self.hold) {
+                    self.step_bar(false);
+                }
+                if transport_button(ui, Icon::Stop, false, "Stop: torna al punto di partenza; da fermo, all'inizio").clicked() {
+                    self.stop();
+                }
+                if transport_button(ui, Icon::Pause, false, "Pausa: ferma qui").clicked() {
+                    self.pause();
+                }
+                if transport_button(ui, Icon::Play, playing, "Play (Spazio = play/pausa)").clicked() {
+                    self.play();
+                }
+                let fwd = transport_button(ui, Icon::Forward, false, "Battuta successiva (Pagina giù); tieni premuto per ripetere");
+                if press_or_repeat(ui, &fwd, &mut self.hold) {
+                    self.step_bar(true);
+                }
+                ui.add_space(6.0);
                 let pos = self.position();
                 let beat = self.playhead_beat();
                 ui.label(
                     RichText::new(format!(
-                        "{:02}:{:05.2}   battuta {}",
+                        "{:02}:{:05.2}   {}",
                         (pos / 60.0) as u32,
                         pos % 60.0,
                         self.project.tempo.bar_beat_label(beat.floor())
                     ))
                     .monospace()
-                    .size(15.0),
+                    .size(18.0)
+                    .color(Color32::from_rgb(140, 230, 160)),
                 );
                 ui.separator();
                 let tm = &mut self.project.tempo;
@@ -558,6 +634,7 @@ impl LuciApp {
                     }
                 }
             });
+            ui.add_space(2.0);
         });
     }
 
@@ -1370,6 +1447,15 @@ impl LuciApp {
     fn timeline_panel(&mut self, ctx: &egui::Context) {
         egui::TopBottomPanel::bottom("timeline").resizable(true).default_height(270.0).min_height(170.0).show(ctx, |ui| {
             ui.horizontal(|ui| {
+                ui.label("Canale MIDI");
+                if ui
+                    .add(egui::DragValue::new(&mut self.project.console.midi.channel).range(1..=16))
+                    .on_hover_text("Canale su cui il file MIDI manda le note: deve essere quello impostato sulla centralina (tasto MIDI/ADD). È lo stesso valore del pannello Profilo.")
+                    .changed()
+                {
+                    self.dirty = true;
+                }
+                ui.separator();
                 ui.label("Aggancio");
                 let names = [(0u32, "battuta"), (1, "1/4"), (2, "1/8"), (4, "1/16"), (3, "terzine")];
                 let cur = names.iter().find(|n| n.0 == self.tl.snap_div).map(|n| n.1).unwrap_or("?");
@@ -1379,6 +1465,9 @@ impl LuciApp {
                     }
                 });
                 ui.add(egui::Slider::new(&mut self.tl.px_per_beat, 4.0..=400.0).logarithmic(true).show_value(false).text("Zoom"));
+                if ui.button("Adatta").on_hover_text("Mostra tutto il brano").clicked() {
+                    self.tl.fit = true;
+                }
                 ui.checkbox(&mut self.tl.follow, "Segui");
                 ui.separator();
                 ui.add(egui::TextEdit::singleline(&mut self.new_section).desired_width(90.0));
@@ -1455,6 +1544,10 @@ impl LuciApp {
         }
         if home {
             self.seek(0.0);
+        }
+        let (pg_up, pg_down) = ctx.input(|i| (i.key_pressed(Key::PageUp), i.key_pressed(Key::PageDown)));
+        if pg_up || pg_down {
+            self.step_bar(pg_down);
         }
         if save {
             self.save(false);
@@ -1559,6 +1652,7 @@ impl eframe::App for LuciApp {
             });
         });
         self.timeline_panel(ctx);
+        self.transport_panel(ctx);
         self.scenes_panel(ctx);
         self.fixtures_panel(ctx);
         self.library_window(ctx);
@@ -1599,5 +1693,94 @@ impl eframe::App for LuciApp {
                 stage::show(ui, &mut self.stage, &mut self.project, &dmx, time, &mut self.dirty);
             }
         });
+    }
+}
+
+// ---------- tasti di trasporto ----------
+
+#[derive(Clone, Copy)]
+enum Icon {
+    ToStart,
+    Back,
+    Stop,
+    Pause,
+    Play,
+    Forward,
+}
+
+/// Tasto con icona disegnata (non dipende dai simboli presenti nel font)
+fn transport_button(ui: &mut egui::Ui, icon: Icon, active: bool, tip: &str) -> egui::Response {
+    let size = egui::vec2(34.0, 26.0);
+    let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click_and_drag());
+    let resp = resp.on_hover_text(tip);
+    if ui.is_rect_visible(rect) {
+        let v = ui.style().interact_selectable(&resp, active);
+        let p = ui.painter();
+        p.rect(rect, 4.0, v.weak_bg_fill, v.bg_stroke, egui::StrokeKind::Inside);
+        let col = match icon {
+            Icon::Play if active => Color32::from_rgb(110, 220, 130),
+            _ => v.fg_stroke.color,
+        };
+        let c = rect.center();
+        let h = 7.0;
+        let tri = |p: &egui::Painter, x: f32, right: bool| {
+            let (a, b) = if right { (x - h * 0.8, x + h * 0.8) } else { (x + h * 0.8, x - h * 0.8) };
+            p.add(egui::Shape::convex_polygon(
+                vec![egui::pos2(a, c.y - h), egui::pos2(b, c.y), egui::pos2(a, c.y + h)],
+                col,
+                egui::Stroke::NONE,
+            ));
+        };
+        let bar = |p: &egui::Painter, x: f32, w: f32| {
+            p.rect_filled(egui::Rect::from_center_size(egui::pos2(x, c.y), egui::vec2(w, h * 2.0)), 1.0, col);
+        };
+        match icon {
+            Icon::ToStart => {
+                bar(p, c.x - 6.5, 2.5);
+                tri(p, c.x + 1.5, false);
+            }
+            Icon::Back => {
+                tri(p, c.x - 3.5, false);
+                tri(p, c.x + 4.5, false);
+            }
+            Icon::Stop => {
+                p.rect_filled(egui::Rect::from_center_size(c, egui::vec2(h * 1.8, h * 1.8)), 1.5, col);
+            }
+            Icon::Pause => {
+                bar(p, c.x - 3.5, 4.0);
+                bar(p, c.x + 3.5, 4.0);
+            }
+            Icon::Play => tri(p, c.x + 1.0, true),
+            Icon::Forward => {
+                tri(p, c.x - 4.5, true);
+                tri(p, c.x + 3.5, true);
+            }
+        }
+    }
+    resp
+}
+
+/// Vero alla pressione del tasto e poi, tenendolo premuto, a ripetizione
+/// (la prima dopo 0,4 s, poi ogni 0,15 s)
+fn press_or_repeat(ui: &egui::Ui, resp: &egui::Response, hold: &mut Option<(egui::Id, Instant, u32)>) -> bool {
+    let down = resp.is_pointer_button_down_on();
+    match hold {
+        Some((id, t0, n)) if *id == resp.id => {
+            if !down {
+                *hold = None;
+                return false;
+            }
+            ui.ctx().request_repaint();
+            if t0.elapsed().as_secs_f32() >= 0.4 + 0.15 * *n as f32 {
+                *n += 1;
+                return true;
+            }
+            false
+        }
+        _ if down => {
+            *hold = Some((resp.id, Instant::now(), 0));
+            true
+        }
+        _ => false,
     }
 }

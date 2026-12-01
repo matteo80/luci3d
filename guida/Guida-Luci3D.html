@@ -109,12 +109,15 @@ ciò che è memorizzato nella centralina. Le due copie devono quindi corrisponde
 <figure>
   <img src="img/schermo.jpg" alt="Le parti dello schermo">
   <figcaption><ol class="legend">
-    <li><b class="n">1</b><b>Menu e trasporto</b>: File, Aiuto, titolo; Play, inizio, posizione, BPM, Tap, Auto, ×2 ÷2, battute, Battuta 1, volume.</li>
+    <li><b class="n">1</b><b>Menu</b>: File, Aiuto (con la versione del programma), titolo del brano.</li>
     <li><b class="n">2</b><b>Richiami</b>: banco, scene S1–S8, chase, blackout da mettere sulla timeline.</li>
     <li><b class="n">3</b><b>Editor della scena</b>: i fader della scena scelta, come sulla centralina.</li>
     <li><b class="n">4</b><b>Palco</b>: vista 3D, vista frontale o pianta.</li>
     <li><b class="n">5</b><b>Luci</b>: le luci del palco, la libreria dei modelli, il profilo della centralina.</li>
-    <li><b class="n">6</b><b>Timeline</b>: righello delle battute, forma d'onda della base, corsia dei richiami.</li>
+    <li><b class="n">6</b><b>Trasporto</b>: inizio, battuta precedente, stop, pausa, play, battuta successiva; posizione (minuti:secondi e battuta), BPM, Tap, Auto, ×2 ÷2, battute, Battuta 1, volume.
+      <b>Stop</b> torna al punto da cui è partito il play (premuto da fermo, torna all'inizio); <b>Pausa</b> ferma dove si trova.
+      Indietro e avanti, tenuti premuti, continuano a saltare.</li>
+    <li><b class="n">7</b><b>Timeline</b>: canale MIDI, righello delle battute, forma d'onda della base, corsia dei richiami e, sotto, la barra di scorrimento.</li>
   </ol></figcaption>
 </figure>
 
@@ -233,7 +236,8 @@ Con <b>+ Sezione</b> (in basso) puoi etichettare le parti del brano (Strofa, Rit
   </ol></figcaption>
 </figure>
 <p><b>Aggancio</b>: battuta, 1/4, 1/8, 1/16 o terzine. <b>Zoom</b>: cursore oppure <span class="k">Ctrl</span>+rotella
-(<span class="k">⌘</span>+rotella sul Mac). La rotella da sola scorre la timeline.
+(<span class="k">⌘</span>+rotella sul Mac). La rotella da sola scorre la timeline; si può anche trascinare la <b>barra di scorrimento</b> sotto la timeline
+o cliccarci sopra per saltare in quel punto (la riga rossa sulla barra indica la testina). <b>Adatta</b> mostra tutto il brano.
 I <b>chase</b> sulla centralina girano alla velocità del fader Speed: per vederli in anteprima scegli il chase a sinistra e premi <b>Definisci passi</b>.</p>
 
 <h2 id="export">8. Passo 5 – Il MIDI per il B.Beat</h2>
@@ -271,7 +275,8 @@ Chase 1–6 = note 120–125, blackout = nota 126. Luci3D mostra la nota anche n
 <div class="warn"><b>Da verificare una volta.</b> <b>File → MIDI di prova</b> crea un file che richiama B1·S1 alla battuta 1,
 B1·S2 alla battuta 2 e così via fino al banco 4, poi il blackout (120 BPM). Caricalo sul B.Beat e guarda la centralina.
 Se le scene sono spostate, correggi <b>Nota banco 1 · scena 1</b> in pannello di destra → <b>Profilo centralina e mappa MIDI</b>
-(per esempio 36). Lì si impostano anche canale MIDI, durata e velocity delle note ed eventuali eccezioni.</div>
+(per esempio 36). Lì si impostano anche canale MIDI, durata e velocity delle note ed eventuali eccezioni.
+Il <b>canale MIDI</b> si sceglie anche a sinistra sopra la timeline: è lo stesso valore.</div>
 
 <h2 id="cattura">11. Cattura delle scene con Arduino</h2>
 <p>Serve un <b>Arduino Uno</b> con la <b>shield DMX</b> (keyestudio). Lo sketch è nella cartella <b>firmware/luci3d_cattura_dmx</b>.</p>
@@ -295,6 +300,7 @@ se ci sono novità, <b>Aggiorna</b> scarica solo i file nuovi o cambiati. Un fil
   <tr><th>Tasto</th><th>Azione</th></tr>
   <tr><td><span class="k">Spazio</span></td><td>Play / pausa</td></tr>
   <tr><td><span class="k">Home</span></td><td>Torna all'inizio</td></tr>
+  <tr><td><span class="k">Pagina su</span> / <span class="k">Pagina giù</span></td><td>Battuta precedente / successiva</td></tr>
   <tr><td><span class="k">1</span>…<span class="k">8</span></td><td>Sceglie la scena del banco; durante il play la inserisce alla testina</td></tr>
   <tr><td><span class="k">B</span></td><td>Blackout (durante il play lo inserisce)</td></tr>
   <tr><td><span class="k">Invio</span></td><td>Inserisce il richiamo scelto alla testina</td></tr>
@@ -309,7 +315,7 @@ se ci sono novità, <b>Aggiorna</b> scarica solo i file nuovi o cambiati. Un fil
 <table>
   <tr><th>Problema</th><th>Cosa fare</th></tr>
   <tr><td>Il Mac non apre l'app</td><td>Tasto destro → Apri → Apri (vedi <a href="#avvio">Primo avvio</a>).</td></tr>
-  <tr><td>Non si sente l'audio</td><td>Controlla il volume in alto a destra e l'uscita audio del sistema; ricarica l'audio.</td></tr>
+  <tr><td>Non si sente l'audio</td><td>Controlla il volume (cursore Vol nella barra di trasporto) e l'uscita audio del sistema; ricarica l'audio.</td></tr>
   <tr><td>Le luci si accendono a tempo sbagliato</td><td>Ricontrolla BPM e <b>Battuta 1</b> (tasto Qui); riesporta il MIDI.</td></tr>
   <tr><td>La centralina richiama scene diverse</td><td>Verifica la mappa con il <b>MIDI di prova</b> e correggi la nota base.</td></tr>
   <tr><td>La centralina non reagisce</td><td>MIDI attivo sulla centralina? Stesso canale MIDI? Cavo da MIDI OUT a MIDI IN?</td></tr>
