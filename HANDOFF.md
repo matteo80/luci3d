@@ -16,7 +16,7 @@ Decisioni prese:
 - Rilevamento BPM automatico: non prioritario.
 - Mac dell'amico: MacBook Pro 13" 2013, Catalina 10.15.8. Build su GitHub Actions (macos-15-intel), minimo 10.15.
 - Versione: unica fonte Cargo.toml (menu Aiuto, Info.plist via PlistBuddy, nome zip). Icona generata da packaging/icona/genera.py.
-- Release: zip Windows costruito a mano in dist/ (cartella Luci3D/ con exe, LEGGIMI, guida, esempi, firmware, fixtures); zip Mac = artifact del workflow. Gli asset devono contenere "windows"/"mac" nel nome: l'aggiornamento automatico li sceglie così.
+- Release: si pubblicano con ./pubblica-release.sh (versione da Cargo.toml; con "-beta.N" diventa pre-release, la ricevono solo gli utenti con "Ricevi anche le versioni beta"; note in note-release/v<versione>.md). Zip Windows costruito dallo script in dist/ (cartella Luci3D/ con exe, LEGGIMI, guida, esempi, firmware, fixtures); zip Mac = artifact del workflow. Gli asset devono contenere "windows"/"mac" nel nome: l'aggiornamento automatico li sceglie così.
 Cosa è stato fatto:
 - Funzioni: timeline con audio e BPM, editor scene, vista 3D e 2D, import .qxf con libreria, export MIDI, MIDI di prova, scheda HTML, cattura Arduino, guida HTML con foto e 2 video.
 - Questa sessione: repo pubblico; niente console su Windows (v0.1.1); icona e versione; trasporto stile DAW in basso, barra di scorrimento e Adatta nella timeline, canale MIDI sopra la timeline; aggiornamento automatico da GitHub (src/update.rs, ripreso da Dima3D ma con curl, Windows e Mac) (v0.1.2).

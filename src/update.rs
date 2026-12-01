@@ -49,21 +49,38 @@ pub struct Release {
     pub page_url: String,
     /// Note della versione (testo della Release)
     pub notes: String,
+    /// Pubblicata come versione di prova (pre-release su GitHub)
+    pub beta: bool,
 }
 
-/// `true` se `remote` (es. `v0.3.0` o `0.3.0`) è più nuova di `current`.
-pub fn is_newer(remote: &str, current: &str) -> bool {
-    let parts = |v: &str| -> Vec<u64> {
-        v.trim().trim_start_matches(['v', 'V']).split('.').map(|p| p.parse().unwrap_or(0)).collect()
+/// Numeri della versione e, per le beta, il suffisso (`0.1.3-beta.2` → [0,1,3] e [2]).
+/// Una beta viene prima della versione stabile con gli stessi numeri.
+fn version_key(v: &str) -> (Vec<u64>, Option<Vec<u64>>) {
+    let v = v.trim().trim_start_matches(['v', 'V']);
+    let (core, pre) = match v.split_once('-') {
+        Some((c, p)) => (c, Some(p)),
+        None => (v, None),
     };
-    let (r, c) = (parts(remote), parts(current));
+    let nums = |s: &str| -> Vec<u64> {
+        s.split(['.', '-']).map(|p| p.trim_matches(|c: char| !c.is_ascii_digit()).parse().unwrap_or(0)).collect()
+    };
+    (nums(core), pre.map(nums))
+}
+
+/// `true` se `remote` (es. `v0.3.0`, `0.3.0`, `0.3.0-beta.1`) è più nuova di `current`.
+pub fn is_newer(remote: &str, current: &str) -> bool {
+    let ((r, rp), (c, cp)) = (version_key(remote), version_key(current));
     for i in 0..r.len().max(c.len()) {
         let (a, b) = (r.get(i).copied().unwrap_or(0), c.get(i).copied().unwrap_or(0));
         if a != b {
             return a > b;
         }
     }
-    false
+    match (rp, cp) {
+        (None, Some(_)) => true,
+        (Some(_), None) | (None, None) => false,
+        (Some(a), Some(b)) => a > b,
+    }
 }
 
 /// Release dalla risposta di GitHub, con lo zip di questo sistema (`tag` = "windows" o "mac").
@@ -91,12 +108,19 @@ fn parse_release(v: &serde_json::Value, tag: &str) -> Result<Release, String> {
         size: asset["size"].as_u64().unwrap_or(0),
         page_url: v["html_url"].as_str().unwrap_or("").to_string(),
         // Le righe finali di attribuzione (da "🤖" in poi) non servono a chi aggiorna
+        beta: v["prerelease"].as_bool().unwrap_or(false),
         notes: v["body"].as_str().unwrap_or("").replace("\r\n", "\n").split("🤖").next().unwrap_or("").trim().to_string(),
     })
 }
 
-fn fetch_latest() -> Result<Release, String> {
-    let url = format!("https://api.github.com/repos/{REPO}/releases/latest");
+/// Ultima versione pubblicata. Senza `beta` solo le stabili ("latest" di GitHub salta le
+/// pre-release); con `beta` la più nuova tra tutte, beta comprese.
+fn fetch_latest(beta: bool) -> Result<Release, String> {
+    let url = if beta {
+        format!("https://api.github.com/repos/{REPO}/releases?per_page=20")
+    } else {
+        format!("https://api.github.com/repos/{REPO}/releases/latest")
+    };
     let v = crate::library::get_json(&url).map_err(|e| {
         if e.contains("404") {
             "su GitHub non c'è ancora una versione pubblicata".to_string()
@@ -104,7 +128,22 @@ fn fetch_latest() -> Result<Release, String> {
             format!("connessione a GitHub non riuscita ({})", e.chars().take(160).collect::<String>())
         }
     })?;
-    parse_release(&v, platform_tag())
+    if beta {
+        newest(&v, platform_tag())
+    } else {
+        parse_release(&v, platform_tag())
+    }
+}
+
+/// La più nuova di un elenco di release (bozze escluse) che ha lo zip per questo sistema.
+fn newest(list: &serde_json::Value, tag: &str) -> Result<Release, String> {
+    list.as_array()
+        .ok_or("risposta di GitHub non valida")?
+        .iter()
+        .filter(|r| !r["draft"].as_bool().unwrap_or(false))
+        .filter_map(|r| parse_release(r, tag).ok())
+        .reduce(|a, b| if is_newer(&b.version, &a.version) { b } else { a })
+        .ok_or_else(|| "su GitHub non c'è ancora una versione pubblicata".to_string())
 }
 
 /// Comando senza finestra di console (Windows).
@@ -126,11 +165,13 @@ pub struct Settings {
     pub check_at_start: bool,
     /// Versione per cui l'utente ha scelto «Salta questa versione»
     pub skipped: String,
+    /// Propone anche le versioni beta (pre-release)
+    pub beta: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { check_at_start: true, skipped: String::new() }
+        Self { check_at_start: true, skipped: String::new(), beta: false }
     }
 }
 
@@ -147,6 +188,7 @@ impl Settings {
                 match k.trim() {
                     "verifica_all_avvio" => s.check_at_start = v.trim() != "0",
                     "versione_saltata" => s.skipped = v.trim().to_string(),
+                    "versioni_beta" => s.beta = v.trim() == "1",
                     _ => {}
                 }
             }
@@ -154,7 +196,12 @@ impl Settings {
         s
     }
     fn to_text(&self) -> String {
-        format!("verifica_all_avvio = {}\nversione_saltata = {}\n", u8::from(self.check_at_start), self.skipped)
+        format!(
+            "verifica_all_avvio = {}\nversione_saltata = {}\nversioni_beta = {}\n",
+            u8::from(self.check_at_start),
+            self.skipped,
+            u8::from(self.beta)
+        )
     }
     pub fn load() -> Self {
         std::fs::read_to_string(settings_path()).map(|t| Self::parse(&t)).unwrap_or_default()
@@ -429,8 +476,9 @@ impl UpdateState {
             return;
         }
         let (tx, rx) = channel();
+        let beta = self.settings.beta;
         std::thread::spawn(move || {
-            let _ = tx.send(fetch_latest());
+            let _ = tx.send(fetch_latest(beta));
         });
         self.check = Some((rx, manual));
         if manual {
@@ -527,7 +575,11 @@ impl UpdateState {
                 .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
                 .show(ctx, |ui| {
                     ui.set_width(420.0);
-                    ui.label(format!("È disponibile Luci3D {} (questa è la {current}).", release.version));
+                    ui.label(format!(
+                        "È disponibile Luci3D {}{} (questa è la {current}).",
+                        release.version,
+                        if release.beta { ", versione beta di prova" } else { "" }
+                    ));
                     if !release.notes.is_empty() {
                         ui.add_space(4.0);
                         ui.label(egui::RichText::new("Novità").strong());
@@ -662,6 +714,28 @@ mod tests {
         assert!(is_newer("1.0", "0.99.1"));
         assert!(!is_newer("v0.1.1", "0.1.1"));
         assert!(!is_newer("0.1.0", "0.1.1"));
+        // Beta: prima della stabile con gli stessi numeri, dopo la stabile precedente
+        assert!(is_newer("0.1.3-beta.1", "0.1.2"));
+        assert!(is_newer("0.1.3", "0.1.3-beta.2"));
+        assert!(!is_newer("0.1.3-beta.2", "0.1.3"));
+        assert!(is_newer("v0.1.3-beta.2", "0.1.3-beta.1"));
+        assert!(is_newer("0.1.3-beta.10", "0.1.3-beta.9"));
+        assert!(!is_newer("0.1.3-beta.1", "0.1.3-beta.1"));
+    }
+
+    #[test]
+    fn canale_beta_sceglie_la_piu_nuova() {
+        let url = |v: &str| format!("https://github.com/matteo80/luci3d/releases/download/v{v}/Luci3D-v{v}-windows.zip");
+        let rel = |v: &str, pre: bool, draft: bool| {
+            serde_json::json!({"tag_name": format!("v{v}"), "prerelease": pre, "draft": draft,
+                "assets": [{"name": format!("Luci3D-v{v}-windows.zip"), "size": 1, "browser_download_url": url(v)}]})
+        };
+        let list = serde_json::json!([rel("0.1.2", false, false), rel("0.1.3-beta.1", true, false), rel("0.1.3-beta.2", true, true)]);
+        let r = newest(&list, "windows").unwrap();
+        assert_eq!(r.version, "0.1.3-beta.1", "la bozza non conta");
+        assert!(r.beta);
+        let list = serde_json::json!([rel("0.1.3", false, false), rel("0.1.3-beta.1", true, false)]);
+        assert_eq!(newest(&list, "windows").unwrap().version, "0.1.3");
     }
 
     #[test]
@@ -692,7 +766,7 @@ mod tests {
 
     #[test]
     fn impostazioni_lette_e_scritte() {
-        let s = Settings { check_at_start: false, skipped: "0.2.0".into() };
+        let s = Settings { check_at_start: false, skipped: "0.2.0".into(), beta: true };
         assert_eq!(Settings::parse(&s.to_text()), s);
         assert_eq!(Settings::parse(""), Settings::default());
         assert!(Settings::default().check_at_start);
@@ -740,7 +814,7 @@ mod tests {
     #[test]
     #[ignore]
     fn verifica_github() {
-        let release = fetch_latest();
+        let release = fetch_latest(std::env::var("LUCI3D_BETA").is_ok());
         println!("{release:?}");
         if let (Ok(r), true) = (&release, std::env::var("LUCI3D_SCARICA").is_ok()) {
             let (tx, rx) = channel();

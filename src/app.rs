@@ -759,6 +759,13 @@ impl LuciApp {
                     if ui.checkbox(&mut self.update.settings.check_at_start, "Verifica aggiornamenti all'avvio").changed() {
                         self.update.settings.save();
                     }
+                    if ui
+                        .checkbox(&mut self.update.settings.beta, "Ricevi anche le versioni beta (di prova)")
+                        .on_hover_text("Le beta hanno le novità prima, ma possono avere errori")
+                        .changed()
+                    {
+                        self.update.settings.save();
+                    }
                     ui.separator();
                     if ui.button("Guida (si apre nel browser)").clicked() {
                         ui.close_menu();

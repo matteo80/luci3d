@@ -27,7 +27,7 @@ jobs:
           mkdir -p pacchetto/$APP/Contents/MacOS pacchetto/$APP/Contents/Resources
           cp target/release/luci3d pacchetto/$APP/Contents/MacOS/luci3d
           cp packaging/Info.plist pacchetto/$APP/Contents/Info.plist
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $V" pacchetto/$APP/Contents/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${V%%-*}" pacchetto/$APP/Contents/Info.plist
           ICONSET=$RUNNER_TEMP/Luci3D.iconset
           mkdir -p $ICONSET
           for s in 16 32 128 256 512; do

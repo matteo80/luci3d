@@ -1,0 +1,11 @@
+LUCI3D PER WINDOWS (Windows 10 o 11)
+====================================
+
+1. Estrai tutta la cartella (tasto destro sullo zip > Estrai tutto).
+2. Avvia luci3d.exe. Se Windows mostra "PC protetto da Windows": Ulteriori informazioni > Esegui comunque.
+3. Le cartelle fixtures e guida devono restare accanto a luci3d.exe.
+4. Aggiornamenti: il programma avvisa da solo quando c'è una versione nuova (menu Aiuto > Verifica aggiornamenti).
+
+GUIDA CON FOTO E VIDEO: guida\Guida-Luci3D.html (anche dal programma: menu Aiuto > Guida)
+PER CHI INIZIA: guarda il video guida\video\2-da-zero.mp4
+ESEMPIO: File > Apri > esempi\demo.luci3d, poi Spazio.

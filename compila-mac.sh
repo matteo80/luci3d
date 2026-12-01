@@ -35,7 +35,7 @@ cp -R guida "$APP/Contents/Resources/guida"
 cp packaging/Info.plist "$APP/Contents/Info.plist"
 # Versione presa da Cargo.toml (unica fonte)
 V=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
-/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $V" "$APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${V%%-*}" "$APP/Contents/Info.plist"
 # Icona: Luci3D.icns dalle PNG di packaging/icona
 ICONSET=$(mktemp -d)/Luci3D.iconset
 mkdir -p "$ICONSET"
