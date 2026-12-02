@@ -167,11 +167,13 @@ pub struct Settings {
     pub skipped: String,
     /// Propone anche le versioni beta (pre-release)
     pub beta: bool,
+    /// Aspetto dell'interfaccia: studio, palco o classico
+    pub theme: String,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { check_at_start: true, skipped: String::new(), beta: false }
+        Self { check_at_start: true, skipped: String::new(), beta: false, theme: "studio".into() }
     }
 }
 
@@ -189,6 +191,7 @@ impl Settings {
                     "verifica_all_avvio" => s.check_at_start = v.trim() != "0",
                     "versione_saltata" => s.skipped = v.trim().to_string(),
                     "versioni_beta" => s.beta = v.trim() == "1",
+                    "tema" => s.theme = v.trim().to_string(),
                     _ => {}
                 }
             }
@@ -197,10 +200,11 @@ impl Settings {
     }
     fn to_text(&self) -> String {
         format!(
-            "verifica_all_avvio = {}\nversione_saltata = {}\nversioni_beta = {}\n",
+            "verifica_all_avvio = {}\nversione_saltata = {}\nversioni_beta = {}\ntema = {}\n",
             u8::from(self.check_at_start),
             self.skipped,
-            u8::from(self.beta)
+            u8::from(self.beta),
+            self.theme
         )
     }
     pub fn load() -> Self {
@@ -766,7 +770,7 @@ mod tests {
 
     #[test]
     fn impostazioni_lette_e_scritte() {
-        let s = Settings { check_at_start: false, skipped: "0.2.0".into(), beta: true };
+        let s = Settings { check_at_start: false, skipped: "0.2.0".into(), beta: true, theme: "palco".into() };
         assert_eq!(Settings::parse(&s.to_text()), s);
         assert_eq!(Settings::parse(""), Settings::default());
         assert!(Settings::default().check_at_start);

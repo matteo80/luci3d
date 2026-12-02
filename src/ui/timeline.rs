@@ -73,6 +73,7 @@ pub fn show(
     current: Trigger,
     dirty: &mut bool,
 ) -> Option<TimelineAction> {
+    let pal = crate::ui::theme::pal();
     let mut action = None;
     let avail = ui.available_size();
     const SB_H: f32 = 12.0;
@@ -152,9 +153,9 @@ pub fn show(
     let beat_of = |x: f32| st.scroll_beat + ((x - rect.left()) / st.px_per_beat) as f64;
 
     // Sfondi
-    painter.rect_filled(rect, 0.0, Color32::from_gray(24));
-    painter.rect_filled(ruler, 0.0, Color32::from_gray(40));
-    painter.rect_filled(lane, 0.0, Color32::from_gray(30));
+    painter.rect_filled(rect, 0.0, pal.tl_bg);
+    painter.rect_filled(ruler, 0.0, pal.tl_ruler);
+    painter.rect_filled(lane, 0.0, pal.tl_lane);
 
     // Griglia
     let bpb = tm.beats_per_bar.max(1) as i64;
@@ -166,17 +167,17 @@ pub fn show(
         let is_bar = b.rem_euclid(bpb) == 0;
         let bar = b.div_euclid(bpb);
         if is_bar {
-            painter.line_segment([pos2(x, ruler.top()), pos2(x, rect.bottom())], Stroke::new(1.0_f32, Color32::from_gray(80)));
+            painter.line_segment([pos2(x, ruler.top()), pos2(x, rect.bottom())], Stroke::new(1.0_f32, pal.tl_bar));
             if bar.rem_euclid(bar_every) == 0 {
-                painter.text(pos2(x + 3.0, ruler.center().y), Align2::LEFT_CENTER, format!("{}", bar + 1), FontId::proportional(12.0), Color32::from_gray(210));
+                painter.text(pos2(x + 3.0, ruler.center().y), Align2::LEFT_CENTER, format!("{}", bar + 1), FontId::proportional(12.0), pal.tl_ruler_text);
             }
         } else if st.px_per_beat > 8.0 {
-            painter.line_segment([pos2(x, ruler.bottom() - 6.0), pos2(x, rect.bottom())], Stroke::new(1.0_f32, Color32::from_gray(48)));
+            painter.line_segment([pos2(x, ruler.bottom() - 6.0), pos2(x, rect.bottom())], Stroke::new(1.0_f32, pal.tl_beat));
         }
         if st.snap_div > 1 && st.px_per_beat / st.snap_div as f32 > 8.0 {
             for k in 1..st.snap_div {
                 let xs = x_of(b as f64 + k as f64 / st.snap_div as f64);
-                painter.line_segment([pos2(xs, lane.top()), pos2(xs, lane.bottom())], Stroke::new(1.0_f32, Color32::from_gray(36)));
+                painter.line_segment([pos2(xs, lane.top()), pos2(xs, lane.bottom())], Stroke::new(1.0_f32, pal.tl_sub));
             }
         }
     }
@@ -185,7 +186,7 @@ pub fn show(
     if let Some(clip) = clip {
         let mid = wave.center().y;
         let half = wave.height() * 0.48;
-        let col = Color32::from_rgb(90, 160, 220);
+        let col = pal.wave;
         let mut x = rect.left();
         while x < rect.right() {
             let a = tm.beat_to_sec(beat_of(x));
@@ -208,7 +209,7 @@ pub fn show(
     // Sezioni
     for s in &project.sections {
         let x = x_of(s.beat);
-        painter.text(pos2(x + 2.0, wave.top() + 2.0), Align2::LEFT_TOP, &s.name, FontId::proportional(12.0), Color32::from_rgb(240, 200, 90));
+        painter.text(pos2(x + 2.0, wave.top() + 2.0), Align2::LEFT_TOP, &s.name, FontId::proportional(12.0), pal.section);
     }
 
     // Cue
@@ -309,11 +310,11 @@ pub fn show(
     sbp.rect_filled(thumb, 3.0, Color32::from_gray(if hot { 150 } else { 105 }));
     // Posizione della testina sulla barra
     let xph = sb_rect.left() + (((playhead_beat - lo) / span) as f32 * track_w).clamp(0.0, track_w);
-    sbp.line_segment([pos2(xph, sb_rect.top()), pos2(xph, sb_rect.bottom())], Stroke::new(1.5_f32, Color32::from_rgb(255, 80, 60)));
+    sbp.line_segment([pos2(xph, sb_rect.top()), pos2(xph, sb_rect.bottom())], Stroke::new(1.5_f32, pal.playhead));
 
     // Testina
     let xp = x_of(playhead_beat);
-    painter.line_segment([pos2(xp, rect.top()), pos2(xp, rect.bottom())], Stroke::new(2.0_f32, Color32::from_rgb(255, 80, 60)));
-    painter.rect_stroke(rect, 0.0, Stroke::new(1.0_f32, Color32::from_gray(70)), StrokeKind::Inside);
+    painter.line_segment([pos2(xp, rect.top()), pos2(xp, rect.bottom())], Stroke::new(2.0_f32, pal.playhead));
+    painter.rect_stroke(rect, 0.0, Stroke::new(1.0_f32, pal.line), StrokeKind::Inside);
     action
 }

@@ -6,6 +6,7 @@ use crate::model::console::Trigger;
 use crate::model::fixture::{self, Fixture};
 use crate::model::{Cue, Destination, Project, Section, PROJECT_EXT};
 use crate::ui::stage::{self, StageState};
+use crate::ui::theme::{self, icon};
 use crate::ui::timeline::{self, TimelineAction, TimelineState};
 use crate::view3d::View3D;
 use egui::{Color32, Key, RichText};
@@ -89,6 +90,8 @@ pub struct LuciApp {
     test_note: u8,
     /// Caricamento delle scene sul Player in corso: avanzamento e, alla fine, il collegamento
     upload: Option<(mpsc::Receiver<(crate::output::PlayerLink, Result<(), String>)>, std::sync::Arc<std::sync::Mutex<f32>>)>,
+    /// Solo sviluppo (LUCI3D_SCREENSHOT=file.png): salva una schermata dopo qualche fotogramma e chiude
+    shot: Option<(PathBuf, u32)>,
 }
 
 impl LuciApp {
@@ -154,9 +157,14 @@ impl LuciApp {
             artnet_universe: 0,
             test_note: 0,
             upload: None,
+            shot: std::env::var_os("LUCI3D_SCREENSHOT").map(|p| (PathBuf::from(p), 0)),
         };
+        // Tema: quello salvato, oppure LUCI3D_TEMA (per le anteprime)
+        let tema = std::env::var("LUCI3D_TEMA").unwrap_or_else(|_| app.update.settings.theme.clone());
+        theme::set(theme::Theme::from_name(&tema).unwrap_or(theme::Theme::Studio));
+        theme::apply(&cc.egui_ctx);
         crate::update::cleanup_previous();
-        if app.update.settings.check_at_start {
+        if app.update.settings.check_at_start && app.shot.is_none() {
             app.update.check(false);
         }
         if !app.view3d.available() {
@@ -165,7 +173,32 @@ impl LuciApp {
         if let Some(p) = start {
             app.open_project(&p);
         }
+        if let Some(sec) = std::env::var("LUCI3D_POS").ok().and_then(|s| s.parse::<f64>().ok()) {
+            app.seek(sec);
+        }
         app
+    }
+
+    /// Schermata automatica per le anteprime (vedi `shot`)
+    fn screenshot_step(&mut self, ctx: &egui::Context) {
+        let Some((path, n)) = &mut self.shot else { return };
+        *n += 1;
+        ctx.request_repaint();
+        if *n == 150 {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(Default::default()));
+        }
+        let img = ctx.input(|i| {
+            i.raw.events.iter().find_map(|e| match e {
+                egui::Event::Screenshot { image, .. } => Some(image.clone()),
+                _ => None,
+            })
+        });
+        if let Some(img) = img {
+            if let Err(e) = save_png(path, &img) {
+                eprintln!("Schermata non salvata: {e}");
+            }
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
     }
 
     // ---------- trasporto ----------
@@ -694,6 +727,12 @@ impl LuciApp {
     fn top_bar(&mut self, ctx: &egui::Context) {
         egui::TopBottomPanel::top("menu").show(ctx, |ui| {
             egui::menu::bar(ui, |ui| {
+                if theme::theme().modern() {
+                    ui.add_space(2.0);
+                    ui.label(theme::ico(icon::LIGHTBULB_FILAMENT, 16.0, theme::pal().accent));
+                    ui.label(RichText::new("Luci3D").family(theme::semibold()).size(14.5).color(theme::pal().text));
+                    ui.separator();
+                }
                 ui.menu_button("File", |ui| {
                     if ui.button("Nuovo progetto").clicked() {
                         let console = self.project.console.clone();
@@ -764,6 +803,18 @@ impl LuciApp {
                         self.export_show();
                     }
                 });
+                ui.menu_button("Vista", |ui| {
+                    ui.label(RichText::new("Tema").strong());
+                    for t in theme::Theme::ALL {
+                        if ui.radio(theme::theme() == t, t.label()).clicked() && theme::theme() != t {
+                            theme::set(t);
+                            theme::apply(ctx);
+                            self.update.settings.theme = t.name().to_string();
+                            self.update.settings.save();
+                            ui.close_menu();
+                        }
+                    }
+                });
                 ui.menu_button("Aiuto", |ui| {
                     ui.strong(concat!("Luci3D versione ", env!("CARGO_PKG_VERSION")));
                     if ui.add_enabled(!self.update.busy(), egui::Button::new("Verifica aggiornamenti…")).clicked() {
@@ -809,7 +860,7 @@ impl LuciApp {
     /// Barra di trasporto in basso, tra la vista grafica e la timeline
     fn transport_panel(&mut self, ctx: &egui::Context) {
         egui::TopBottomPanel::bottom("trasporto").show(ctx, |ui| {
-            ui.add_space(2.0);
+            ui.add_space(if theme::theme().modern() { 5.0 } else { 2.0 });
             ui.horizontal(|ui| {
                 let playing = self.playing();
                 if transport_button(ui, Icon::ToStart, false, "Inizio (Home)").clicked() {
@@ -835,17 +886,20 @@ impl LuciApp {
                 ui.add_space(6.0);
                 let pos = self.position();
                 let beat = self.playhead_beat();
-                ui.label(
-                    RichText::new(format!(
-                        "{:02}:{:05.2}   {}",
-                        (pos / 60.0) as u32,
-                        pos % 60.0,
-                        self.project.tempo.bar_beat_label(beat.floor())
-                    ))
-                    .monospace()
-                    .size(18.0)
-                    .color(Color32::from_rgb(140, 230, 160)),
+                let time_txt = format!(
+                    "{:02}:{:05.2}   {}",
+                    (pos / 60.0) as u32,
+                    pos % 60.0,
+                    self.project.tempo.bar_beat_label(beat.floor())
                 );
+                if theme::theme().modern() {
+                    let p = theme::pal();
+                    egui::Frame::new().fill(p.sunken).stroke(egui::Stroke::new(1.0_f32, p.line)).corner_radius(6).inner_margin(egui::Margin::symmetric(12, 3)).show(ui, |ui| {
+                        ui.label(RichText::new(time_txt).monospace().size(19.0).color(p.accent));
+                    });
+                } else {
+                    ui.label(RichText::new(time_txt).monospace().size(18.0).color(Color32::from_rgb(140, 230, 160)));
+                }
                 ui.separator();
                 let tm = &mut self.project.tempo;
                 let mut ch = false;
@@ -901,7 +955,8 @@ impl LuciApp {
     fn scenes_panel(&mut self, ctx: &egui::Context) {
         egui::SidePanel::left("scene").resizable(true).default_width(380.0).show(ctx, |ui| {
             egui::ScrollArea::vertical().show(ui, |ui| {
-                ui.heading("Richiami");
+                theme::section(ui, icon::LIGHTNING, "Richiami");
+                theme::card(ui, |ui| {
                 let banks = self.project.console.banks;
                 let per = self.project.console.scenes_per_bank;
                 ui.horizontal(|ui| {
@@ -959,7 +1014,8 @@ impl LuciApp {
                     self.chase_editor(ui, n);
                 }
 
-                ui.separator();
+                });
+                theme::gap(ui);
                 self.scene_editor(ui);
             });
         });
@@ -1059,7 +1115,7 @@ impl LuciApp {
                             }
                         }
                     });
-                    ui.small("Sketch: firmware/luci3d_cattura_dmx. DMX OUT della centralina → ingresso XLR della shield.");
+                    ui.small("Sketch: firmware/luci3d_cattura_dmx. Cavo dal DMX OUT della centralina all'ingresso XLR della shield.");
                 }
                 if self.capture.is_some() {
                     ui.checkbox(&mut self.live_preview, "Il palco mostra la centralina in tempo reale");
@@ -1071,12 +1127,11 @@ impl LuciApp {
                     ui.small("Richiama la stessa scena sulla centralina, poi premi Cattura.");
                 }
             });
-        self.scan_ui(ui);
     }
 
     /// Scansione automatica: USB-MIDI del PC → MIDI IN della centralina, Arduino sul DMX OUT
     fn scan_ui(&mut self, ui: &mut egui::Ui) {
-        egui::CollapsingHeader::new("Scansione automatica (USB-MIDI → centralina)")
+        egui::CollapsingHeader::new("Scansione automatica (USB-MIDI)")
             .default_open(self.midi_out.is_some())
             .show(ui, |ui| {
                 if let Some(m) = &self.midi_out {
@@ -1110,7 +1165,7 @@ impl LuciApp {
                             }
                         }
                     });
-                    ui.small("Interfaccia USB-MIDI del PC → MIDI IN della centralina.");
+                    ui.small("Interfaccia USB-MIDI del PC collegata al MIDI IN della centralina.");
                 }
 
                 let (b, s) = (self.edit_bank, self.edit_scene);
@@ -1242,10 +1297,13 @@ impl LuciApp {
     }
 
     fn scene_editor(&mut self, ui: &mut egui::Ui) {
-        self.capture_ui(ui);
-        ui.separator();
+        theme::card(ui, |ui| self.capture_ui(ui));
+        theme::space(ui);
+        theme::card(ui, |ui| self.scan_ui(ui));
+        theme::gap(ui);
         let (bank, sc) = (self.edit_bank, self.edit_scene);
-        ui.heading(format!("Scena B{bank}·S{sc}"));
+        theme::section(ui, icon::SLIDERS_HORIZONTAL, &format!("Scena B{bank}·S{sc}"));
+        theme::card(ui, |ui| {
         ui.small("Copia qui i valori programmati sulla centralina (o programmali qui e poi riportali con la scheda).");
         let exists = self.project.scene(bank, sc).is_some();
         ui.checkbox(&mut self.preview_edit, "Mostra questa scena sul palco (a riproduzione ferma)");
@@ -1348,6 +1406,7 @@ impl LuciApp {
             });
         });
         self.dirty |= changed;
+        });
     }
 
     /// Aggiunge una luce al primo tasto Scanner libero (una luce per Scanner, come si fa di solito)
@@ -1632,7 +1691,8 @@ impl LuciApp {
     fn fixtures_panel(&mut self, ctx: &egui::Context) {
         egui::SidePanel::right("luci").resizable(true).default_width(320.0).max_width(420.0).show(ctx, |ui| {
             egui::ScrollArea::vertical().show(ui, |ui| {
-                ui.heading("Luci");
+                theme::section(ui, icon::LIGHTBULB, "Luci");
+                theme::card(ui, |ui| {
                 let presets = fixture::presets();
                 ui.horizontal(|ui| {
                     egui::ComboBox::from_id_salt("preset").width(200.0).selected_text(presets[self.new_preset].0).show_ui(ui, |ui| {
@@ -1661,7 +1721,9 @@ impl LuciApp {
                     self.lib_focus = true;
                     self.open_library();
                 }
-                ui.separator();
+                });
+                theme::gap(ui);
+                theme::card(ui, |ui| {
                 let mut remove = None;
                 let n_total = self.project.console.total_channels() as u16;
                 let per = self.project.console.channels_per_scanner as usize;
@@ -1674,7 +1736,7 @@ impl LuciApp {
                     let f = &mut self.project.fixtures[i];
                     let (sc, fd) = self.project.console.scanner_fader(f.address as usize);
                     let head = format!("{}  ·  DMX {}–{}  ·  Scanner {sc}/fader {fd}", f.name, f.address, f.last_channel());
-                    let resp = egui::CollapsingHeader::new(RichText::new(head).color(if sel { Color32::WHITE } else { Color32::LIGHT_GRAY }))
+                    let resp = egui::CollapsingHeader::new(RichText::new(head).color(if sel { Color32::WHITE } else if theme::theme().modern() { theme::pal().text } else { Color32::LIGHT_GRAY }))
                         .id_salt(("fx", i))
                         .default_open(false)
                         .show(ui, |ui| {
@@ -1771,9 +1833,12 @@ impl LuciApp {
                     self.dirty = true;
                 }
 
-                ui.separator();
-                egui::CollapsingHeader::new("Profilo centralina e mappa MIDI").show(ui, |ui| self.profile_editor(ui));
-                egui::CollapsingHeader::new("Cambi di tempo").show(ui, |ui| self.tempo_editor(ui));
+                });
+                theme::gap(ui);
+                theme::card(ui, |ui| {
+                    egui::CollapsingHeader::new(theme::with_icon(icon::PIANO_KEYS, "Profilo centralina e mappa MIDI")).show(ui, |ui| self.profile_editor(ui));
+                    egui::CollapsingHeader::new(theme::with_icon(icon::METRONOME, "Cambi di tempo")).show(ui, |ui| self.tempo_editor(ui));
+                });
             });
         });
     }
@@ -2109,10 +2174,16 @@ impl eframe::App for LuciApp {
             self.last_title = title;
         }
 
+        self.screenshot_step(ctx);
         self.top_bar(ctx);
         egui::TopBottomPanel::bottom("stato").show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.label(&self.status);
+                if theme::theme().modern() {
+                    ui.label(theme::ico(icon::INFO, 14.0, theme::pal().dim));
+                    ui.label(RichText::new(&self.status).color(theme::pal().dim).size(12.5));
+                } else {
+                    ui.label(&self.status);
+                }
             });
         });
         self.timeline_panel(ctx);
@@ -2156,7 +2227,14 @@ impl eframe::App for LuciApp {
         let time = self.position();
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.label(RichText::new(format!("In uscita: {active}")).strong());
+                if theme::theme().modern() {
+                    let p = theme::pal();
+                    ui.label(theme::ico(icon::BROADCAST, 15.0, p.accent));
+                    ui.label(RichText::new("IN USCITA").family(theme::semibold()).size(11.5).color(p.dim).extra_letter_spacing(0.8));
+                    ui.label(RichText::new(&active).family(theme::semibold()).color(p.text));
+                } else {
+                    ui.label(RichText::new(format!("In uscita: {active}")).strong());
+                }
                 if let Some(Trigger::Chase { n }) = self.project.dmx_at(beat).1.map(|c| c.trigger) {
                     if self.project.chase(n).is_none() {
                         ui.colored_label(Color32::from_rgb(240, 180, 80), "(chase senza passi definiti: anteprima spenta)");
@@ -2172,6 +2250,39 @@ impl eframe::App for LuciApp {
             }
         });
     }
+}
+
+/// PNG minimale (RGBA, senza filtri) per le schermate di sviluppo
+fn save_png(path: &Path, img: &egui::ColorImage) -> std::io::Result<()> {
+    use std::io::Write;
+    fn chunk(out: &mut Vec<u8>, kind: &[u8], data: &[u8]) {
+        out.extend((data.len() as u32).to_be_bytes());
+        let mut crc = flate2::Crc::new();
+        crc.update(kind);
+        crc.update(data);
+        out.extend(kind);
+        out.extend(data);
+        out.extend(crc.sum().to_be_bytes());
+    }
+    let [w, h] = img.size;
+    let mut raw = Vec::with_capacity((w * 4 + 1) * h);
+    for row in img.pixels.chunks(w) {
+        raw.push(0);
+        for c in row {
+            raw.extend(c.to_srgba_unmultiplied());
+        }
+    }
+    let mut z = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
+    z.write_all(&raw)?;
+    let mut out = vec![0x89u8, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+    let mut ihdr = Vec::new();
+    ihdr.extend((w as u32).to_be_bytes());
+    ihdr.extend((h as u32).to_be_bytes());
+    ihdr.extend([8, 6, 0, 0, 0]);
+    chunk(&mut out, b"IHDR", &ihdr);
+    chunk(&mut out, b"IDAT", &z.finish()?);
+    chunk(&mut out, b"IEND", &[]);
+    std::fs::write(path, out)
 }
 
 // ---------- tasti di trasporto ----------
@@ -2196,7 +2307,7 @@ fn transport_button(ui: &mut egui::Ui, icon: Icon, active: bool, tip: &str) -> e
         let p = ui.painter();
         p.rect(rect, 4.0, v.weak_bg_fill, v.bg_stroke, egui::StrokeKind::Inside);
         let col = match icon {
-            Icon::Play if active => Color32::from_rgb(110, 220, 130),
+            Icon::Play if active => theme::pal().ok,
             _ => v.fg_stroke.color,
         };
         let c = rect.center();

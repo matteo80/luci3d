@@ -32,6 +32,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp target/release/luci3d "$APP/Contents/MacOS/luci3d"
 cp -R fixtures "$APP/Contents/Resources/fixtures"
 cp -R guida "$APP/Contents/Resources/guida"
+cp assets/fonts/Inter-LICENSE.txt "$APP/Contents/Resources/"
 cp packaging/Info.plist "$APP/Contents/Info.plist"
 # Versione presa da Cargo.toml (unica fonte)
 V=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)

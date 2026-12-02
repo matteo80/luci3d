@@ -42,6 +42,7 @@ jobs:
           cp -R esempi firmware pacchetto/
           cp -R guida pacchetto/guida
           cp packaging/LEGGIMI-APP.txt pacchetto/LEGGIMI.txt
+          mkdir -p pacchetto/licenze && cp assets/fonts/Inter-LICENSE.txt pacchetto/licenze/
           ditto -c -k --sequesterRsrc --keepParent pacchetto Luci3D-v$V-mac.zip
           ls -l pacchetto/$APP/Contents/Resources/Luci3D.icns
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" pacchetto/$APP/Contents/Info.plist

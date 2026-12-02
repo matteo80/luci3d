@@ -40,6 +40,7 @@ mkdir -p "$TMP/Luci3D" dist
 cp target/release/luci3d.exe "$TMP/Luci3D/"
 cp packaging/LEGGIMI-WINDOWS.txt "$TMP/Luci3D/LEGGIMI.txt"
 cp -r guida esempi firmware fixtures "$TMP/Luci3D/"
+mkdir -p "$TMP/Luci3D/licenze" && cp assets/fonts/Inter-LICENSE.txt "$TMP/Luci3D/licenze/"
 WIN="dist/Luci3D-$TAG-windows.zip"
 rm -f "$WIN"
 python -I - "$TMP" "$WIN" <<'PY'
