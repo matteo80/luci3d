@@ -69,6 +69,14 @@ pub struct LuciApp {
     /// Il palco mostra quello che arriva dalla centralina
     live_preview: bool,
     capture_advance: bool,
+    /// Uscita MIDI dal vivo verso la centralina (per la scansione automatica)
+    midi_out: Option<crate::scan::MidiOut>,
+    midi_port: String,
+    scan: Option<crate::scan::Scan>,
+    scan_banks: (u8, u8),
+    scan_detect: bool,
+    /// Scene com'erano prima dell'ultima scansione (per ripristinarle)
+    scan_backup: Option<Vec<crate::model::Scene>>,
     /// Verifica e aggiornamento del programma
     update: crate::update::UpdateState,
     /// Uscita DMX dal vivo (Art-Net o Luci3D Player via USB)
@@ -131,6 +139,12 @@ impl LuciApp {
             capture_port: String::new(),
             live_preview: true,
             capture_advance: true,
+            midi_out: None,
+            midi_port: String::new(),
+            scan: None,
+            scan_banks: (1, 1),
+            scan_detect: true,
+            scan_backup: None,
             update: Default::default(),
             live_out: None,
             live_last: Instant::now(),
@@ -1057,6 +1071,174 @@ impl LuciApp {
                     ui.small("Richiama la stessa scena sulla centralina, poi premi Cattura.");
                 }
             });
+        self.scan_ui(ui);
+    }
+
+    /// Scansione automatica: USB-MIDI del PC → MIDI IN della centralina, Arduino sul DMX OUT
+    fn scan_ui(&mut self, ui: &mut egui::Ui) {
+        egui::CollapsingHeader::new("Scansione automatica (USB-MIDI → centralina)")
+            .default_open(self.midi_out.is_some())
+            .show(ui, |ui| {
+                if let Some(m) = &self.midi_out {
+                    let name = m.name.clone();
+                    ui.horizontal(|ui| {
+                        ui.colored_label(Color32::from_rgb(120, 220, 120), format!("MIDI: {name}"));
+                        if ui.add_enabled(self.scan.is_none(), egui::Button::new("Scollega")).clicked() {
+                            self.midi_out = None;
+                        }
+                    });
+                } else {
+                    ui.horizontal(|ui| {
+                        let ports = crate::scan::midi_ports();
+                        if !ports.contains(&self.midi_port) {
+                            self.midi_port = ports.first().cloned().unwrap_or_default();
+                        }
+                        egui::ComboBox::from_id_salt("porta_midi").width(170.0)
+                            .selected_text(if self.midi_port.is_empty() { "nessuna porta MIDI" } else { &self.midi_port })
+                            .show_ui(ui, |ui| {
+                                for p in &ports {
+                                    ui.selectable_value(&mut self.midi_port, p.clone(), p);
+                                }
+                            });
+                        if ui.add_enabled(!self.midi_port.is_empty(), egui::Button::new("Collega")).clicked() {
+                            match crate::scan::MidiOut::open(&self.midi_port) {
+                                Ok(m) => {
+                                    self.status = format!("Uscita MIDI collegata: {}", m.name);
+                                    self.midi_out = Some(m);
+                                }
+                                Err(e) => self.status = e,
+                            }
+                        }
+                    });
+                    ui.small("Interfaccia USB-MIDI del PC → MIDI IN della centralina.");
+                }
+
+                let (b, s) = (self.edit_bank, self.edit_scene);
+                let note = self.project.console.note_for(Trigger::Scene { bank: b, scene: s });
+                let can_send = self.midi_out.is_some() && self.scan.is_none() && note.is_some();
+                if ui.add_enabled(can_send, egui::Button::new(format!("Richiama B{b}·S{s} sulla centralina")))
+                    .on_hover_text("Manda la nota della scena: utile per provare il collegamento o per la cattura manuale")
+                    .clicked()
+                {
+                    if let (Some(m), Some(n)) = (&mut self.midi_out, note) {
+                        let mm = &self.project.console.midi;
+                        let r = m.note_on(mm.channel, n, mm.velocity).and_then(|_| {
+                            std::thread::sleep(crate::scan::NOTE_LEN);
+                            m.note_off(mm.channel, n)
+                        });
+                        self.status = match r {
+                            Ok(()) => format!("Mandata nota {n} ({}) sul canale {}", self.project.console.note_name(n), mm.channel),
+                            Err(e) => e,
+                        };
+                    }
+                }
+
+                ui.separator();
+                let max_bank = self.project.console.midi.banks_via_midi.min(self.project.console.banks).max(1);
+                ui.horizontal(|ui| {
+                    ui.label("Banchi da");
+                    ui.add(egui::DragValue::new(&mut self.scan_banks.0).range(1..=max_bank));
+                    ui.label("a");
+                    ui.add(egui::DragValue::new(&mut self.scan_banks.1).range(1..=max_bank));
+                });
+                self.scan_banks.0 = self.scan_banks.0.clamp(1, max_bank);
+                self.scan_banks.1 = self.scan_banks.1.clamp(self.scan_banks.0, max_bank);
+                ui.checkbox(&mut self.scan_detect, "Trova da solo la nota di banco 1 · scena 1 (0 o 36)")
+                    .on_hover_text("Manda le note 0–7 e guarda se il DMX cambia; se no prova 36–43. Serve che il banco 1 abbia scene diverse tra loro.");
+
+                if let Some(scan) = &self.scan {
+                    let (done, total, label) = scan.progress();
+                    let f = if total > 0 { done as f32 / total as f32 } else { 0.0 };
+                    ui.add(egui::ProgressBar::new(f).text(format!("{done}/{total}  {label}")));
+                    if ui.button("Ferma").clicked() {
+                        self.scan = None;
+                        self.status = "Scansione fermata: le scene già lette restano salvate".into();
+                    }
+                } else {
+                    let signal = self.capture.as_ref().is_some_and(|c| c.current().is_some());
+                    let ready = signal && self.midi_out.is_some();
+                    let (from, to) = self.scan_banks;
+                    let n = (to - from + 1) as usize * self.project.console.scenes_per_bank as usize;
+                    if ui.add_enabled(ready, egui::Button::new(RichText::new(format!("Scansiona {n} scene")).strong()))
+                        .on_hover_text(format!("Sovrascrive le scene dei banchi {from}–{to} con quelle della centralina"))
+                        .clicked()
+                    {
+                        self.start_scan();
+                    }
+                    if !ready {
+                        ui.small("Servono l'Arduino collegato con segnale DMX e l'uscita MIDI.");
+                    }
+                    ui.small("Prima: Fade Time a zero, blackout spento, nessun chase in corso.");
+                    if self.scan_backup.is_some() && ui.button("Ripristina le scene di prima della scansione").clicked() {
+                        if let Some(b) = self.scan_backup.take() {
+                            self.project.scenes = b;
+                            self.dirty = true;
+                            self.status = "Scene ripristinate com'erano prima della scansione".into();
+                        }
+                    }
+                }
+            });
+    }
+
+    fn start_scan(&mut self) {
+        let reference = self.capture.as_ref().and_then(|c| c.current());
+        self.scan_backup = Some(self.project.scenes.clone());
+        self.scan = Some(crate::scan::Scan::new(self.project.console.clone(), self.scan_banks, self.scan_detect, reference));
+        self.live_preview = true;
+        self.status = "Scansione in corso…".into();
+    }
+
+    /// Un passo della scansione automatica (chiamato a ogni fotogramma)
+    fn scan_step(&mut self, ctx: &egui::Context) {
+        let Some(scan) = &mut self.scan else { return };
+        let (Some(cap), Some(midi)) = (&self.capture, &mut self.midi_out) else {
+            self.scan = None;
+            self.status = "Scansione interrotta: Arduino o uscita MIDI scollegati".into();
+            return;
+        };
+        ctx.request_repaint_after(std::time::Duration::from_millis(20));
+        let count = cap.shared.lock().unwrap().frames;
+        let frame = cap.current();
+        let ch = self.project.console.midi.channel;
+        let vel = self.project.console.midi.velocity;
+        let n = self.project.console.total_channels();
+        let mut err = None;
+        for a in scan.tick(Instant::now(), count, frame.as_deref()) {
+            use crate::scan::Action;
+            match a {
+                Action::NoteOn(note) => {
+                    if let Err(e) = midi.note_on(ch, note, vel) {
+                        err = Some(e);
+                    }
+                }
+                Action::NoteOff(note) => {
+                    if let Err(e) = midi.note_off(ch, note) {
+                        err = Some(e);
+                    }
+                }
+                Action::Base(base) => {
+                    if self.project.console.midi.scene_note_base != base {
+                        self.dirty = true;
+                    }
+                    self.project.console.midi.scene_note_base = base;
+                    self.status = format!("La centralina risponde con la nota base {base}: impostata nel profilo");
+                }
+                Action::Save { bank, scene, mut values, .. } => {
+                    values.resize(n, 0);
+                    self.project.scene_mut(bank, scene).values = values;
+                    self.edit_bank = bank;
+                    self.edit_scene = scene;
+                    self.dirty = true;
+                }
+                Action::Finished(msg) | Action::Failed(msg) => self.status = msg,
+            }
+        }
+        if let Some(e) = err {
+            self.status = format!("Scansione interrotta: {e}");
+            self.scan = None;
+        } else if self.scan.as_ref().is_some_and(|s| s.is_done()) {
+            self.scan = None;
+        }
     }
 
     fn scene_editor(&mut self, ui: &mut egui::Ui) {
@@ -1821,7 +2003,7 @@ impl LuciApp {
         if space {
             self.toggle_play();
         }
-        if cap && self.capture.is_some() {
+        if cap && self.capture.is_some() && self.scan.is_none() {
             self.capture_scene();
         }
         if home {
@@ -1942,6 +2124,7 @@ impl eframe::App for LuciApp {
         self.device_window(ctx);
         self.qxf_window(ctx);
 
+        self.scan_step(ctx);
         let beat = self.playhead_beat();
         let live = if self.live_preview && !self.playing() { self.capture.as_ref().and_then(|c| c.current()) } else { None };
         if self.capture.is_some() {

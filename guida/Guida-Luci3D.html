@@ -54,6 +54,9 @@
   <div><b>▶ Video 2 – Giro del programma</b>
     <video controls preload="metadata" src="video/1-panoramica.mp4"></video>
     <small>Le parti dello schermo, play, vista 3D, richiami sulla timeline, libreria, esportazione MIDI.</small></div>
+  <div><b>▶ Video 3 – Scansione automatica delle scene</b>
+    <video controls preload="metadata" src="video/3-scansione.mp4"></video>
+    <small>Animazione illustrativa: collegamenti, ricerca della nota base, lettura di tutte le scene della centralina.</small></div>
 </div>
 <p class="sub">Se i video non partono qui, aprili dalla cartella <b>guida/video</b>.</p>
 
@@ -70,7 +73,7 @@
   <li><a href="#export">Passo 5 – Il MIDI per il B.Beat</a></li>
   <li><a href="#vista">La vista 3D</a></li>
   <li><a href="#mappa">Mappa MIDI della centralina</a></li>
-  <li><a href="#cattura">Cattura con Arduino</a></li>
+  <li><a href="#cattura">Cattura con Arduino e scansione automatica</a></li>
   <li><a href="#player">Luci3D Player (ESP32)</a></li>
   <li><a href="#libreria">Libreria delle luci</a></li>
   <li><a href="#aggiorna">Aggiornare il programma</a></li>
@@ -279,8 +282,10 @@ B1·S2 alla battuta 2 e così via fino al banco 4, poi il blackout (120 BPM). Ca
 Se le scene sono spostate, correggi <b>Nota banco 1 · scena 1</b> in pannello di destra → <b>Profilo centralina e mappa MIDI</b>
 (per esempio 36). Lì si impostano anche canale MIDI, durata e velocity delle note ed eventuali eccezioni.
 Il <b>canale MIDI</b> si sceglie anche a sinistra sopra la timeline: è lo stesso valore.</div>
+<p>In alternativa, con un'interfaccia USB-MIDI e l'Arduino di cattura, la <a href="#scansione">scansione automatica</a>
+trova da sola la nota base, senza passare dal B.Beat.</p>
 
-<h2 id="cattura">11. Cattura delle scene con Arduino</h2>
+<h2 id="cattura">11. Cattura delle scene con Arduino e scansione automatica</h2>
 <p>Serve un <b>Arduino Uno</b> con la <b>shield DMX</b> (keyestudio). Lo sketch è nella cartella <b>firmware/luci3d_cattura_dmx</b>.</p>
 <ol>
   <li>Carica lo sketch con l'IDE di Arduino <b>con il ponticello EN tolto</b>.</li>
@@ -291,6 +296,30 @@ Il <b>canale MIDI</b> si sceglie anche a sinistra sopra la timeline: è lo stess
       Con "passa alla scena successiva" attivo si va avanti da soli.</li>
 </ol>
 <p>Arduino originale: nessun driver. Cloni con chip CH340: sul Mac serve il driver WCH.</p>
+
+<h3 id="scansione">Scansione automatica: tutte le scene da sole</h3>
+<p>Con un'<b>interfaccia USB-MIDI</b> (un cavetto da pochi euro) Luci3D richiama da solo ogni scena sulla centralina
+e la salva leggendo il DMX con l'Arduino: non serve premere niente, né sulla centralina né in Luci3D.</p>
+<div class="flow"><span>PC · Luci3D</span><i>→ USB-MIDI →</i><span>MIDI IN centralina</span><i>→ DMX OUT →</i><span>Arduino + shield</span><i>→ USB →</i><span>PC · Luci3D</span></div>
+<figure><video controls preload="metadata" src="video/3-scansione.mp4"></video>
+<figcaption>Animazione illustrativa (non una registrazione dello schermo).</figcaption></figure>
+<ol>
+  <li>Collega l'Arduino come sopra (passi 1–4) e controlla che lo stato dica <b>Segnale DMX ok</b>.</li>
+  <li>Collega l'interfaccia USB-MIDI al computer e il suo connettore <b>MIDI OUT</b> al <b>MIDI IN</b> della centralina.</li>
+  <li>Sulla centralina: <b>canale MIDI</b> uguale a quello di Luci3D, <b>Fade Time a zero</b>, <b>blackout spento</b>, nessun chase in corso.</li>
+  <li>A sinistra → <b>Scansione automatica (USB-MIDI → centralina)</b>: scegli la porta MIDI e premi <b>Collega</b>.
+      Prova il cavo con <b>Richiama B·S sulla centralina</b>: la centralina deve passare alla scena scelta.</li>
+  <li>Scegli i <b>banchi</b> da leggere (per esempio da 1 a 3) e premi <b>Scansiona</b>. Una barra mostra l'avanzamento;
+      <b>Ferma</b> interrompe (le scene già lette restano).</li>
+</ol>
+<p><b>Come decide che una scena è pronta.</b> Dopo ogni nota aspetta almeno un quarto di secondo, poi che i valori DMX
+restino uguali per 3 letture di fila. Se dopo 4 secondi si muovono ancora (Fade Time alzato), salva l'ultima lettura e alla
+fine elenca quelle scene. Circa mezzo secondo a scena: 120 scene in 1–2 minuti.</p>
+<p><b>Nota base.</b> Con <b>Trova da solo la nota di banco 1 · scena 1</b> attivo, Luci3D manda prima le note 0–7 e guarda se il
+DMX cambia; se no prova 36–43. La base trovata viene scritta nel profilo e vale anche per i file MIDI del B.Beat.
+Serve che il banco 1 abbia scene diverse tra loro; altrimenti togli la spunta e imposta la base a mano (<a href="#mappa">sezione 10</a>).</p>
+<div class="warn"><b>La scansione sovrascrive le scene dei banchi scelti.</b> Se il risultato non va bene, il pulsante
+<b>Ripristina le scene di prima della scansione</b> le rimette com'erano.</div>
 
 <h2 id="player">12. Luci3D Player (ESP32): al posto della centralina</h2>
 <p>Il <b>Luci3D Player</b> è una scatolina fatta in casa con un <b>ESP32</b> che prende il posto della centralina:
@@ -449,6 +478,8 @@ I progetti e le luci scaricate nella libreria non vengono toccati.</p>
   <tr><td>Il palco non mostra i richiami</td><td>Togli la spunta <b>Mostra questa scena sul palco</b> (mostra la scena in modifica invece della timeline).</td></tr>
   <tr><td>La vista 3D è nera o lenta</td><td>Usa <b>Vista frontale</b> o <b>Pianta</b>.</td></tr>
   <tr><td>Arduino: "nessun segnale DMX"</td><td>Controlla cavo DMX e ponticelli (EN inserito, RX-uart).</td></tr>
+  <tr><td>Scansione: "la centralina non risponde"</td><td>Cavo nel MIDI IN della centralina (dal MIDI OUT dell'interfaccia)? Stesso canale MIDI? Blackout spento? Prova con <b>Richiama B·S sulla centralina</b>.</td></tr>
+  <tr><td>Nessuna porta MIDI nell'elenco</td><td>Collega l'interfaccia USB-MIDI prima di aprire il pannello; su Windows chiudi altri programmi che la usano.</td></tr>
 </table>
 <p class="sub">Per segnalare un problema: fai una foto dello schermo e annota cosa stavi facendo.</p>
 </main>
