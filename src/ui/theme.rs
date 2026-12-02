@@ -12,6 +12,8 @@ pub enum Theme {
     Classic,
     Studio,
     Stage,
+    Ocean,
+    Club,
 }
 
 impl Theme {
@@ -20,21 +22,27 @@ impl Theme {
             "classico" | "classic" => Some(Self::Classic),
             "studio" => Some(Self::Studio),
             "palco" | "stage" => Some(Self::Stage),
+            "oceano" | "ocean" => Some(Self::Ocean),
+            "club" => Some(Self::Club),
             _ => None,
         }
     }
-    pub const ALL: [Theme; 3] = [Theme::Studio, Theme::Stage, Theme::Classic];
+    pub const ALL: [Theme; 5] = [Theme::Studio, Theme::Stage, Theme::Ocean, Theme::Club, Theme::Classic];
     pub fn name(self) -> &'static str {
         match self {
             Theme::Classic => "classico",
             Theme::Studio => "studio",
             Theme::Stage => "palco",
+            Theme::Ocean => "oceano",
+            Theme::Club => "club",
         }
     }
     pub fn label(self) -> &'static str {
         match self {
             Theme::Studio => "Studio (grafite e blu)",
             Theme::Stage => "Palco (nero e ambra)",
+            Theme::Ocean => "Oceano (blu notte e turchese)",
+            Theme::Club => "Club (viola e magenta)",
             Theme::Classic => "Classico (come le prime versioni)",
         }
     }
@@ -136,6 +144,50 @@ const STAGE: Palette = Palette {
     section: rgb(120, 200, 255),
 };
 
+const OCEAN: Palette = Palette {
+    panel: rgb(16, 24, 36),
+    card: rgb(22, 33, 48),
+    sunken: rgb(10, 16, 25),
+    line: rgb(36, 52, 72),
+    text: rgb(225, 234, 242),
+    dim: rgb(128, 148, 170),
+    accent: rgb(38, 198, 190),
+    ok: rgb(90, 220, 150),
+    warn: rgb(245, 185, 70),
+    playhead: rgb(255, 96, 96),
+    tl_bg: rgb(11, 18, 28),
+    tl_ruler: rgb(21, 31, 45),
+    tl_lane: rgb(15, 23, 34),
+    tl_bar: rgb(58, 80, 104),
+    tl_beat: rgb(30, 43, 60),
+    tl_sub: rgb(22, 32, 46),
+    tl_ruler_text: rgb(170, 190, 210),
+    wave: rgb(38, 198, 190),
+    section: rgb(245, 185, 70),
+};
+
+const CLUB: Palette = Palette {
+    panel: rgb(25, 19, 34),
+    card: rgb(34, 26, 46),
+    sunken: rgb(16, 12, 23),
+    line: rgb(56, 43, 74),
+    text: rgb(236, 230, 244),
+    dim: rgb(150, 136, 170),
+    accent: rgb(230, 70, 190),
+    ok: rgb(110, 225, 160),
+    warn: rgb(250, 190, 80),
+    playhead: rgb(255, 220, 80),
+    tl_bg: rgb(17, 13, 24),
+    tl_ruler: rgb(31, 24, 42),
+    tl_lane: rgb(22, 17, 31),
+    tl_bar: rgb(78, 60, 100),
+    tl_beat: rgb(42, 32, 56),
+    tl_sub: rgb(31, 24, 42),
+    tl_ruler_text: rgb(200, 186, 220),
+    wave: rgb(160, 110, 255),
+    section: rgb(255, 210, 90),
+};
+
 static THEME: AtomicU8 = AtomicU8::new(1);
 
 /// Tema in uso
@@ -143,6 +195,8 @@ pub fn theme() -> Theme {
     match THEME.load(Ordering::Relaxed) {
         0 => Theme::Classic,
         2 => Theme::Stage,
+        3 => Theme::Ocean,
+        4 => Theme::Club,
         _ => Theme::Studio,
     }
 }
@@ -153,6 +207,8 @@ pub fn set(t: Theme) {
         Theme::Classic => 0,
         Theme::Studio => 1,
         Theme::Stage => 2,
+        Theme::Ocean => 3,
+        Theme::Club => 4,
     };
     THEME.store(v, Ordering::Relaxed);
 }
@@ -162,6 +218,8 @@ pub fn pal() -> &'static Palette {
         Theme::Classic => &CLASSIC,
         Theme::Studio => &STUDIO,
         Theme::Stage => &STAGE,
+        Theme::Ocean => &OCEAN,
+        Theme::Club => &CLUB,
     }
 }
 
