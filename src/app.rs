@@ -84,6 +84,8 @@ pub struct LuciApp {
     live_out: Option<crate::output::Live>,
     live_last: Instant,
     dev_open: bool,
+    /// Finestra "Centralina": cattura con Arduino e scansione automatica
+    console_open: bool,
     dev_port: String,
     artnet_ip: String,
     artnet_universe: u16,
@@ -152,6 +154,7 @@ impl LuciApp {
             live_out: None,
             live_last: Instant::now(),
             dev_open: false,
+            console_open: false,
             dev_port: String::new(),
             artnet_ip: "255.255.255.255".into(),
             artnet_universe: 0,
@@ -173,6 +176,8 @@ impl LuciApp {
         if let Some(p) = start {
             app.open_project(&p);
         }
+        // Solo per le schermate di sviluppo: apre la finestra Centralina
+        app.console_open = std::env::var_os("LUCI3D_CENTRALINA").is_some();
         if let Some(sec) = std::env::var("LUCI3D_POS").ok().and_then(|s| s.parse::<f64>().ok()) {
             app.seek(sec);
         }
@@ -803,6 +808,13 @@ impl LuciApp {
                         self.export_show();
                     }
                 });
+                ui.menu_button("Centralina", |ui| {
+                    if ui.button(theme::with_icon(icon::USB, "Cattura e scansione delle scene…")).clicked() {
+                        ui.close_menu();
+                        self.console_open = true;
+                    }
+                    ui.weak("Arduino sul DMX OUT; USB-MIDI per la scansione");
+                });
                 ui.menu_button("Vista", |ui| {
                     ui.label(RichText::new("Tema").strong());
                     for t in theme::Theme::ALL {
@@ -848,6 +860,7 @@ impl LuciApp {
                          rotella = scorri, Ctrl+rotella = zoom, clic sul righello = posizionati",
                     );
                 });
+                self.console_badge(ui);
                 ui.separator();
                 ui.label("Titolo");
                 if ui.add(egui::TextEdit::singleline(&mut self.project.title).desired_width(160.0)).changed() {
@@ -997,17 +1010,17 @@ impl LuciApp {
                         self.current = Trigger::Blackout;
                     }
                 });
-                match self.project.console.note_for(self.current) {
-                    Some(n) => ui.label(format!(
-                        "Richiamo corrente: {} = nota MIDI {n} ({})",
-                        self.current.label(),
-                        self.project.console.note_name(n)
-                    )),
-                    None => ui.colored_label(Color32::from_rgb(240, 120, 80), format!("{}: non raggiungibile via MIDI con il profilo attuale", self.current.label())),
-                };
-                if ui.button("Inserisci alla testina (Invio)").clicked() {
-                    self.insert_at_playhead(self.current);
-                }
+                ui.horizontal_wrapped(|ui| {
+                    if ui.button("Inserisci alla testina").on_hover_text("Inserisce il richiamo scelto alla posizione della testina (tasto Invio)").clicked() {
+                        self.insert_at_playhead(self.current);
+                    }
+                    match self.project.console.note_for(self.current) {
+                        Some(n) => ui.label(format!("{} = nota {n} ({})", self.current.label(), self.project.console.note_name(n)))
+                            .on_hover_text("Nota MIDI che il file per il B.Beat manda alla centralina"),
+                        None => ui.colored_label(Color32::from_rgb(240, 120, 80), format!("{}: fuori mappa MIDI", self.current.label()))
+                            .on_hover_text("Non raggiungibile via MIDI con il profilo attuale"),
+                    };
+                });
 
                 if let Trigger::Chase { n } = self.current {
                     ui.separator();
@@ -1077,9 +1090,8 @@ impl LuciApp {
     }
 
     fn capture_ui(&mut self, ui: &mut egui::Ui) {
-        egui::CollapsingHeader::new("Cattura dalla centralina (Arduino + shield DMX)")
-            .default_open(self.capture.is_some())
-            .show(ui, |ui| {
+        theme::section(ui, icon::USB, "Cattura con Arduino + shield DMX");
+        ui.scope(|ui| {
                 if let Some(c) = &self.capture {
                     let (ok, msg) = c.status();
                     ui.colored_label(if ok { Color32::from_rgb(120, 220, 120) } else { Color32::from_rgb(240, 180, 80) }, msg);
@@ -1131,9 +1143,8 @@ impl LuciApp {
 
     /// Scansione automatica: USB-MIDI del PC → MIDI IN della centralina, Arduino sul DMX OUT
     fn scan_ui(&mut self, ui: &mut egui::Ui) {
-        egui::CollapsingHeader::new("Scansione automatica (USB-MIDI)")
-            .default_open(self.midi_out.is_some())
-            .show(ui, |ui| {
+        theme::section(ui, icon::PIANO_KEYS, "Scansione automatica (USB-MIDI)");
+        ui.scope(|ui| {
                 if let Some(m) = &self.midi_out {
                     let name = m.name.clone();
                     ui.horizontal(|ui| {
@@ -1296,17 +1307,57 @@ impl LuciApp {
         }
     }
 
+    /// Finestra con cattura e scansione (si apre dal menu Centralina o dall'indicatore in alto)
+    fn console_window(&mut self, ctx: &egui::Context) {
+        if !self.console_open {
+            return;
+        }
+        let mut open = true;
+        egui::Window::new("Centralina: cattura e scansione delle scene")
+            .open(&mut open)
+            .resizable(false)
+            .default_width(380.0)
+            .default_pos(ctx.screen_rect().right_top() + egui::vec2(-720.0, 60.0))
+            .show(ctx, |ui| {
+                let (b, s) = (self.edit_bank, self.edit_scene);
+                ui.weak(format!("Le scene catturate vanno nella scena in modifica (ora B{b}·S{s}) o nei banchi scansionati."));
+                theme::card(ui, |ui| self.capture_ui(ui));
+                ui.add_space(6.0);
+                theme::card(ui, |ui| self.scan_ui(ui));
+            });
+        if !open {
+            self.console_open = false;
+        }
+    }
+
+    /// Indicatore nella barra in alto: stato di Arduino e scansione; un clic apre la finestra
+    fn console_badge(&mut self, ui: &mut egui::Ui) {
+        let p = theme::pal();
+        let text = if let Some(scan) = &self.scan {
+            let (done, total, _) = scan.progress();
+            Some((format!("Scansione {done}/{total}"), p.warn))
+        } else if let Some(c) = &self.capture {
+            let (ok, _) = c.status();
+            Some((if ok { "Arduino: segnale DMX ok".to_string() } else { "Arduino: nessun segnale".to_string() }, if ok { p.ok } else { p.warn }))
+        } else {
+            None
+        };
+        if let Some((t, col)) = text {
+            ui.separator();
+            let r = ui.add(egui::Button::new(RichText::new(theme::with_icon(icon::USB, &t)).color(col)).frame(false));
+            if r.on_hover_text("Apri cattura e scansione").clicked() {
+                self.console_open = true;
+            }
+        }
+    }
+
     fn scene_editor(&mut self, ui: &mut egui::Ui) {
-        theme::card(ui, |ui| self.capture_ui(ui));
-        theme::space(ui);
-        theme::card(ui, |ui| self.scan_ui(ui));
-        theme::gap(ui);
         let (bank, sc) = (self.edit_bank, self.edit_scene);
         theme::section(ui, icon::SLIDERS_HORIZONTAL, &format!("Scena B{bank}·S{sc}"));
         theme::card(ui, |ui| {
-        ui.small("Copia qui i valori programmati sulla centralina (o programmali qui e poi riportali con la scheda).");
         let exists = self.project.scene(bank, sc).is_some();
-        ui.checkbox(&mut self.preview_edit, "Mostra questa scena sul palco (a riproduzione ferma)");
+        ui.checkbox(&mut self.preview_edit, "Mostra questa scena sul palco (da fermo)")
+            .on_hover_text("Copia qui i valori programmati sulla centralina (o programmali qui e poi riportali con la scheda). Con la spunta il palco mostra questa scena invece della timeline, a riproduzione ferma.");
         if !exists {
             if ui.button("Crea scena").clicked() {
                 self.project.scene_mut(bank, sc);
@@ -1337,12 +1388,9 @@ impl LuciApp {
             })
             .collect();
         let mut changed = false;
-        ui.horizontal(|ui| {
-            ui.label("Nome");
+        ui.horizontal_wrapped(|ui| {
             let s = self.project.scene_mut(bank, sc);
-            changed |= ui.text_edit_singleline(&mut s.name).changed();
-        });
-        ui.horizontal(|ui| {
+            changed |= ui.add(egui::TextEdit::singleline(&mut s.name).hint_text("Nome della scena").desired_width(120.0)).changed();
             if ui.button("Copia").clicked() {
                 self.clipboard = Some(self.project.scene_mut(bank, sc).values.clone());
             }
@@ -1365,7 +1413,6 @@ impl LuciApp {
             self.dirty |= changed;
             return;
         }
-        ui.label("Tasto Scanner:");
         ui.horizontal_wrapped(|ui| {
             for s in 1..=scanners {
                 let used = {
@@ -1373,7 +1420,7 @@ impl LuciApp {
                     v[(s as usize - 1) * per..(s as usize * per).min(v.len())].iter().any(|&x| x > 0)
                 };
                 let txt = if used { RichText::new(format!("{s}")).strong().color(Color32::from_rgb(120, 200, 255)) } else { RichText::new(format!("{s}")) };
-                if ui.selectable_label(self.edit_scanner == s, txt).clicked() {
+                if ui.selectable_label(self.edit_scanner == s, txt).on_hover_text(format!("Tasto Scanner {s} della centralina (16 canali)")).clicked() {
                     self.edit_scanner = s;
                 }
             }
@@ -2193,6 +2240,7 @@ impl eframe::App for LuciApp {
         self.library_window(ctx);
         self.update_windows(ctx);
         self.device_window(ctx);
+        self.console_window(ctx);
         self.qxf_window(ctx);
 
         self.scan_step(ctx);

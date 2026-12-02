@@ -272,17 +272,17 @@ pub fn apply(ctx: &egui::Context) {
 
     ctx.style_mut(|s| {
         s.text_styles = [
-            (TextStyle::Small, FontId::proportional(11.5)),
-            (TextStyle::Body, FontId::proportional(13.5)),
-            (TextStyle::Button, FontId::proportional(13.5)),
-            (TextStyle::Heading, FontId::new(15.5, semibold())),
-            (TextStyle::Monospace, FontId::monospace(13.0)),
+            (TextStyle::Small, FontId::proportional(10.5)),
+            (TextStyle::Body, FontId::proportional(12.5)),
+            (TextStyle::Button, FontId::proportional(12.5)),
+            (TextStyle::Heading, FontId::new(14.5, semibold())),
+            (TextStyle::Monospace, FontId::monospace(12.5)),
         ]
         .into();
         let sp = &mut s.spacing;
-        sp.item_spacing = egui::vec2(8.0, 6.0);
-        sp.button_padding = egui::vec2(9.0, 4.0);
-        sp.interact_size.y = 24.0;
+        sp.item_spacing = egui::vec2(6.0, 4.0);
+        sp.button_padding = egui::vec2(6.0, 2.0);
+        sp.interact_size.y = 20.0;
         sp.menu_margin = egui::Margin::same(8);
         sp.window_margin = egui::Margin::same(12);
         sp.indent = 16.0;
@@ -361,7 +361,7 @@ pub fn card<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
         .fill(p.card)
         .stroke(Stroke::new(1.0_f32, p.line))
         .corner_radius(8)
-        .inner_margin(egui::Margin::symmetric(12, 10))
+        .inner_margin(egui::Margin::symmetric(8, 6))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
             add(ui)
@@ -381,15 +381,8 @@ pub fn with_icon(ic: &str, text: &str) -> String {
 /// Separazione tra sezioni: linea nel tema classico, spazio tra i riquadri negli altri
 pub fn gap(ui: &mut egui::Ui) {
     if theme().modern() {
-        ui.add_space(6.0);
+        ui.add_space(4.0);
     } else {
         ui.separator();
-    }
-}
-
-/// Spazio tra due riquadri (nel tema classico nulla)
-pub fn space(ui: &mut egui::Ui) {
-    if theme().modern() {
-        ui.add_space(6.0);
     }
 }
