@@ -2,3 +2,6 @@
 /vendor
 /vendor.tar.gz
 /dist
+
+# Foto e video personali delle prove (non pubblicare)
+foto/

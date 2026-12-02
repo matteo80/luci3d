@@ -193,6 +193,18 @@ impl Project {
         self.chases.iter().find(|c| c.n == n)
     }
 
+    /// Richiamo da mandare alla centralina durante il Play: `last` è il battito del fotogramma
+    /// precedente (None alla partenza). Alla partenza o dopo un salto indietro si manda il richiamo
+    /// attivo; poi l'ultimo dei richiami superati dalla testina.
+    pub fn cue_to_send(&self, last: Option<f64>, beat: f64) -> Option<Trigger> {
+        let eps = 1e-9;
+        let from = match last {
+            Some(l) if beat >= l - eps => l,
+            _ => return self.cues.iter().rev().find(|c| c.beat <= beat + eps).map(|c| c.trigger),
+        };
+        self.cues.iter().rev().find(|c| c.beat > from + eps && c.beat <= beat + eps).map(|c| c.trigger)
+    }
+
     /// Valori DMX in uscita al battito indicato (anteprima) e il cue attivo
     pub fn dmx_at(&self, beat: f64) -> (Vec<u8>, Option<&Cue>) {
         let n = self.console.total_channels();
@@ -267,6 +279,22 @@ mod tests {
         assert_eq!(q.dmx_at(5.0).0[0], 200);
         assert_eq!(q.dmx_at(9.0).0[0], 0);
         assert_eq!(q.dmx_at(1.0).1, None);
+    }
+
+    #[test]
+    fn richiami_durante_il_play() {
+        let mut p = Project::default();
+        let s = |scene| Trigger::Scene { bank: 1, scene };
+        p.cues.push(Cue::new(0.0, s(1)));
+        p.cues.push(Cue::new(4.0, s(2)));
+        p.cues.push(Cue::new(4.5, s(3)));
+        assert_eq!(p.cue_to_send(None, -1.0), None); // prima del primo richiamo
+        assert_eq!(p.cue_to_send(None, 2.0), Some(s(1))); // partenza a metà: quello attivo
+        assert_eq!(p.cue_to_send(Some(2.0), 3.9), None);
+        assert_eq!(p.cue_to_send(Some(3.9), 4.0), Some(s(2)));
+        assert_eq!(p.cue_to_send(Some(4.0), 4.1), None); // già mandato
+        assert_eq!(p.cue_to_send(Some(3.0), 5.0), Some(s(3))); // due superati insieme: l'ultimo
+        assert_eq!(p.cue_to_send(Some(5.0), 1.0), Some(s(1))); // salto indietro
     }
 
     #[test]

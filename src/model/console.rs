@@ -131,6 +131,25 @@ impl ConsoleProfile {
         (0..=127).contains(&n).then_some(n as u8)
     }
 
+    /// Cosa richiama una nota MIDI (l'inverso di `note_for`). Prima le eccezioni, poi blackout
+    /// e chase (impostati a mano nel profilo), infine le scene della formula.
+    pub fn trigger_for(&self, note: u8) -> Option<Trigger> {
+        let m = &self.midi;
+        if let Some(o) = m.overrides.iter().find(|o| o.2 == note) {
+            return Some(Trigger::Scene { bank: o.0, scene: o.1 });
+        }
+        if note == m.blackout_note {
+            return Some(Trigger::Blackout);
+        }
+        if note >= m.chase_note_base && (note - m.chase_note_base) < self.chases {
+            return Some(Trigger::Chase { n: note - m.chase_note_base + 1 });
+        }
+        let spb = self.scenes_per_bank.max(1);
+        let rel = note.checked_sub(m.scene_note_base)?;
+        let t = Trigger::Scene { bank: rel / spb + 1, scene: rel % spb + 1 };
+        (self.note_for(t) == Some(note)).then_some(t)
+    }
+
     /// Nome della nota come negli appunti scritti sulla tastiera: "1 DO", "2 SIb"…
     /// L'ottava 1 è quella del DO da cui parte banco 1 · scena 1.
     pub fn note_name(&self, note: u8) -> String {
@@ -168,6 +187,25 @@ mod tests {
         assert_eq!(n(2, 5), "2 DO");
         assert_eq!(n(3, 8), "2 SI");
         assert_eq!(n(4, 1), "3 DO");
+    }
+
+    #[test]
+    fn nota_e_ritorno() {
+        for base in [0u8, 36] {
+            let mut p = ConsoleProfile::default();
+            p.midi.scene_note_base = base;
+            for note in 0..=127u8 {
+                if let Some(t) = p.trigger_for(note) {
+                    assert_eq!(p.note_for(t), Some(note), "base {base}, nota {note}");
+                }
+            }
+            assert_eq!(p.trigger_for(base + 10), Some(Trigger::Scene { bank: 2, scene: 3 }));
+            assert_eq!(p.trigger_for(126), Some(Trigger::Blackout));
+            assert_eq!(p.trigger_for(121), Some(Trigger::Chase { n: 2 }));
+        }
+        let mut p = ConsoleProfile::default();
+        p.midi.scene_note_base = 36;
+        assert_eq!(p.trigger_for(35), None);
     }
 
     #[test]

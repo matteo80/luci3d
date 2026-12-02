@@ -20,8 +20,22 @@ enum LibJob {
     Updated(Result<String, String>),
 }
 
+/// File MIDI letto, in attesa delle scelte nella finestra di importazione
+struct MidiImport {
+    name: String,
+    file: crate::midi_import::MidiFile,
+    channel: u8,
+    base: u8,
+    use_tempo: bool,
+    replace: bool,
+    markers: bool,
+}
+
 pub struct LuciApp {
     project: Project,
+    /// Annulla / Ripeti
+    history: crate::history::History,
+    pending_midi: Option<MidiImport>,
     path: Option<PathBuf>,
     dirty: bool,
     clip: Option<AudioClip>,
@@ -74,6 +88,12 @@ pub struct LuciApp {
     midi_out: Option<crate::scan::MidiOut>,
     midi_port: String,
     scan: Option<crate::scan::Scan>,
+    /// Durante il Play i richiami partono anche verso la centralina (uscita MIDI)
+    midi_play: bool,
+    /// Battito della testina all'ultimo fotogramma in riproduzione
+    midi_last: Option<f64>,
+    /// Nota da spegnere: (quando è partita, canale, nota)
+    midi_off: Option<(Instant, u8, u8)>,
     scan_banks: (u8, u8),
     scan_detect: bool,
     /// Scene com'erano prima dell'ultima scansione (per ripristinarle)
@@ -103,6 +123,8 @@ impl LuciApp {
         let view3d = View3D::new(render_state.as_ref(), Project::default().stage);
         let mut app = Self {
             project: Project::default(),
+            history: crate::history::History::new(&Project::default()),
+            pending_midi: None,
             path: None,
             dirty: false,
             clip: None,
@@ -147,6 +169,9 @@ impl LuciApp {
             midi_out: None,
             midi_port: String::new(),
             scan: None,
+            midi_play: true,
+            midi_last: None,
+            midi_off: None,
             scan_banks: (1, 1),
             scan_detect: true,
             scan_backup: None,
@@ -175,6 +200,10 @@ impl LuciApp {
         }
         if let Some(p) = start {
             app.open_project(&p);
+        }
+        // Solo per le schermate di sviluppo: apre la finestra di importazione MIDI
+        if let Some(m) = std::env::var_os("LUCI3D_MIDI") {
+            app.open_midi(Path::new(&m));
         }
         // Solo per le schermate di sviluppo: apre la finestra Centralina
         app.console_open = std::env::var_os("LUCI3D_CENTRALINA").is_some();
@@ -435,10 +464,179 @@ impl LuciApp {
         }
     }
 
+    /// Annulla (o Ripeti) l'ultima modifica al progetto
+    fn undo_redo(&mut self, redo: bool) {
+        let audio = self.project.audio.clone();
+        let ok = if redo { self.history.redo(&mut self.project) } else { self.history.undo(&mut self.project) };
+        if !ok {
+            return;
+        }
+        self.dirty = true;
+        if self.tl.selected.is_some_and(|i| i >= self.project.cues.len()) {
+            self.tl.selected = None;
+        }
+        if self.stage.selected.is_some_and(|i| i >= self.project.fixtures.len()) {
+            self.stage.selected = None;
+        }
+        if self.project.audio != audio {
+            match self.project.audio_path(self.path.as_deref()) {
+                Some(a) if a.exists() => self.load_audio(&a),
+                _ => {
+                    self.clip = None;
+                    self.player = None;
+                }
+            }
+        }
+        self.status = if redo { "Ripetuto".into() } else { "Annullato".into() };
+    }
+
+    /// Sceglie un file MIDI e apre la finestra di importazione
+    fn import_midi(&mut self) {
+        let Some(path) = self.dialog().add_filter("File MIDI", &["mid", "midi"]).pick_file() else { return };
+        self.open_midi(&path);
+    }
+
+    fn open_midi(&mut self, path: &Path) {
+        let read = std::fs::read(path).map_err(|e| e.to_string()).and_then(|b| crate::midi_import::read(&b));
+        let file = match read {
+            Ok(f) => f,
+            Err(e) => {
+                self.status = format!("Impossibile importare {}: {e}", path.display());
+                return;
+            }
+        };
+        let chans = file.channels();
+        if chans.is_empty() {
+            self.status = "Il file MIDI non contiene note.".into();
+            return;
+        }
+        let m = &self.project.console.midi;
+        // Il canale della centralina se c'è, altrimenti quello con più note
+        let channel = if chans.iter().any(|c| c.0 == m.channel) { m.channel } else { chans.iter().max_by_key(|c| c.1).unwrap().0 };
+        self.pending_midi = Some(MidiImport {
+            name: path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(),
+            channel,
+            base: m.scene_note_base,
+            use_tempo: self.project.cues.is_empty(),
+            replace: true,
+            markers: self.project.sections.is_empty() && !file.markers.is_empty(),
+            file,
+        });
+    }
+
+    fn midi_window(&mut self, ctx: &egui::Context) {
+        let Some(imp) = &mut self.pending_midi else { return };
+        let mut console = self.project.console.clone();
+        console.midi.scene_note_base = imp.base;
+        let tempo = if imp.use_tempo { imp.file.tempo_map(self.project.tempo.beats_per_bar) } else { self.project.tempo.clone() };
+        let conv = {
+            let f = &imp.file;
+            let use_tempo = imp.use_tempo;
+            f.convert(imp.channel, &console, |tick| if use_tempo { f.beat_of(tick) } else { tempo.sec_to_beat(f.tick_to_sec(tick)) })
+        };
+        let n_cues = self.project.cues.len();
+        let mut action = None;
+        egui::Window::new("Importa MIDI").collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| {
+            let f = &imp.file;
+            ui.label(RichText::new(&imp.name).strong());
+            let chans = f.channels();
+            ui.horizontal(|ui| {
+                ui.label("Canale delle luci");
+                let label = |c: (u8, usize)| format!("Canale {} ({} note)", c.0, c.1);
+                let cur = chans.iter().find(|c| c.0 == imp.channel).copied().map(label).unwrap_or_default();
+                egui::ComboBox::from_id_salt("midi_ch").selected_text(cur).show_ui(ui, |ui| {
+                    for c in &chans {
+                        ui.selectable_value(&mut imp.channel, c.0, label(*c));
+                    }
+                });
+            })
+            .response
+            .on_hover_text("Le note degli altri canali (batteria, basso…) non vengono importate");
+            ui.horizontal(|ui| {
+                ui.label("Nota di B1·S1");
+                ui.radio_value(&mut imp.base, 0, "0");
+                ui.radio_value(&mut imp.base, 36, "36");
+                ui.add(egui::DragValue::new(&mut imp.base).range(0..=127));
+            })
+            .response
+            .on_hover_text("La base della mappa MIDI della centralina (la trova la scansione automatica). Si salva nel profilo.");
+            let bpm = f.tempos[0].1;
+            let n = f.tempos.len() - 1;
+            let what = if n > 0 { format!("{bpm:.1} BPM e {n} cambi") } else { format!("{bpm:.1} BPM") };
+            ui.checkbox(&mut imp.use_tempo, format!("Usa il tempo del file ({what})"))
+                .on_hover_text("Senza spunta i richiami vanno allo stesso istante in secondi, sul tempo attuale del progetto");
+            if n_cues > 0 {
+                ui.checkbox(&mut imp.replace, format!("Sostituisci i {n_cues} richiami già presenti"));
+            }
+            if !f.markers.is_empty() {
+                ui.checkbox(&mut imp.markers, format!("Importa i {} marker come sezioni", f.markers.len()));
+            }
+            ui.separator();
+            ui.label(format!("Richiami: {}", crate::midi_import::summary(&conv.cues)));
+            if !conv.unknown.is_empty() {
+                let list: Vec<String> = conv.unknown.iter().take(8).map(|u| format!("{} ({}×)", u.0, u.1)).collect();
+                let more = if conv.unknown.len() > 8 { ", …" } else { "" };
+                ui.colored_label(theme::pal().warn, format!("Note fuori mappa, non importate: {}{more}", list.join(", ")));
+                for alt in [0u8, 36] {
+                    if alt != imp.base && f.unknown_with_base(imp.channel, &console, alt) == 0 {
+                        ui.weak(format!("Con la nota di B1·S1 = {alt} verrebbero riconosciute tutte."));
+                    }
+                }
+            }
+            ui.horizontal(|ui| {
+                if ui.add_enabled(!conv.cues.is_empty(), egui::Button::new("Importa")).clicked() {
+                    action = Some(true);
+                }
+                if ui.button("Annulla").clicked() {
+                    action = Some(false);
+                }
+            });
+        });
+        let Some(ok) = action else { return };
+        let imp = self.pending_midi.take().unwrap();
+        if !ok {
+            return;
+        }
+        let p = &mut self.project;
+        if imp.use_tempo {
+            // I richiami e le sezioni che restano tengono il loro istante in secondi
+            let old = std::mem::replace(&mut p.tempo, tempo);
+            for c in &mut p.cues {
+                c.beat = p.tempo.sec_to_beat(old.beat_to_sec(c.beat));
+            }
+            for s in &mut p.sections {
+                s.beat = p.tempo.sec_to_beat(old.beat_to_sec(s.beat));
+            }
+        }
+        if imp.replace {
+            p.cues.clear();
+        }
+        let n = conv.cues.len();
+        p.cues.extend(conv.cues);
+        if imp.markers {
+            for (tick, name) in &imp.file.markers {
+                let beat = if imp.use_tempo { imp.file.beat_of(*tick) } else { p.tempo.sec_to_beat(imp.file.tick_to_sec(*tick)) };
+                p.sections.push(Section { beat, name: name.clone() });
+            }
+        }
+        p.console.midi.channel = imp.channel;
+        p.console.midi.scene_note_base = imp.base;
+        if p.title == Project::default().title {
+            let stem = imp.name.rsplit_once('.').map(|s| s.0).unwrap_or(&imp.name);
+            p.title = stem.trim_end_matches(" luci").to_string();
+        }
+        p.sort_cues();
+        self.tl.selected = None;
+        self.tl.fit = true;
+        self.dirty = true;
+        self.status = format!("Importati {n} richiami da {} (Ctrl+Z per annullare)", imp.name);
+    }
+
     fn open_project(&mut self, path: &Path) {
         match Project::load(path) {
             Ok(p) => {
                 self.project = p;
+                self.history.reset(&self.project);
                 self.path = Some(path.to_path_buf());
                 self.dirty = false;
                 self.tl = TimelineState::default();
@@ -745,6 +943,7 @@ impl LuciApp {
                         let scenes = self.project.scenes.clone();
                         let stage = self.project.stage;
                         self.project = Project { console, fixtures, scenes, stage, ..Default::default() };
+                        self.history.reset(&self.project);
                         self.path = None;
                         self.clip = None;
                         self.player = None;
@@ -772,6 +971,14 @@ impl LuciApp {
                     if ui.button("Carica audio di riferimento…").clicked() {
                         ui.close_menu();
                         self.choose_audio();
+                    }
+                    if ui
+                        .button("Importa MIDI (per esempio quello del B.Beat)…")
+                        .on_hover_text("Le note del file diventano richiami sulla timeline, con la mappa MIDI della centralina")
+                        .clicked()
+                    {
+                        ui.close_menu();
+                        self.import_midi();
                     }
                     ui.separator();
                     if ui.button("Esporta MIDI (tipo 0, una traccia)…").clicked() {
@@ -854,12 +1061,29 @@ impl LuciApp {
                          1–8: scena del banco in modifica (in riproduzione la inserisce)\n\
                          B: blackout · Invio: inserisce il richiamo corrente alla testina\n\
                          Canc: elimina il cue selezionato · frecce sx/dx: spostano il cue selezionato\n\
-                         T: tap tempo · Ctrl+S: salva\n\
+                         T: tap tempo · Ctrl+S: salva · Ctrl+Z / Ctrl+Y: annulla / ripeti\n\
                          Pagina su/giù: battuta precedente/successiva\n\
                          Timeline: clic = aggiungi, trascina = sposta, tasto destro = elimina,\n\
                          rotella = scorri, Ctrl+rotella = zoom, clic sul righello = posizionati",
                     );
                 });
+                ui.separator();
+                let col = if theme::theme().modern() { theme::pal().text } else { ui.visuals().text_color() };
+                let can_undo = self.history.can_undo(&self.project);
+                if ui
+                    .add_enabled(can_undo, egui::Button::new(theme::ico(icon::ARROW_COUNTER_CLOCKWISE, 15.0, col)).frame(false))
+                    .on_hover_text("Annulla (Ctrl+Z)")
+                    .clicked()
+                {
+                    self.undo_redo(false);
+                }
+                if ui
+                    .add_enabled(self.history.can_redo(), egui::Button::new(theme::ico(icon::ARROW_CLOCKWISE, 15.0, col)).frame(false))
+                    .on_hover_text("Ripeti (Ctrl+Y)")
+                    .clicked()
+                {
+                    self.undo_redo(true);
+                }
                 self.console_badge(ui);
                 ui.separator();
                 ui.label("Titolo");
@@ -912,6 +1136,11 @@ impl LuciApp {
                     });
                 } else {
                     ui.label(RichText::new(time_txt).monospace().size(18.0).color(Color32::from_rgb(140, 230, 160)));
+                }
+                if self.midi_out.is_some() {
+                    ui.separator();
+                    ui.checkbox(&mut self.midi_play, "Play sulla centralina")
+                        .on_hover_text("I richiami partono anche verso la centralina, via USB-MIDI");
                 }
                 ui.separator();
                 let tm = &mut self.project.tempo;
@@ -1199,6 +1428,9 @@ impl LuciApp {
                     }
                 }
 
+                ui.checkbox(&mut self.midi_play, "Durante il Play manda i richiami alla centralina")
+                    .on_hover_text("Con l'uscita MIDI collegata, il Play di Luci3D pilota la centralina come farà il B.Beat col file esportato");
+
                 ui.separator();
                 let max_bank = self.project.console.midi.banks_via_midi.min(self.project.console.banks).max(1);
                 ui.horizontal(|ui| {
@@ -1255,6 +1487,47 @@ impl LuciApp {
     }
 
     /// Un passo della scansione automatica (chiamato a ogni fotogramma)
+    /// Durante il Play manda alla centralina i richiami che la testina attraversa
+    fn midi_play_step(&mut self, ctx: &egui::Context) {
+        let active = self.midi_play && self.scan.is_none() && self.playing();
+        let beat = self.playhead_beat();
+        let Some(m) = &mut self.midi_out else {
+            self.midi_off = None;
+            self.midi_last = None;
+            return;
+        };
+        let mut err = None;
+        if let Some((t, ch, n)) = self.midi_off {
+            if t.elapsed() >= crate::scan::NOTE_LEN {
+                err = m.note_off(ch, n).err();
+                self.midi_off = None;
+            } else {
+                ctx.request_repaint_after(std::time::Duration::from_millis(10));
+            }
+        }
+        if !active {
+            self.midi_last = None;
+        } else {
+            let send = self.project.cue_to_send(self.midi_last, beat);
+            self.midi_last = Some(beat);
+            if let Some(note) = send.and_then(|t| self.project.console.note_for(t)) {
+                let mm = &self.project.console.midi;
+                if let Some((_, ch, n)) = self.midi_off.take() {
+                    let _ = m.note_off(ch, n);
+                }
+                match m.note_on(mm.channel, note, mm.velocity) {
+                    Ok(()) => self.midi_off = Some((Instant::now(), mm.channel, note)),
+                    Err(e) => err = Some(e),
+                }
+            }
+        }
+        if let Some(e) = err {
+            self.status = format!("{e} (uscita MIDI scollegata)");
+            self.midi_out = None;
+            self.midi_off = None;
+        }
+    }
+
     fn scan_step(&mut self, ctx: &egui::Context) {
         let Some(scan) = &mut self.scan else { return };
         let (Some(cap), Some(midi)) = (&self.capture, &mut self.midi_out) else {
@@ -2090,8 +2363,15 @@ impl LuciApp {
 
     fn shortcuts(&mut self, ctx: &egui::Context) {
         // Con un campo di testo attivo o una finestra di dialogo aperta i tasti non sono scorciatoie
-        if ctx.wants_keyboard_input() || self.lib_open || self.pending_qxf.is_some() {
+        if ctx.wants_keyboard_input() || self.lib_open || self.pending_qxf.is_some() || self.pending_midi.is_some() {
             return;
+        }
+        let (redo, undo) = ctx.input_mut(|i| {
+            let redo = i.consume_key(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, Key::Z) || i.consume_key(egui::Modifiers::COMMAND, Key::Y);
+            (redo, i.consume_key(egui::Modifiers::COMMAND, Key::Z))
+        });
+        if undo || redo {
+            self.undo_redo(redo);
         }
         let (space, home, del, enter, b, t, save, left, right, num, cap) = ctx.input(|i| {
             let num = (0..8).find(|k| {
@@ -2242,8 +2522,10 @@ impl eframe::App for LuciApp {
         self.device_window(ctx);
         self.console_window(ctx);
         self.qxf_window(ctx);
+        self.midi_window(ctx);
 
         self.scan_step(ctx);
+        self.midi_play_step(ctx);
         let beat = self.playhead_beat();
         let live = if self.live_preview && !self.playing() { self.capture.as_ref().and_then(|c| c.current()) } else { None };
         if self.capture.is_some() {
@@ -2297,6 +2579,11 @@ impl eframe::App for LuciApp {
                 stage::show(ui, &mut self.stage, &mut self.project, &dmx, time, &mut self.dirty);
             }
         });
+
+        // Annulla: registra le modifiche a gesto finito (niente trascinamenti, scritture o scansioni in corso)
+        if self.scan.is_none() && !ctx.wants_keyboard_input() && !ctx.input(|i| i.pointer.any_down()) {
+            self.history.commit(&self.project);
+        }
     }
 }
 

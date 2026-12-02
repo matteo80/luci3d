@@ -262,6 +262,16 @@ I <b>chase</b> sulla centralina girano alla velocità del fader Speed: per veder
       (tasto <b>MIDI/ADD</b>, stesso canale impostato in Luci3D).</li>
 </ol>
 <p>Il MIDI parte insieme all'audio. Se qualche richiamo non è raggiungibile via MIDI, all'esportazione la barra in basso lo segnala.</p>
+<h3 id="importa-midi">Importare un MIDI che hai già</h3>
+<p><b>File › Importa MIDI</b> fa il contrario: legge un file MIDI (per esempio quello che usi già sul B.Beat) e mette
+i suoi richiami sulla timeline. Nella finestra scegli il <b>canale delle luci</b> (le note degli altri canali, come
+batteria e basso, vengono ignorate), la <b>nota di B1·S1</b> (0 o 36, quella trovata dalla scansione) e se usare il tempo
+del file. Prima di confermare vedi quanti richiami ottieni e le note che la mappa non riconosce.
+Con le scene catturate dalla centralina, premendo Play vedi sul palco 3D quello che faranno le luci dal vivo.</p>
+<h3 id="play-centralina">Provare il brano sulla centralina, senza B.Beat</h3>
+<p>Con l'interfaccia USB-MIDI collegata (menu <b>Centralina</b>, vedi <a href="#scansione">scansione</a>), durante il
+<b>Play</b> di Luci3D ogni richiamo che la testina attraversa parte anche verso la centralina: le luci vere seguono il
+brano come farà il B.Beat. La spunta <b>Play sulla centralina</b> nella barra di trasporto lo attiva o lo disattiva.</p>
 
 <h2 id="vista">9. La vista 3D</h2>
 <figure>
@@ -463,6 +473,7 @@ I progetti e le luci scaricate nella libreria non vengono toccati.</p>
   <tr><td><span class="k">T</span></td><td>Tap tempo</td></tr>
   <tr><td><span class="k">C</span></td><td>Cattura la scena da Arduino</td></tr>
   <tr><td><span class="k">Ctrl</span>+<span class="k">S</span> (Mac: <span class="k">⌘</span>+<span class="k">S</span>)</td><td>Salva</td></tr>
+  <tr><td><span class="k">Ctrl</span>+<span class="k">Z</span> / <span class="k">Ctrl</span>+<span class="k">Y</span> (Mac: <span class="k">⌘</span>+<span class="k">Z</span> / <span class="k">⌘</span>+<span class="k">⇧</span>+<span class="k">Z</span>)</td><td>Annulla / Ripeti (anche con le frecce in alto)</td></tr>
 </table>
 
 <h2 id="problemi">16. Problemi comuni</h2>
