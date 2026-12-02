@@ -24,6 +24,14 @@ fn main() -> eframe::Result<()> {
         .init();
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Wgpu,
+        // Vsync spento: con la sincronizzazione le finestre trascinate restano indietro rispetto al mouse.
+        // I fotogrammi in riproduzione sono limitati dall'app (vedi FRAME in app.rs).
+        vsync: false,
+        wgpu_options: eframe::egui_wgpu::WgpuConfiguration {
+            present_mode: wgpu::PresentMode::AutoNoVsync,
+            desired_maximum_frame_latency: Some(1),
+            ..Default::default()
+        },
         viewport: egui::ViewportBuilder::default()
             .with_title("Luci3D")
             .with_inner_size([1400.0, 860.0])

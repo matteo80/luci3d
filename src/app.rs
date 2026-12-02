@@ -14,6 +14,10 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::time::Instant;
 
+/// Intervallo minimo tra i fotogrammi quando l'app ridisegna di continuo (riproduzione, fumo):
+/// senza vsync, circa 120 al secondo invece di quanti ne regge la scheda video.
+const FRAME: std::time::Duration = std::time::Duration::from_millis(8);
+
 /// Esito dei lavori sulla libreria in background
 enum LibJob {
     Checked(Result<crate::library::CheckResult, String>),
@@ -200,6 +204,10 @@ impl LuciApp {
         }
         if let Some(p) = start {
             app.open_project(&p);
+        }
+        // Solo per le schermate di sviluppo: collega la prima uscita MIDI
+        if std::env::var_os("LUCI3D_USCITA_MIDI").is_some() {
+            app.midi_out = crate::scan::midi_ports().first().and_then(|p| crate::scan::MidiOut::open(p).ok());
         }
         // Solo per le schermate di sviluppo: apre la finestra di importazione MIDI
         if let Some(m) = std::env::var_os("LUCI3D_MIDI") {
@@ -1243,6 +1251,16 @@ impl LuciApp {
                     if ui.button("Inserisci alla testina").on_hover_text("Inserisce il richiamo scelto alla posizione della testina (tasto Invio)").clicked() {
                         self.insert_at_playhead(self.current);
                     }
+                    if self.midi_out.is_some() {
+                        let ok = self.scan.is_none() && self.project.console.note_for(self.current).is_some();
+                        if ui
+                            .add_enabled(ok, egui::Button::new(theme::with_icon(icon::PAPER_PLANE_TILT, "Manda alla centralina")))
+                            .on_hover_text("Manda subito la nota del richiamo scelto alla centralina (uscita USB-MIDI)")
+                            .clicked()
+                        {
+                            self.send_now(self.current);
+                        }
+                    }
                     match self.project.console.note_for(self.current) {
                         Some(n) => ui.label(format!("{} = nota {n} ({})", self.current.label(), self.project.console.note_name(n)))
                             .on_hover_text("Nota MIDI che il file per il B.Beat manda alla centralina"),
@@ -1487,6 +1505,25 @@ impl LuciApp {
     }
 
     /// Un passo della scansione automatica (chiamato a ogni fotogramma)
+    /// Manda subito un richiamo alla centralina (la nota si spegne da sola dopo poco)
+    fn send_now(&mut self, t: Trigger) {
+        let (Some(m), Some(note)) = (&mut self.midi_out, self.project.console.note_for(t)) else { return };
+        let mm = &self.project.console.midi;
+        if let Some((_, ch, n)) = self.midi_off.take() {
+            let _ = m.note_off(ch, n);
+        }
+        match m.note_on(mm.channel, note, mm.velocity) {
+            Ok(()) => {
+                self.midi_off = Some((Instant::now(), mm.channel, note));
+                self.status = format!("{} mandato alla centralina: nota {note} ({}) sul canale {}", t.label(), self.project.console.note_name(note), mm.channel);
+            }
+            Err(e) => {
+                self.status = format!("{e} (uscita MIDI scollegata)");
+                self.midi_out = None;
+            }
+        }
+    }
+
     /// Durante il Play manda alla centralina i richiami che la testina attraversa
     fn midi_play_step(&mut self, ctx: &egui::Context) {
         let active = self.midi_play && self.scan.is_none() && self.playing();
@@ -1903,7 +1940,7 @@ impl LuciApp {
                 self.lib = Some(lib);
                 self.lib_rx = None;
             } else {
-                ctx.request_repaint();
+                ctx.request_repaint_after(FRAME);
             }
         }
         if !self.lib_open {
@@ -2488,7 +2525,7 @@ impl eframe::App for LuciApp {
         self.shortcuts(ctx);
         let animating = self.stage.view == stage::ViewKind::Persp && self.project.fixtures.iter().any(|f| f.roles.contains(&fixture::Role::Fog));
         if self.playing() || self.loading.is_some() || self.beat_rx.is_some() || animating {
-            ctx.request_repaint();
+            ctx.request_repaint_after(FRAME);
         }
 
         let title = format!(
@@ -2694,7 +2731,7 @@ fn press_or_repeat(ui: &egui::Ui, resp: &egui::Response, hold: &mut Option<(egui
                 *hold = None;
                 return false;
             }
-            ui.ctx().request_repaint();
+            ui.ctx().request_repaint_after(FRAME);
             if t0.elapsed().as_secs_f32() >= 0.4 + 0.15 * *n as f32 {
                 *n += 1;
                 return true;
