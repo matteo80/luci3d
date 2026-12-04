@@ -1,30 +1,29 @@
 # Riepilogo di fine sessione
-Data: 02/12/2026
+Data: 04/12/2026
 
 Continuo un lavoro iniziato in un'altra chat. Ecco il punto della situazione:
 
-Cartella: D:\Progetti AI\dmx (git, branch main, ultimo commit del lavoro d4655eb, già pushato; repo pubblico github.com/matteo80/luci3d)
-Dove eravamo: Luci3D (Rust, egui/wgpu) programma offline luci e fumo a tempo con la base ed esporta un MIDI per il B.Beat, che dal vivo richiama le scene della centralina "DMX Wireless 192W" (layout DMX Operator 192). Stabile v0.1.2; ultima beta v0.1.3-beta.7 pubblicata (zip Windows e Mac verificati). La beta.3 non esiste. PRIORITÀ: la centralina 192W; l'utente prova l'hardware domenica 06/12/2026.
+Cartella: D:\Progetti AI\dmx (git, branch main, ultimo commit del lavoro e930198, già pushato; repo pubblico github.com/matteo80/luci3d)
+Dove eravamo: Luci3D (Rust, egui/wgpu) programma offline luci e fumo a tempo con la base ed esporta un MIDI per il B.Beat, che dal vivo richiama le scene della centralina "DMX Wireless 192W" (layout DMX Operator 192). Stabile v0.1.2. La v0.1.3-beta.8 era IN PUBBLICAZIONE a fine sessione (pubblica-release.sh lanciato, arrivato a test/compilazione Windows): verificare con `gh release view v0.1.3-beta.8 -R matteo80/luci3d` che esista con i due zip; se manca, gli zip sono in dist/ e basta rifare gh release create. La beta.3 non esiste. PRIORITÀ: la centralina 192W; l'utente prova l'hardware domenica 06/12/2026.
 Decisioni prese:
 - Software nostro, non QLC+. Mappa MIDI: nota = base + (banco−1)×8 + (scena−1). Niente editing audio, niente auto-BPM.
 - Cattura/scansione: Arduino Uno + shield DMX sul DMX OUT, MIDI dal PC con interfaccia USB-MIDI. Player futuro su ESP32 Wemos D1 R32 + proto shield (MAX3485 a 3,3 V, 6N138).
 - 5 temi (Vista > Tema, Studio predefinito); colonna sinistra solo Richiami + Scena; cattura e scansione nella finestra del menu Centralina.
-- Guida e video NON si rifanno per grafica/layout; per funzioni nuove bastano paragrafi brevi nella guida. L'utente vuole anteprime (screenshot) prima delle release grafiche.
-- Vsync spento come su Dima3D (richiesta utente): PresentMode::AutoNoVsync, latenza 1, ridisegno continuo limitato a ~120 fps (costante FRAME in app.rs).
-Cosa è stato fatto (questa sessione):
-- Prova dell'utente (video, Mac con beta vecchia): "Richiama B1·S2" mandava nota 1 e la scena cambiava, primo indizio di base 0 (non confermato). Il Play non pilotava le luci perché allora non mandava MIDI; il palco 3D era buio perché le scene del progetto non avevano valori.
-- beta.6: Annulla/Ripeti (src/history.rs, copie del progetto registrate a gesto finito; frecce in alto, Ctrl+Z/Ctrl+Y). File > Importa MIDI (src/midi_import.rs + ConsoleProfile::trigger_for): canale, base 0/36, tempo e marker dal file. "Play sulla centralina" (Project::cue_to_send, midi_play_step). Guida: tre paragrafi.
-- beta.7: vsync spento; tasto "Manda alla centralina" nel riquadro Richiami (send_now), visibile con l'uscita MIDI collegata.
-- 36 test OK. Importazione e Annulla verificati nell'app con un MIDI finto; invio MIDI su hardware NON provato; effetto del vsync spento NON verificato dall'utente.
-- GitHub era in guasto parziale: l'elenco delle release ritardava (beta.6 e beta.7 comparse in ritardo). La beta.6 è stata cancellata e ricreata con gli stessi zip.
-Da non rifare o non cambiare: non toccare la cattura Arduino (firmware/luci3d_cattura_dmx, src/capture.rs). Non modificare codice/versione mentre gira pubblica-release.sh. Niente freccia → nei testi dell'interfaccia. arduino-cli/core ESP32 solo col permesso dell'utente. app.rs, main.rs e la guida hanno fine riga CRLF (le modifiche passano da script Python che le conservano). NON interrogare a ripetizione l'API anonima di GitHub: 60 richieste l'ora condivise con la linea dell'utente (ho bloccato il suo controllo aggiornamenti per un'ora); usare gh autenticato. La cartella foto/ (video personali) è in .gitignore: mai pubblicarla.
-File chiave: src/app.rs (pannelli, undo_redo, open_midi/midi_window, send_now, midi_play_step, scan_ui/scan_step, console_window), src/history.rs, src/midi_import.rs, src/scan.rs (MidiOut, scansione), src/model/mod.rs (cue_to_send), src/model/console.rs (note_for/trigger_for), src/main.rs (opzioni wgpu), src/ui/theme.rs, src/update.rs, guida/Guida-Luci3D.html, pubblica-release.sh, note-release/.
-Variabili per le schermate di sviluppo: LUCI3D_SCREENSHOT=file.png LUCI3D_TEMA=studio LUCI3D_POS=11 [LUCI3D_CENTRALINA=1] [LUCI3D_MIDI=file.mid] [LUCI3D_USCITA_MIDI=1] target/debug/luci3d.exe esempi/demo.luci3d
+- Guida e video NON si rifanno per grafica/layout; per funzioni nuove bastano paragrafi brevi. L'utente vuole anteprime (screenshot) prima delle release grafiche.
+- Vsync spento (richiesta utente, come Dima3D): AutoNoVsync, latenza 1. Tetto fotogrammi: FRAME = 16 ms (60 fps) in app.rs, applicato con sleep all'inizio di update() (frame_start), perché request_repaint_after da solo non bastava: durante il Play le animazioni egui portavano a ~310 fps.
+Cosa è stato fatto (questa sessione, beta.8):
+- Utente e amico (Mac) segnalavano CPU alta/calore. Misurato sul PC (release, demo, vista 3D): da ferma 98% di un core, in Play 99%. Dopo: ferma 0-1%, Play 30%.
+- Cause corrette: da ferma la vista 3D si animava sempre se c'era una macchina del fumo; ora solo se fog > 0.01 o strobo acceso (calcolato dal dmx corrente). Renderer3D (src/view3d/mod.rs, campo `last`) salta il disegno GPU se uniform e vertici sono identici.
+- Incluse nella beta.8 le modifiche UI rimaste in sospeso: barra di trasporto dentro il pannello timeline (transport_ui), colonna Luci con ScrollArea::both e combo preset che si restringe.
+- 36 test OK, schermata controllata (3D corretto). NON verificato su Mac né sul portatile dell'utente; trascinamento finestre col tetto 60 fps non verificato.
+Da non rifare o non cambiare: non toccare la cattura Arduino (firmware/luci3d_cattura_dmx, src/capture.rs). Non modificare codice/versione mentre gira pubblica-release.sh. Niente freccia → nei testi dell'interfaccia. arduino-cli/core ESP32 solo col permesso dell'utente. app.rs, main.rs, view3d/mod.rs e la guida hanno fine riga CRLF (modifiche via script Python che le conservano). NON interrogare a ripetizione l'API anonima di GitHub (60 richieste/ora condivise con la linea dell'utente); usare gh autenticato. La cartella foto/ (video personali) è in .gitignore: mai pubblicarla.
+File chiave: src/app.rs (FRAME, update(), pannelli, transport_ui, timeline_panel, send_now, midi_play_step, scan_ui/scan_step), src/view3d/mod.rs e scene.rs (rendering 3D), src/history.rs, src/midi_import.rs, src/scan.rs, src/model/mod.rs, src/model/console.rs, src/main.rs (opzioni wgpu), guida/Guida-Luci3D.html, pubblica-release.sh, note-release/.
+Misurare la CPU: avviare target/release/luci3d.exe esempi/demo.luci3d da PowerShell e confrontare TotalProcessorTime su 10 s; Play con SendKeys(' ') dopo AppActivate. Schermate: LUCI3D_SCREENSHOT=file.png LUCI3D_TEMA=studio LUCI3D_POS=11 [LUCI3D_CENTRALINA=1] [LUCI3D_MIDI=file.mid] [LUCI3D_USCITA_MIDI=1].
 Prossimo step:
-1. Sentire se con la beta.7 il trascinamento delle finestre va bene (era su Windows o Mac? non chiarito).
-2. Il file MIDI reale del B.Beat che l'utente metterà nella cartella: provarlo con Importa MIDI (canale, base, note fuori mappa).
+1. Verificare che la release v0.1.3-beta.8 sia uscita con zip Windows e Mac.
+2. Sentire se sul portatile e sul Mac dell'amico scalda meno; se il Mac scalda ancora, ridurre la risoluzione del 3D su Retina (MSAA 4x a 2x pixel).
 3. Esito della prova di domenica 06/12: scansione e base trovata, "Manda alla centralina", Play sulla centralina, blackout. Correggere di conseguenza.
-4. Esito sul Mac dell'amico (aggiornare alla beta.7), elenco luci → modelli .qxf, più avanti Player su ESP32.
-Per pubblicare: versione in Cargo.toml, note in note-release/v<versione>.md, commit e push, poi ./pubblica-release.sh (in background; se fallisce il caricamento, gli zip restano in dist/ e basta rifare gh release create).
+4. File MIDI reale del B.Beat da provare con Importa MIDI; elenco luci → modelli .qxf; più avanti Player su ESP32.
+Per pubblicare: versione in Cargo.toml, note in note-release/v<versione>.md, commit e push, poi ./pubblica-release.sh (in background).
 
 Leggi i file chiave che ti servono e poi prosegui dal prossimo step.
