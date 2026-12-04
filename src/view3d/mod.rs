@@ -67,6 +67,8 @@ pub struct Renderer3D {
     vbuf_lit: Option<(wgpu::Buffer, u64)>,
     vbuf_add: Option<(wgpu::Buffer, u64)>,
     targets: Option<Targets>,
+    /// Ultimo fotogramma disegnato (uniform + vertici): se non cambia nulla non si ridisegna
+    last: Vec<u8>,
 }
 
 impl Renderer3D {
@@ -162,6 +164,7 @@ impl Renderer3D {
             vbuf_lit: None,
             vbuf_add: None,
             targets: None,
+            last: Vec::new(),
         }
     }
 
@@ -235,12 +238,31 @@ impl Renderer3D {
                 depth_view: depth.create_view(&Default::default()),
                 texture_id,
             });
+            self.last.clear();
         }
         let t = self.targets.as_ref().unwrap();
         let u = Uniforms {
             view_proj: cam.view_proj(size.0 as f32 / size.1 as f32).to_cols_array_2d(),
             eye: cam.eye().extend(1.0).to_array(),
         };
+        // Stessa camera e stessa geometria del fotogramma prima: la texture è già giusta
+        let lit_b: &[u8] = bytemuck::cast_slice(lit);
+        let add_b: &[u8] = bytemuck::cast_slice(add);
+        let key_len = std::mem::size_of::<Uniforms>() + 16 + lit_b.len() + add_b.len();
+        if self.last.len() == key_len {
+            let (a, rest) = self.last.split_at(std::mem::size_of::<Uniforms>());
+            let (n, rest) = rest.split_at(16);
+            let (l, d) = rest.split_at(lit_b.len());
+            if a == bytemuck::bytes_of(&u) && n == [lit.len() as u64, add.len() as u64].map(u64::to_le_bytes).concat() && l == lit_b && d == add_b {
+                return t.texture_id;
+            }
+        }
+        self.last.clear();
+        self.last.extend_from_slice(bytemuck::bytes_of(&u));
+        self.last.extend_from_slice(&(lit.len() as u64).to_le_bytes());
+        self.last.extend_from_slice(&(add.len() as u64).to_le_bytes());
+        self.last.extend_from_slice(lit_b);
+        self.last.extend_from_slice(add_b);
         queue.write_buffer(&self.uniform_buf, 0, bytemuck::bytes_of(&u));
         Self::upload(device, queue, &mut self.vbuf_lit, lit);
         Self::upload(device, queue, &mut self.vbuf_add, add);

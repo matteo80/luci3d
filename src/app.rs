@@ -15,8 +15,9 @@ use std::sync::mpsc;
 use std::time::Instant;
 
 /// Intervallo minimo tra i fotogrammi quando l'app ridisegna di continuo (riproduzione, fumo):
-/// senza vsync, circa 120 al secondo invece di quanti ne regge la scheda video.
-const FRAME: std::time::Duration = std::time::Duration::from_millis(8);
+/// senza vsync, circa 60 al secondo invece di quanti ne regge la scheda video
+/// (di più non si vede e il portatile scalda).
+const FRAME: std::time::Duration = std::time::Duration::from_millis(16);
 
 /// Esito dei lavori sulla libreria in background
 enum LibJob {
@@ -107,6 +108,8 @@ pub struct LuciApp {
     /// Uscita DMX dal vivo (Art-Net o Luci3D Player via USB)
     live_out: Option<crate::output::Live>,
     live_last: Instant,
+    /// Inizio dell'ultimo fotogramma, per il tetto ai fotogrammi al secondo
+    frame_start: Instant,
     dev_open: bool,
     /// Finestra "Centralina": cattura con Arduino e scansione automatica
     console_open: bool,
@@ -182,6 +185,7 @@ impl LuciApp {
             update: Default::default(),
             live_out: None,
             live_last: Instant::now(),
+            frame_start: Instant::now(),
             dev_open: false,
             console_open: false,
             dev_port: String::new(),
@@ -1103,8 +1107,8 @@ impl LuciApp {
     }
 
     /// Barra di trasporto in basso, tra la vista grafica e la timeline
-    fn transport_panel(&mut self, ctx: &egui::Context) {
-        egui::TopBottomPanel::bottom("trasporto").show(ctx, |ui| {
+    fn transport_ui(&mut self, ui: &mut egui::Ui) {
+        ui.scope(|ui| {
             ui.add_space(if theme::theme().modern() { 5.0 } else { 2.0 });
             ui.horizontal(|ui| {
                 let playing = self.playing();
@@ -2047,12 +2051,14 @@ impl LuciApp {
 
     fn fixtures_panel(&mut self, ctx: &egui::Context) {
         egui::SidePanel::right("luci").resizable(true).default_width(320.0).max_width(420.0).show(ctx, |ui| {
-            egui::ScrollArea::vertical().show(ui, |ui| {
+            // Come a sinistra: la colonna si restringe e quello che non ci sta scorre (anche in orizzontale)
+            egui::ScrollArea::both().show(ui, |ui| {
                 theme::section(ui, icon::LIGHTBULB, "Luci");
                 theme::card(ui, |ui| {
                 let presets = fixture::presets();
                 ui.horizontal(|ui| {
-                    egui::ComboBox::from_id_salt("preset").width(200.0).selected_text(presets[self.new_preset].0).show_ui(ui, |ui| {
+                    let w = (ui.available_width() - 80.0).clamp(90.0, 200.0);
+                    egui::ComboBox::from_id_salt("preset").width(w).selected_text(presets[self.new_preset].0).show_ui(ui, |ui| {
                         for (i, (n, _)) in presets.iter().enumerate() {
                             ui.selectable_value(&mut self.new_preset, i, *n);
                         }
@@ -2320,7 +2326,10 @@ impl LuciApp {
     }
 
     fn timeline_panel(&mut self, ctx: &egui::Context) {
-        egui::TopBottomPanel::bottom("timeline").resizable(true).default_height(270.0).min_height(170.0).show(ctx, |ui| {
+        // Trasporto e timeline in un solo pannello: il bordo in alto si trascina per alzarli o abbassarli
+        egui::TopBottomPanel::bottom("timeline").resizable(true).default_height(310.0).min_height(210.0).show(ctx, |ui| {
+            self.transport_ui(ui);
+            ui.separator();
             ui.horizontal(|ui| {
                 ui.label("Canale MIDI");
                 if ui
@@ -2520,11 +2529,16 @@ fn short_name(s: &str) -> String {
 
 impl eframe::App for LuciApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // Tetto ai fotogrammi: senza vsync, se qualcosa chiede un ridisegno immediato a ogni giro
+        // (animazioni dell'interfaccia durante il Play) si arriverebbe a centinaia al secondo
+        if let Some(rest) = FRAME.checked_sub(self.frame_start.elapsed()) {
+            std::thread::sleep(rest);
+        }
+        self.frame_start = Instant::now();
         self.poll_loading();
         self.poll_beats();
         self.shortcuts(ctx);
-        let animating = self.stage.view == stage::ViewKind::Persp && self.project.fixtures.iter().any(|f| f.roles.contains(&fixture::Role::Fog));
-        if self.playing() || self.loading.is_some() || self.beat_rx.is_some() || animating {
+        if self.playing() || self.loading.is_some() || self.beat_rx.is_some() {
             ctx.request_repaint_after(FRAME);
         }
 
@@ -2551,7 +2565,6 @@ impl eframe::App for LuciApp {
             });
         });
         self.timeline_panel(ctx);
-        self.transport_panel(ctx);
         self.scenes_panel(ctx);
         self.fixtures_panel(ctx);
         self.library_window(ctx);
@@ -2580,6 +2593,16 @@ impl eframe::App for LuciApp {
             let label = c.map(|c| c.trigger.label()).unwrap_or_else(|| "nessun cue".into());
             (v, label)
         };
+        // Vista 3D da ferma: si anima solo se il fumo esce davvero o uno strobo è acceso
+        if self.stage.view == stage::ViewKind::Persp && !self.playing() {
+            let anim = self.project.fixtures.iter().any(|f| {
+                let s = f.state(&dmx);
+                s.fog > 0.01 || (s.strobe > 0.05 && s.intensity > 0.01)
+            });
+            if anim {
+                ctx.request_repaint_after(FRAME);
+            }
+        }
         // Uscita dal vivo: al massimo 30 fotogrammi al secondo
         if let Some(out) = &mut self.live_out {
             if self.live_last <= Instant::now() && self.live_last.elapsed() >= std::time::Duration::from_millis(33) {
