@@ -18,11 +18,33 @@ pub struct TimelineState {
     drag_origin: Option<f64>,
     /// Trascinamento della barra di scorrimento: (presa in px, inizio e fine dell'intervallo)
     sb_drag: Option<(f32, f64, f64)>,
+    /// Forma d'onda già pronta: si rifà solo se cambiano zoom, scorrimento, tempo o audio
+    wave_cache: Option<(WaveKey, egui::Shape)>,
+}
+
+#[derive(PartialEq)]
+struct WaveKey {
+    rect: Rect,
+    scroll_beat: f64,
+    px_per_beat: f32,
+    tempo: crate::model::tempo::TempoMap,
+    clip: (usize, f64),
+    color: Color32,
 }
 
 impl Default for TimelineState {
     fn default() -> Self {
-        Self { px_per_beat: 40.0, scroll_beat: -1.0, snap_div: 1, selected: None, follow: true, fit: false, drag_origin: None, sb_drag: None }
+        Self {
+            px_per_beat: 40.0,
+            scroll_beat: -1.0,
+            snap_div: 1,
+            selected: None,
+            follow: true,
+            fit: false,
+            drag_origin: None,
+            sb_drag: None,
+            wave_cache: None,
+        }
     }
 }
 
@@ -184,20 +206,35 @@ pub fn show(
 
     // Forma d'onda (ogni colonna di pixel → intervallo di secondi tramite la mappa del tempo)
     if let Some(clip) = clip {
-        let mid = wave.center().y;
-        let half = wave.height() * 0.48;
-        let col = pal.wave;
-        let mut x = rect.left();
-        while x < rect.right() {
-            let a = tm.beat_to_sec(beat_of(x));
-            let b = tm.beat_to_sec(beat_of(x + 1.0));
-            if b > 0.0 && a < clip.duration() {
-                let p = clip.peak_between(a, b).min(1.0) * half;
-                if p > 0.3 {
-                    painter.line_segment([pos2(x, mid - p), pos2(x, mid + p)], Stroke::new(1.0_f32, col));
+        let key = WaveKey {
+            rect: wave,
+            scroll_beat: st.scroll_beat,
+            px_per_beat: st.px_per_beat,
+            tempo: tm.clone(),
+            clip: (clip as *const AudioClip as usize, clip.duration()),
+            color: pal.wave,
+        };
+        if st.wave_cache.as_ref().map(|(k, _)| *k != key).unwrap_or(true) {
+            // Una sola mesh di rettangoli larghi un pixel: niente da ricalcolare nei fotogrammi seguenti
+            let mid = wave.center().y;
+            let half = wave.height() * 0.48;
+            let mut mesh = egui::Mesh::default();
+            let mut x = rect.left();
+            while x < rect.right() {
+                let a = tm.beat_to_sec(beat_of(x));
+                let b = tm.beat_to_sec(beat_of(x + 1.0));
+                if b > 0.0 && a < clip.duration() {
+                    let p = clip.peak_between(a, b).min(1.0) * half;
+                    if p > 0.3 {
+                        mesh.add_colored_rect(Rect::from_min_max(pos2(x - 0.5, mid - p), pos2(x + 0.5, mid + p)), key.color);
+                    }
                 }
+                x += 1.0;
             }
-            x += 1.0;
+            st.wave_cache = Some((key, egui::Shape::mesh(mesh)));
+        }
+        if let Some((_, shape)) = &st.wave_cache {
+            painter.add(shape.clone());
         }
         // Inizio audio
         let x0 = x_of(tm.sec_to_beat(0.0));

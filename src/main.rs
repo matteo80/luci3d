@@ -13,6 +13,7 @@ mod library;
 mod midi_import;
 mod model;
 mod output;
+mod perf;
 mod scan;
 mod ui;
 mod update;

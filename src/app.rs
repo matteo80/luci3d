@@ -110,6 +110,19 @@ pub struct LuciApp {
     live_last: Instant,
     /// Inizio dell'ultimo fotogramma, per il tetto ai fotogrammi al secondo
     frame_start: Instant,
+    /// Attesa del tetto nel fotogramma precedente (da togliere dal suo tempo di calcolo)
+    slept_ms: f32,
+    /// Finestra Vista > Prestazioni
+    perf_open: bool,
+    /// Prova delle prestazioni in corso, con il palco dimostrativo che usa
+    bench: Option<crate::perf::Bench>,
+    bench_scene: Option<(Project, Vec<u8>)>,
+    /// Durante la misura dell'interfaccia c'è il progetto dimostrativo: qui quello dell'utente
+    /// (con le selezioni di palco e timeline), rimesso a posto subito dopo
+    bench_saved: Option<(Project, Option<usize>, Option<usize>)>,
+    meter: crate::perf::Meter,
+    /// Solo sviluppo (LUCI3D_PROFILO=file.txt): una riga al secondo con fotogrammi e tempi
+    profile: Option<std::fs::File>,
     dev_open: bool,
     /// Finestra "Centralina": cattura con Arduino e scansione automatica
     console_open: bool,
@@ -186,6 +199,13 @@ impl LuciApp {
             live_out: None,
             live_last: Instant::now(),
             frame_start: Instant::now(),
+            slept_ms: 0.0,
+            perf_open: false,
+            bench: None,
+            bench_scene: None,
+            bench_saved: None,
+            meter: Default::default(),
+            profile: std::env::var_os("LUCI3D_PROFILO").and_then(|p| std::fs::File::create(p).ok()),
             dev_open: false,
             console_open: false,
             dev_port: String::new(),
@@ -206,6 +226,10 @@ impl LuciApp {
         if !app.view3d.available() {
             app.stage.view = stage::ViewKind::Front;
         }
+        // Primo avvio: prova delle prestazioni per scegliere la qualità (come nei giochi)
+        if app.update.settings.bench.is_none() && app.view3d.available() && app.shot.is_none() && std::env::var_os("LUCI3D_NO_PROVA").is_none() {
+            app.bench = Some(crate::perf::Bench::new(30));
+        }
         if let Some(p) = start {
             app.open_project(&p);
         }
@@ -219,6 +243,8 @@ impl LuciApp {
         }
         // Solo per le schermate di sviluppo: apre la finestra Centralina
         app.console_open = std::env::var_os("LUCI3D_CENTRALINA").is_some();
+        // Solo per le schermate di sviluppo: apre la finestra Prestazioni
+        app.perf_open = std::env::var_os("LUCI3D_PRESTAZIONI").is_some();
         if let Some(sec) = std::env::var("LUCI3D_POS").ok().and_then(|s| s.parse::<f64>().ok()) {
             app.seek(sec);
         }
@@ -1035,6 +1061,11 @@ impl LuciApp {
                     ui.weak("Arduino sul DMX OUT; USB-MIDI per la scansione");
                 });
                 ui.menu_button("Vista", |ui| {
+                    if ui.button("Prestazioni…").on_hover_text("Qualità della vista 3D e fotogrammi al secondo: meno calcolo, meno calore").clicked() {
+                        ui.close_menu();
+                        self.perf_open = true;
+                    }
+                    ui.separator();
                     ui.label(RichText::new("Tema").strong());
                     for t in theme::Theme::ALL {
                         if ui.radio(theme::theme() == t, t.label()).clicked() && theme::theme() != t {
@@ -1622,6 +1653,158 @@ impl LuciApp {
     }
 
     /// Finestra con cattura e scansione (si apre dal menu Centralina o dall'indicatore in alto)
+    /// Prova delle prestazioni: prima l'interfaccia da sola, poi la vista 3D a ogni livello di qualità
+    fn bench_step(&mut self, ctx: &egui::Context, cpu_ms: Option<f32>) {
+        let Some(b) = &mut self.bench else { return };
+        ctx.request_repaint();
+        if b.wait > 0 {
+            b.wait -= 1;
+            return;
+        }
+        if b.phase == 0 {
+            // Interfaccia misurata con un progetto vero (luci, cue, scene), non con quello vuoto del primo avvio
+            if self.bench_saved.is_none() {
+                let demo = bench_scene().0;
+                let user = std::mem::replace(&mut self.project, demo);
+                self.bench_saved = Some((user, self.stage.selected.take(), self.tl.selected.take()));
+                return;
+            }
+            if let Some(ms) = cpu_ms {
+                b.add_ui(ms);
+            }
+            if b.phase == 0 {
+                return;
+            }
+        }
+        if let Some((user, sel, cue)) = self.bench_saved.take() {
+            self.project = user;
+            self.stage.selected = sel;
+            self.tl.selected = cue;
+        }
+        if let (Some(p), Some(rs)) = (b.current(), &self.render_state) {
+            let (proj, dmx) = self.bench_scene.get_or_insert_with(bench_scene);
+            // Qualche disegno per fotogramma, così la prova dura pochi secondi
+            for _ in 0..6 {
+                if b.current() != Some(p) {
+                    break;
+                }
+                let ms = self.view3d.bench_frame(rs, proj, dmx, &p.quality(), b.r3d.len());
+                b.add_3d(ms);
+            }
+            return;
+        }
+        if let Some(res) = b.finish() {
+            self.status = format!(
+                "Prova delle prestazioni finita: qualità {} (si cambia da Vista > Prestazioni)",
+                res.choice.label().to_lowercase()
+            );
+            self.update.settings.quality = res.choice.quality();
+            self.update.settings.bench = Some(res);
+            self.update.settings.save();
+        }
+        self.bench = None;
+        self.bench_scene = None;
+    }
+
+    fn perf_window(&mut self, ctx: &egui::Context) {
+        if let Some(b) = &self.bench {
+            egui::Window::new("Prova delle prestazioni")
+                .collapsible(false)
+                .resizable(false)
+                .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
+                .show(ctx, |ui| {
+                    ui.set_width(380.0);
+                    ui.label("Misuro quanto regge questo computer per scegliere la qualità della vista 3D. Bastano pochi secondi.");
+                    ui.add(egui::ProgressBar::new(b.progress()).show_percentage());
+                });
+        }
+        if !self.perf_open {
+            return;
+        }
+        let mut open = true;
+        let mut run = false;
+        egui::Window::new("Prestazioni").open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.set_width(440.0);
+            let s = &mut self.update.settings;
+            let mut q = s.quality;
+            ui.horizontal(|ui| {
+                ui.label(RichText::new("Qualità").strong());
+                for p in crate::perf::Preset::ALL {
+                    if ui.radio(q.preset() == Some(p), p.label()).clicked() {
+                        q = p.quality();
+                    }
+                }
+                if q.preset().is_none() {
+                    ui.weak("(personalizzata)");
+                }
+            });
+            ui.add_space(4.0);
+            egui::Grid::new("prestazioni").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
+                ui.label("Risoluzione della vista 3D");
+                let mut pct = (q.scale * 100.0).round() as u32;
+                if ui.add(egui::Slider::new(&mut pct, 40..=100).step_by(5.0).suffix(" %")).changed() {
+                    q.scale = pct as f32 / 100.0;
+                }
+                ui.end_row();
+                ui.label("Bordi lisci (antialiasing)");
+                let mut aa = q.msaa > 1;
+                if ui.checkbox(&mut aa, "").changed() {
+                    q.msaa = if aa { 4 } else { 1 };
+                }
+                ui.end_row();
+                ui.label("Fotogrammi al secondo (massimo)");
+                ui.add(egui::Slider::new(&mut q.fps, 20..=60).step_by(5.0));
+                ui.end_row();
+                ui.label("Dettaglio dei fasci");
+                ui.add(egui::Slider::new(&mut q.detail, 8..=32).step_by(2.0));
+                ui.end_row();
+            });
+            if q != s.quality {
+                s.quality = q.clamped();
+                s.save();
+            }
+            ui.small("Sui portatili Media o Bassa scaldano meno e tengono la ventola più tranquilla. L'uscita MIDI e DMX non cambia.");
+            ui.separator();
+            match self.meter.last {
+                Some((fps, ms, v3d)) => {
+                    ui.label(format!(
+                        "Ultimo secondo di movimento: {fps:.0} fotogrammi/s, {ms:.1} ms di calcolo per fotogramma (vista 3D {v3d:.1} ms), circa {:.0}% di un core.",
+                        ms * fps / 10.0
+                    ));
+                }
+                None => {
+                    ui.weak("Muovi il palco o premi Play per vedere quanto calcola il programma.");
+                }
+            }
+            ui.weak("Da fermo il programma non ridisegna e non consuma.");
+            if let Some(rs) = &self.render_state {
+                let info = rs.adapter.get_info();
+                ui.weak(format!("Scheda video in uso: {} ({:?})", info.name, info.backend));
+            }
+            ui.separator();
+            match &s.bench {
+                Some(b) => {
+                    ui.label(b.describe());
+                    ui.label(format!("Qualità consigliata dalla prova: {}.", b.choice.label().to_lowercase()));
+                }
+                None => {
+                    ui.weak("Prova delle prestazioni non ancora fatta.");
+                }
+            }
+            if ui
+                .add_enabled(self.bench.is_none() && self.view3d.available(), egui::Button::new("Esegui la prova delle prestazioni"))
+                .on_hover_text("Misura questo computer e imposta la qualità consigliata")
+                .clicked()
+            {
+                run = true;
+            }
+        });
+        if run {
+            self.bench = Some(crate::perf::Bench::new(5));
+        }
+        self.perf_open = open;
+    }
+
     fn console_window(&mut self, ctx: &egui::Context) {
         if !self.console_open {
             return;
@@ -1688,8 +1871,9 @@ impl LuciApp {
         }
         let per = self.project.console.channels_per_scanner as usize;
         let scanners = self.project.console.scanners;
-        // Etichette canale dalle fixture
-        let labels: Vec<String> = (1..=self.project.console.total_channels())
+        // Etichette canale dalle fixture (solo i canali del tasto Scanner mostrato)
+        let first = (self.edit_scanner as usize - 1) * per;
+        let labels: Vec<String> = (first + 1..=(first + per).min(self.project.console.total_channels()))
             .map(|ch| {
                 self.project
                     .fixtures
@@ -1761,7 +1945,7 @@ impl LuciApp {
                             values[ch] = v;
                             changed = true;
                         }
-                        ui.small(&labels[ch]).on_hover_text(format!("Canale DMX {}", ch + 1));
+                        ui.small(labels.get(i).map(String::as_str).unwrap_or("")).on_hover_text(format!("Canale DMX {}", ch + 1));
                     });
                 }
             });
@@ -2531,10 +2715,24 @@ impl eframe::App for LuciApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         // Tetto ai fotogrammi: senza vsync, se qualcosa chiede un ridisegno immediato a ogni giro
         // (animazioni dell'interfaccia durante il Play) si arriverebbe a centinaia al secondo
-        if let Some(rest) = FRAME.checked_sub(self.frame_start.elapsed()) {
+        // Calcolo del fotogramma precedente (eframe lo misura con l'attesa qui sotto, che va tolta)
+        let cpu_ms = _frame.info().cpu_usage.map(|s| (s * 1000.0 - self.slept_ms).max(0.0));
+        if let Some(ms) = cpu_ms {
+            if let Some((fps, ms, v3d)) = self.meter.add(ms, self.view3d.last_ms) {
+                if let Some(f) = &mut self.profile {
+                    use std::io::Write;
+                    let _ = writeln!(f, "fps {fps:.1}  calcolo {ms:.2} ms  vista3d {v3d:.2} ms  core {:.0}%", ms * fps / 10.0);
+                }
+            }
+        }
+        self.view3d.last_ms = 0.0;
+        let t_sleep = Instant::now();
+        if let Some(rest) = self.update.settings.quality.frame().checked_sub(self.frame_start.elapsed()) {
             std::thread::sleep(rest);
         }
+        self.slept_ms = t_sleep.elapsed().as_secs_f32() * 1000.0;
         self.frame_start = Instant::now();
+        self.bench_step(ctx, cpu_ms);
         self.poll_loading();
         self.poll_beats();
         self.shortcuts(ctx);
@@ -2573,6 +2771,7 @@ impl eframe::App for LuciApp {
         self.console_window(ctx);
         self.qxf_window(ctx);
         self.midi_window(ctx);
+        self.perf_window(ctx);
 
         self.scan_step(ctx);
         self.midi_play_step(ctx);
@@ -2632,7 +2831,12 @@ impl eframe::App for LuciApp {
                 }
             });
             if stage::header(ui, &mut self.stage, &mut self.project, &mut self.dirty) {
-                if let Some(i) = self.view3d.show(ui, self.render_state.as_ref(), &self.project, &dmx, time, self.stage.selected) {
+                if self.bench.as_ref().map(|b| b.phase > 0).unwrap_or(false) {
+                    // Durante la prova la scheda video lavora per la misura: la vista aspetta
+                    ui.centered_and_justified(|ui| ui.weak("Prova delle prestazioni in corso…"));
+                } else if let Some(i) =
+                    self.view3d.show(ui, self.render_state.as_ref(), &self.project, &dmx, time, self.stage.selected, &self.update.settings.quality)
+                {
                     self.stage.selected = Some(i);
                 }
             } else {
@@ -2641,10 +2845,23 @@ impl eframe::App for LuciApp {
         });
 
         // Annulla: registra le modifiche a gesto finito (niente trascinamenti, scritture o scansioni in corso)
-        if self.scan.is_none() && !ctx.wants_keyboard_input() && !ctx.input(|i| i.pointer.any_down()) {
+        if self.scan.is_none() && self.bench_saved.is_none() && !ctx.wants_keyboard_input() && !ctx.input(|i| i.pointer.any_down()) {
             self.history.commit(&self.project);
         }
     }
+}
+
+/// Palco per la prova delle prestazioni: il progetto dimostrativo, nel momento con più luci accese
+fn bench_scene() -> (Project, Vec<u8>) {
+    let mut p: Project = toml::from_str(include_str!("../esempi/demo.luci3d")).unwrap_or_default();
+    p.normalize();
+    let beats: Vec<f64> = p.cues.iter().map(|c| c.beat + 0.01).collect();
+    let dmx = beats
+        .into_iter()
+        .map(|b| p.dmx_at(b).0)
+        .max_by_key(|v| v.iter().map(|&x| x as u32).sum::<u32>())
+        .unwrap_or_else(|| p.dmx_at(0.0).0);
+    (p, dmx)
 }
 
 /// PNG minimale (RGBA, senza filtri) per le schermate di sviluppo

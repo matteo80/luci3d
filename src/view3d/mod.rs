@@ -9,7 +9,6 @@ use glam::{Mat4, Vec3};
 
 pub use scene::Vertex;
 
-const MSAA: u32 = 4;
 const COLOR_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
 const DEPTH_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
 
@@ -53,15 +52,19 @@ struct Uniforms {
 
 struct Targets {
     size: (u32, u32),
+    msaa: u32,
     color_view: wgpu::TextureView,
-    msaa_view: wgpu::TextureView,
+    /// Solo con l'antialiasing acceso
+    msaa_view: Option<wgpu::TextureView>,
     depth_view: wgpu::TextureView,
     texture_id: egui::TextureId,
 }
 
 pub struct Renderer3D {
-    lit: wgpu::RenderPipeline,
-    add: wgpu::RenderPipeline,
+    shader: wgpu::ShaderModule,
+    layout: wgpu::PipelineLayout,
+    /// Pipeline per il numero di campioni dell'antialiasing: (campioni, superfici, luce additiva)
+    pipes: Option<(u32, wgpu::RenderPipeline, wgpu::RenderPipeline)>,
     uniform_buf: wgpu::Buffer,
     bind_group: wgpu::BindGroup,
     vbuf_lit: Option<(wgpu::Buffer, u64)>,
@@ -106,6 +109,24 @@ impl Renderer3D {
             bind_group_layouts: &[&bgl],
             push_constant_ranges: &[],
         });
+        Self {
+            shader,
+            layout,
+            pipes: None,
+            uniform_buf,
+            bind_group,
+            vbuf_lit: None,
+            vbuf_add: None,
+            targets: None,
+            last: Vec::new(),
+        }
+    }
+
+    /// Pipeline per `msaa` campioni (si rifanno solo quando cambia l'antialiasing)
+    fn ensure_pipelines(&mut self, device: &wgpu::Device, msaa: u32) {
+        if self.pipes.as_ref().map(|p| p.0 == msaa).unwrap_or(false) {
+            return;
+        }
         let vlayout = wgpu::VertexBufferLayout {
             array_stride: std::mem::size_of::<Vertex>() as u64,
             step_mode: wgpu::VertexStepMode::Vertex,
@@ -114,9 +135,9 @@ impl Renderer3D {
         let make = |fs: &str, blend: Option<wgpu::BlendState>, depth_write: bool| {
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                 label: Some(fs),
-                layout: Some(&layout),
+                layout: Some(&self.layout),
                 vertex: wgpu::VertexState {
-                    module: &shader,
+                    module: &self.shader,
                     entry_point: Some("vs"),
                     buffers: &[vlayout.clone()],
                     compilation_options: Default::default(),
@@ -133,9 +154,9 @@ impl Renderer3D {
                     stencil: Default::default(),
                     bias: Default::default(),
                 }),
-                multisample: wgpu::MultisampleState { count: MSAA, mask: !0, alpha_to_coverage_enabled: false },
+                multisample: wgpu::MultisampleState { count: msaa, mask: !0, alpha_to_coverage_enabled: false },
                 fragment: Some(wgpu::FragmentState {
-                    module: &shader,
+                    module: &self.shader,
                     entry_point: Some(fs),
                     targets: &[Some(wgpu::ColorTargetState { format: COLOR_FORMAT, blend, write_mask: wgpu::ColorWrites::ALL })],
                     compilation_options: Default::default(),
@@ -156,16 +177,9 @@ impl Renderer3D {
                 operation: wgpu::BlendOperation::Add,
             },
         };
-        Self {
-            lit: make("fs_lit", None, true),
-            add: make("fs_add", Some(additive), false),
-            uniform_buf,
-            bind_group,
-            vbuf_lit: None,
-            vbuf_add: None,
-            targets: None,
-            last: Vec::new(),
-        }
+        let lit = make("fs_lit", None, true);
+        let add = make("fs_add", Some(additive), false);
+        self.pipes = Some((msaa, lit, add));
     }
 
     fn upload(device: &wgpu::Device, queue: &wgpu::Queue, slot: &mut Option<(wgpu::Buffer, u64)>, data: &[Vertex]) {
@@ -193,12 +207,15 @@ impl Renderer3D {
         queue: &wgpu::Queue,
         egui_renderer: &mut egui_wgpu::Renderer,
         size: (u32, u32),
+        msaa: u32,
         cam: &OrbitCamera,
         lit: &[Vertex],
         add: &[Vertex],
     ) -> egui::TextureId {
         let size = (size.0.max(1), size.1.max(1));
-        if self.targets.as_ref().map(|t| t.size != size).unwrap_or(true) {
+        let msaa = if msaa >= 4 { 4 } else { 1 };
+        self.ensure_pipelines(device, msaa);
+        if self.targets.as_ref().map(|t| t.size != size || t.msaa != msaa).unwrap_or(true) {
             let desc = wgpu::TextureDescriptor {
                 label: Some("palco_colore"),
                 size: wgpu::Extent3d { width: size.0, height: size.1, depth_or_array_layers: 1 },
@@ -211,15 +228,19 @@ impl Renderer3D {
             };
             let color = device.create_texture(&desc);
             let color_view = color.create_view(&Default::default());
-            let msaa = device.create_texture(&wgpu::TextureDescriptor {
-                label: Some("palco_msaa"),
-                sample_count: MSAA,
-                usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
-                ..desc
+            let msaa_view = (msaa > 1).then(|| {
+                device
+                    .create_texture(&wgpu::TextureDescriptor {
+                        label: Some("palco_msaa"),
+                        sample_count: msaa,
+                        usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+                        ..desc
+                    })
+                    .create_view(&Default::default())
             });
             let depth = device.create_texture(&wgpu::TextureDescriptor {
                 label: Some("palco_depth"),
-                sample_count: MSAA,
+                sample_count: msaa,
                 format: DEPTH_FORMAT,
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
                 ..desc
@@ -233,8 +254,9 @@ impl Renderer3D {
             };
             self.targets = Some(Targets {
                 size,
+                msaa,
                 color_view,
-                msaa_view: msaa.create_view(&Default::default()),
+                msaa_view,
                 depth_view: depth.create_view(&Default::default()),
                 texture_id,
             });
@@ -272,8 +294,8 @@ impl Renderer3D {
             let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("palco"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &t.msaa_view,
-                    resolve_target: Some(&t.color_view),
+                    view: t.msaa_view.as_ref().unwrap_or(&t.color_view),
+                    resolve_target: t.msaa_view.as_ref().map(|_| &t.color_view),
                     ops: wgpu::Operations {
                         load: wgpu::LoadOp::Clear(wgpu::Color { r: 0.004, g: 0.004, b: 0.007, a: 1.0 }),
                         store: wgpu::StoreOp::Store,
@@ -288,13 +310,14 @@ impl Renderer3D {
                 occlusion_query_set: None,
             });
             pass.set_bind_group(0, &self.bind_group, &[]);
+            let (_, pipe_lit, pipe_add) = self.pipes.as_ref().unwrap();
             if !lit.is_empty() {
-                pass.set_pipeline(&self.lit);
+                pass.set_pipeline(pipe_lit);
                 pass.set_vertex_buffer(0, self.vbuf_lit.as_ref().unwrap().0.slice(..));
                 pass.draw(0..lit.len() as u32, 0..1);
             }
             if !add.is_empty() {
-                pass.set_pipeline(&self.add);
+                pass.set_pipeline(pipe_add);
                 pass.set_vertex_buffer(0, self.vbuf_add.as_ref().unwrap().0.slice(..));
                 pass.draw(0..add.len() as u32, 0..1);
             }
@@ -311,11 +334,44 @@ pub struct View3D {
     cam_stage: [f32; 3],
     /// Foschia di sala per rendere visibili i fasci anche senza fumo
     pub haze: f32,
+    /// Vertici riusati da un fotogramma all'altro
+    lit: Vec<Vertex>,
+    add: Vec<Vertex>,
+    /// Millisecondi spesi nella vista 3D nell'ultimo fotogramma (geometria + invio alla scheda video)
+    pub last_ms: f32,
+    /// Dimensione in pixel dell'ultima vista disegnata (la prova delle prestazioni usa la stessa)
+    last_px: Option<(u32, u32)>,
 }
 
 impl View3D {
     pub fn new(rs: Option<&egui_wgpu::RenderState>, stage: [f32; 3]) -> Self {
-        Self { renderer: rs.map(|rs| Renderer3D::new(&rs.device)), cam: OrbitCamera::audience(stage), cam_stage: stage, haze: 0.35 }
+        Self {
+            renderer: rs.map(|rs| Renderer3D::new(&rs.device)),
+            cam: OrbitCamera::audience(stage),
+            cam_stage: stage,
+            haze: 0.35,
+            lit: Vec::with_capacity(4096),
+            add: Vec::with_capacity(8192),
+            last_ms: 0.0,
+            last_px: None,
+        }
+    }
+
+    /// Prova delle prestazioni: disegna il palco `project` con la qualità `q` e la camera girata di `step`,
+    /// aspetta che la scheda video finisca e restituisce i millisecondi impiegati.
+    pub fn bench_frame(&mut self, rs: &egui_wgpu::RenderState, project: &crate::model::Project, dmx: &[u8], q: &crate::perf::Quality, step: usize) -> f32 {
+        let Some(renderer) = &mut self.renderer else { return 0.0 };
+        let t0 = std::time::Instant::now();
+        let cam = OrbitCamera { yaw: step as f32 * 0.07 - 0.6, ..OrbitCamera::audience(project.stage) };
+        let (w, h) = self.last_px.unwrap_or((1000, 560));
+        let px = (((w as f32) * q.scale) as u32, ((h as f32) * q.scale) as u32);
+        scene::build(project, dmx, step as f64 / 40.0, cam.eye(), None, self.haze, q.detail as usize, &mut self.lit, &mut self.add);
+        {
+            let mut er = rs.renderer.write();
+            renderer.render(&rs.device, &rs.queue, &mut er, px, q.msaa, &cam, &self.lit, &self.add);
+        }
+        let _ = rs.device.poll(wgpu::Maintain::Wait);
+        t0.elapsed().as_secs_f32() * 1000.0
     }
 
     pub fn available(&self) -> bool {
@@ -331,6 +387,7 @@ impl View3D {
         dmx: &[u8],
         time_s: f64,
         selected: Option<usize>,
+        q: &crate::perf::Quality,
     ) -> Option<usize> {
         ui.horizontal(|ui| {
             ui.label("Camera:");
@@ -384,13 +441,18 @@ impl View3D {
             }
         }
 
-        let (lit, add) = scene::build(project, dmx, time_s, self.cam.eye(), selected, self.haze);
+        let t0 = std::time::Instant::now();
+        scene::build(project, dmx, time_s, self.cam.eye(), selected, self.haze, q.detail as usize, &mut self.lit, &mut self.add);
         let ppp = ui.ctx().pixels_per_point();
-        let px = ((rect.width() * ppp).round() as u32, (rect.height() * ppp).round() as u32);
+        let full = ((rect.width() * ppp).round() as u32, (rect.height() * ppp).round() as u32);
+        self.last_px = Some(full);
+        // Risoluzione ridotta: meno pixel da calcolare, l'immagine viene poi allargata
+        let px = (((full.0 as f32) * q.scale).round() as u32, ((full.1 as f32) * q.scale).round() as u32);
         let tex = {
             let mut er = rs.renderer.write();
-            renderer.render(&rs.device, &rs.queue, &mut er, px, &self.cam, &lit, &add)
+            renderer.render(&rs.device, &rs.queue, &mut er, px, q.msaa, &self.cam, &self.lit, &self.add)
         };
+        self.last_ms = t0.elapsed().as_secs_f32() * 1000.0;
         painter.image(tex, rect, egui::Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
 
         // Nomi delle luci e selezione col clic

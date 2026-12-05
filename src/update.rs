@@ -169,11 +169,22 @@ pub struct Settings {
     pub beta: bool,
     /// Aspetto dell'interfaccia: studio, palco o classico
     pub theme: String,
+    /// Qualità della vista 3D e tetto ai fotogrammi (Vista > Prestazioni)
+    pub quality: crate::perf::Quality,
+    /// Esito dell'ultima prova delle prestazioni (None: mai fatta, si fa al primo avvio)
+    pub bench: Option<crate::perf::BenchResult>,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { check_at_start: true, skipped: String::new(), beta: false, theme: "studio".into() }
+        Self {
+            check_at_start: true,
+            skipped: String::new(),
+            beta: false,
+            theme: "studio".into(),
+            quality: Default::default(),
+            bench: None,
+        }
     }
 }
 
@@ -192,6 +203,8 @@ impl Settings {
                     "versione_saltata" => s.skipped = v.trim().to_string(),
                     "versioni_beta" => s.beta = v.trim() == "1",
                     "tema" => s.theme = v.trim().to_string(),
+                    "qualita_3d" => s.quality = crate::perf::Quality::parse(v).unwrap_or_default(),
+                    "prova_prestazioni" => s.bench = crate::perf::BenchResult::parse(v),
                     _ => {}
                 }
             }
@@ -200,11 +213,13 @@ impl Settings {
     }
     fn to_text(&self) -> String {
         format!(
-            "verifica_all_avvio = {}\nversione_saltata = {}\nversioni_beta = {}\ntema = {}\n",
+            "verifica_all_avvio = {}\nversione_saltata = {}\nversioni_beta = {}\ntema = {}\nqualita_3d = {}\nprova_prestazioni = {}\n",
             u8::from(self.check_at_start),
             self.skipped,
             u8::from(self.beta),
-            self.theme
+            self.theme,
+            self.quality.to_text(),
+            self.bench.as_ref().map(|b| b.to_text()).unwrap_or_default()
         )
     }
     pub fn load() -> Self {
@@ -770,7 +785,13 @@ mod tests {
 
     #[test]
     fn impostazioni_lette_e_scritte() {
-        let s = Settings { check_at_start: false, skipped: "0.2.0".into(), beta: true, theme: "palco".into() };
+        let s = Settings { check_at_start: false, skipped: "0.2.0".into(), beta: true, theme: "palco".into(), ..Default::default() };
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        let s = Settings {
+            quality: crate::perf::Preset::Bassa.quality(),
+            bench: Some(crate::perf::BenchResult { ui_ms: 4.5, r3d_ms: vec![3.0, 2.0, 1.0], choice: crate::perf::Preset::Bassa }),
+            ..Default::default()
+        };
         assert_eq!(Settings::parse(&s.to_text()), s);
         assert_eq!(Settings::parse(""), Settings::default());
         assert!(Settings::default().check_at_start);
