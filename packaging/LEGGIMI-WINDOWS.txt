@@ -6,6 +6,10 @@ LUCI3D PER WINDOWS (Windows 10 o 11)
 3. Le cartelle fixtures e guida devono restare accanto a luci3d.exe.
 4. Aggiornamenti: il programma avvisa da solo quando c'è una versione nuova (menu Aiuto > Verifica aggiornamenti).
 
+DIAGNOSTICA
+Se il programma non si avvia o si chiude subito, invia il registro più recente:
+%APPDATA%\Luci3D\logs\luci3d.<data>.log
+
 GUIDA CON FOTO E VIDEO: guida\Guida-Luci3D.html (anche dal programma: menu Aiuto > Guida)
 PER CHI INIZIA: guarda il video guida\video\2-da-zero.mp4
 ESEMPIO: File > Apri > esempi\demo.luci3d, poi Spazio.

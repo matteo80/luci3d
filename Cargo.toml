@@ -1,6 +1,6 @@
 [package]
 name = "luci3d"
-version = "0.1.3-beta.9"
+version = "0.1.3-beta.10"
 edition = "2021"
 license = "MIT"
 
@@ -20,6 +20,7 @@ rstar = "0.12"
 rfd = "0.15"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
 bytemuck = { version = "1.19", features = ["derive"] }
 egui-phosphor = "0.9"
 meshopt = "0.7"

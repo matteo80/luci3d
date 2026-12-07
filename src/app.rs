@@ -138,9 +138,12 @@ pub struct LuciApp {
 
 impl LuciApp {
     pub fn new(cc: &eframe::CreationContext<'_>, start: Option<PathBuf>) -> Self {
+        tracing::info!("Creazione dell'interfaccia");
         cc.egui_ctx.set_theme(egui::Theme::Dark);
         let render_state = cc.wgpu_render_state.clone();
+        tracing::info!(wgpu_disponibile = render_state.is_some(), "Inizializzazione della vista 3D");
         let view3d = View3D::new(render_state.as_ref(), Project::default().stage);
+        tracing::info!(vista_3d_disponibile = view3d.available(), "Vista 3D inizializzata");
         let mut app = Self {
             project: Project::default(),
             history: crate::history::History::new(&Project::default()),
@@ -248,6 +251,7 @@ impl LuciApp {
         if let Some(sec) = std::env::var("LUCI3D_POS").ok().and_then(|s| s.parse::<f64>().ok()) {
             app.seek(sec);
         }
+        tracing::info!("Interfaccia pronta");
         app
     }
 
